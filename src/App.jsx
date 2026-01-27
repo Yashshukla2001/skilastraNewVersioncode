@@ -8,9 +8,11 @@ import Team2 from '../public/assests/Team2.jpg';
 import Team3 from '../public/assests/saloni.jpg';
 
 const WHATSAPP_NUMBER = '+918305144924';
+const CURRICULUM_TECH_SYLLABUS = 'https://your-notion-or-pdf-link-here.com';
+const CURRICULUM_MARKETING_SYLLABUS = 'https://your-notion-or-pdf-link-here.com';
 const INSTAGRAM_HANDLE = 'https://www.instagram.com/skil_astra_?igsh=eGFwazhwNXRuZ3hr&utm_source=qr';
 const GOOGLE_FORM_JOIN = 'https://forms.gle/pGGb7CsGwt3vZgte6';
-const JOIN_WORKSHOP = 'https://forms.gle/pGGb7CsGwt3vZgte6';
+const JOIN_SPARK = 'https://forms.gle/pGGb7CsGwt3vZgte6';
 const GOOGLE_FORM_AMBASSADOR = 'https://forms.gle/WDKfBgDgJf71kftQA';
 const JOIN_WAITLIST = 'https://forms.gle/c5QT67gVwLqHqYKP6';
 const FOUNDER_DESK = 'https://forms.gle/9Z4urAr8DtzNgFDQA';
@@ -90,7 +92,7 @@ const LandingPage = () => {
       ctaId,
       ctaLocation: ctaId === 'lp-cta-hero' ? 'Hero Section' : ctaId === 'lp-cta-bottom' ? 'Bottom Section' : 'Sticky Bar'
     });
-    window.open(JOIN_WORKSHOP, '_blank');
+    window.open(JOIN_SPARK, '_blank');
   };
 
   const personas = [
@@ -1990,6 +1992,7 @@ function PremiumCurriculumTabs() {
 }
 
 // Tech Content Component
+// PREMIUM Tech Content Component
 function PremiumTechContent() {
   const [expanded, setExpanded] = React.useState(null);
 
@@ -1997,305 +2000,663 @@ function PremiumTechContent() {
     { 
       icon: '🤖', 
       title: 'PART 1: AI-FIRST FOUNDATION', 
-      items: ['Prompt Engineering as Primary Skill', 'The Logic Lab - Whiteboard Sessions', 'Professional Ecosystem Setup (WSL, Git, SSH)'] 
+      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      items: [
+        { name: 'Prompt Engineering as Primary Skill', desc: 'Master AI co-piloting with ChatGPT, Claude, Cursor. Become a 10x faster learner from day 1.' },
+        { name: 'The Logic Lab', desc: 'Physical whiteboard sessions - build architect thinking before touching keyboard.' },
+        { name: 'Professional Ecosystem Setup', desc: 'WSL, Git, SSH, Cloud accounts - pro-grade industry stack from the start.' }
+      ]
     },
     { 
       icon: '⚔️', 
       title: 'PART 2: CORE ENGINEERING & DSA', 
-      items: ['Deep-Dive DSA (C++)', 'The "Debug-a-thon" - Weekly Challenges', 'Complexity Mastery - Big O Analysis'] 
+      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      items: [
+        { name: 'Deep-Dive DSA (C++)', desc: 'Arrays, Linked Lists, Trees, Graphs - logic that Google & Amazon pay for.' },
+        { name: 'The "Debug-a-thon"', desc: 'Weekly high-pressure sessions - fix broken code under a timer.' },
+        { name: 'Complexity Mastery', desc: 'Big O Analysis, Space-Time Tradeoffs - code that scales to millions.' }
+      ]
     },
     { 
       icon: '🏗️', 
       title: 'PART 3: FULL-STACK ARCHITECTURE', 
-      items: ['Modern Stack Mastery (MERN + Next.js)', 'AI-Integrated Development', 'Robust Backend & Database Design'] 
+      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      items: [
+        { name: 'Modern Stack Mastery', desc: 'MERN + Next.js + TypeScript - production-ready full-stack development.' },
+        { name: 'AI-Integrated Development', desc: 'Cursor, Copilot, OpenAI/Gemini APIs - the 2025 way of building.' },
+        { name: 'Robust Backend Design', desc: 'MongoDB schemas, JWT auth, real-time data - handle thousands of requests.' }
+      ]
     },
     { 
       icon: '🎯', 
       title: 'PART 4: LIVE PROJECT VERTICAL', 
-      items: ['Real-Client Interaction & Business Logic', 'Project Sprints & Agile Workflow', 'The Deployment Suite (Docker, AWS, Vercel)'] 
+      gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      items: [
+        { name: 'Real-Client Interaction', desc: 'Sit in actual strategy calls - learn the business of software.' },
+        { name: 'Agile Workflow', desc: '2-week sprints using Notion, Jira, Slack - simulate high-growth startup.' },
+        { name: 'Deployment Suite', desc: 'Docker, AWS, Vercel - live URLs for every project you build.' }
+      ]
     },
     { 
       icon: '⚡', 
       title: 'PART 5: BOOTCAMPS & HACKATHONS', 
-      items: ['Skilastra Hackathons & 48-Hour Build-outs', 'Volunteer Leadership & People Ops'] 
+      gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      items: [
+        { name: '48-Hour Build-outs', desc: 'Overnight sessions - build complete product from scratch in a weekend.' },
+        { name: 'Leadership Training', desc: 'Lead teams, manage events - skills for Senior Engineer/CTO roles.' }
+      ]
     },
     { 
       icon: '💎', 
       title: 'PART 6: PROFESSIONAL REFINEMENT', 
-      items: ['Communication Mastery - Demo Days', 'Company Insider Sessions', 'Resume & Personal Brand Building'] 
+      gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      items: [
+        { name: 'Communication Mastery', desc: 'Weekly Demo Days - learn to explain tech to business people.' },
+        { name: 'Company Insider Sessions', desc: 'Direct Q&A with professionals from Google, Microsoft, top startups.' },
+        { name: 'Personal Brand Building', desc: 'High-authority LinkedIn & GitHub - make recruiters reach out to you.' }
+      ]
     },
     { 
       icon: '🚀', 
       title: 'PART 7: CAREER ENGINE', 
-      items: ['Live Internships on Real Products', 'Aptitude & Reasoning Drills', 'Mock War-Rooms with Industry Veterans'] 
+      gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+      items: [
+        { name: 'Live Internships', desc: 'Work on Skilastra internal products - actual work experience on resume.' },
+        { name: 'Aptitude Drills', desc: 'Daily 15-min drills - crack any company entrance round.' },
+        { name: 'Mock War-Rooms', desc: 'Stress-test interviews simulating FAANG environments.' }
+      ]
     }
   ];
 
   return (
-    <div className="animate-on-scroll">
-      <h3 style={{ fontSize: '2rem', marginBottom: '2rem', textAlign: 'center', color: 'var(--text-primary)' }}>
-        💻 Tech Spark Curriculum
-      </h3>
-      
-      {curriculum.map((part, i) => (
-        <div 
-          key={i}
-          onClick={() => setExpanded(expanded === i ? null : i)}
-          style={{
-            background: 'var(--bg-glass)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '20px',
-            padding: '2rem',
-            marginBottom: '1.5rem',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-5px)';
-            e.currentTarget.style.boxShadow = '0 12px 40px var(--glow-purple)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = 'none';
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <span style={{ fontSize: '2.5rem' }}>{part.icon}</span>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
-                {part.title}
-              </h4>
-            </div>
-            <span style={{ 
-              fontSize: '1.5rem', 
-              color: 'var(--accent-purple)',
-              transform: expanded === i ? 'rotate(180deg)' : 'rotate(0deg)',
-              transition: 'transform 0.3s ease',
-              display: 'inline-block'
-            }}>▼</span>
-          </div>
+    <div style={{ animation: 'fadeIn 0.5s ease' }}>
+      {/* Header */}
+      <div className="curriculum-header" style={{
+        background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(59, 130, 246, 0.1))',
+        border: '2px solid rgba(168, 85, 247, 0.3)',
+        borderRadius: '24px',
+        padding: '3rem',
+        marginBottom: '3rem',
+        textAlign: 'center'
+      }}>
+        <h3 style={{ 
+          fontSize: '2.5rem', 
+          fontWeight: 900,
+          marginBottom: '1rem',
+          background: 'linear-gradient(135deg, var(--accent-purple), var(--accent-blue))',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          💻 TECH SPARK INNOVATORS CURRICULUM
+        </h3>
+        <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', margin: 0 }}>
+          Beyond Degrees | Beyond Coaching | Building the Next 1% of Engineers
+        </p>
+      </div>
 
-          {expanded === i && (
-            <div style={{ paddingTop: '1.5rem', marginTop: '1.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
-                {part.items.map((item, j) => (
-                  <li key={j} style={{ 
-                    padding: '0.75rem 0', 
-                    paddingLeft: '2rem', 
-                    position: 'relative', 
-                    color: 'var(--text-secondary)', 
-                    fontSize: '1.05rem' 
+      {/* Curriculum Cards */}
+      <div style={{ display: 'grid', gap: '2rem' }}>
+        {curriculum.map((part, i) => (
+          <div 
+            key={i}
+            className="curriculum-card"
+            style={{
+              background: 'var(--bg-glass)',
+              backdropFilter: 'blur(30px)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '24px',
+              overflow: 'hidden',
+              transition: 'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+              cursor: 'pointer',
+              position: 'relative'
+            }}
+            onClick={() => setExpanded(expanded === i ? null : i)}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-8px) scale(1.01)';
+              e.currentTarget.style.boxShadow = '0 20px 60px rgba(168, 85, 247, 0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0) scale(1)';
+              e.currentTarget.style.boxShadow = 'none';
+            }}
+          >
+            {/* Gradient Top Bar */}
+            <div style={{
+              height: '6px',
+              background: part.gradient,
+              width: '100%'
+            }}></div>
+
+            {/* Card Header */}
+            <div style={{ padding: '2rem', position: 'relative' }}>
+              <div className="curriculum-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="curriculum-card-header-content" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: 1 }}>
+                  <div className="curriculum-card-icon-box" style={{
+                    width: '70px',
+                    height: '70px',
+                    background: part.gradient,
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '2.5rem',
+                    boxShadow: '0 8px 25px rgba(168, 85, 247, 0.3)',
+                    flexShrink: 0
                   }}>
-                    <span style={{ position: 'absolute', left: '0', color: 'var(--accent-purple)', fontWeight: 700, fontSize: '1.2rem' }}>✓</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </div>
-      ))}
+                    {part.icon}
+                  </div>
+                  <h4 className="curriculum-card-title" style={{ 
+                    fontSize: '1.5rem', 
+                    fontWeight: 800,
+                    color: 'var(--text-primary)',
+                    margin: 0,
+                    letterSpacing: '-0.5px'
+                  }}>
+                    {part.title}
+                  </h4>
+                </div>
+                <div className="curriculum-arrow-btn" style={{
+                  width: '40px',
+                  height: '40px',
+                  background: 'rgba(168, 85, 247, 0.1)',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  transition: 'all 0.3s ease',
+                  flexShrink: 0
+                }}>
+                  <span style={{ 
+                    fontSize: '1.5rem', 
+                    color: 'var(--accent-purple)',
+                    transform: expanded === i ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.3s ease',
+                    display: 'inline-block'
+                  }}>▼</span>
+                </div>
+              </div>
 
-      {/* CTA Buttons */}
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '3rem', flexWrap: 'wrap' }}>
-        <button 
-          className="btn-primary"
-          onClick={() => {
-            trackButtonClick('btn-curriculum-tech-join', 'Join Now - Tech Curriculum', GOOGLE_FORM_JOIN);
-            window.open(GOOGLE_FORM_JOIN, '_blank');
-          }}
-        >
-          Join Now
-        </button>
-        <button 
-          className="btn-secondary"
-          onClick={() => {
-            trackButtonClick('btn-curriculum-tech-syllabus', 'View Full Syllabus - Tech', '#curriculum');
-            // Open PDF or detailed page
-          }}
-        >
-          View Full Syllabus
-        </button>
+              {/* Expanded Content */}
+              {expanded === i && (
+                <div className="curriculum-expanded-content" style={{ 
+                  marginTop: '2rem',
+                  paddingTop: '2rem',
+                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                  animation: 'slideDown 0.3s ease'
+                }}>
+                  <div style={{ display: 'grid', gap: '1.5rem' }}>
+                    {part.items.map((item, j) => (
+                      <div key={j} className="curriculum-item" style={{
+                        padding: '1.5rem',
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        borderLeft: `4px solid`,
+                        borderImage: part.gradient + ' 1',
+                        borderRadius: '12px',
+                        transition: 'all 0.3s ease'
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                        e.currentTarget.style.transform = 'translateX(8px)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
+                        e.currentTarget.style.transform = 'translateX(0)';
+                      }}
+                      >
+                        <h5 className="curriculum-item-title" style={{
+                          fontSize: '1.2rem',
+                          fontWeight: 700,
+                          color: 'var(--accent-purple)',
+                          marginBottom: '0.75rem',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.75rem'
+                        }}>
+                          <span style={{ fontSize: '1.5rem' }}>✓</span>
+                          {item.name}
+                        </h5>
+                        <p className="curriculum-item-desc" style={{
+                          color: 'var(--text-secondary)',
+                          fontSize: '1.05rem',
+                          lineHeight: '1.7',
+                          margin: 0
+                        }}>
+                          {item.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* CTA Section */}
+      <div className="curriculum-cta-section" style={{
+        marginTop: '4rem',
+        background: 'linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(59, 130, 246, 0.1))',
+        border: '2px solid rgba(168, 85, 247, 0.3)',
+        borderRadius: '24px',
+        padding: '3rem',
+        textAlign: 'center'
+      }}>
+        <h3 style={{ 
+          fontSize: '2rem', 
+          fontWeight: 800, 
+          marginBottom: '2rem',
+          color: 'var(--text-primary)'
+        }}>
+          🚀 Ready to Join the Top 1%?
+        </h3>
+        <div className="curriculum-cta-buttons" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <button 
+  id="btn-curriculum-tech-join"
+  data-button="curriculum-tech-join"
+  className="btn-primary"
+  style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
+  onClick={() => {
+    trackEvent('ButtonClick', { buttonId: 'btn-curriculum-tech-join', buttonName: 'Join Now - Tech Curriculum' });
+    window.open(JOIN_SPARK, '_blank');
+  }}
+>
+            🎯 Join Now
+          </button>
+          
+          <button 
+  id="btn-curriculum-tech-syllabus"
+  data-button="curriculum-tech-syllabus"
+  className="btn-secondary"
+  style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
+  onClick={() => {
+    trackEvent('ButtonClick', { buttonId: 'btn-curriculum-tech-syllabus', buttonName: 'View Full Syllabus - Tech' });
+    window.open('https://forms.gle/pGGb7CsGwt3vZgte6', '_blank');
+    // alert('Please join test');
+    // here paste curriculum link
+
+  }}
+>
+  📄 To Explore Curriculum
+</button>
+            
+        </div>
       </div>
     </div>
   );
 }
 
-// Marketing Content Component
+// RESPONSIVE Marketing Content Component  
 function PremiumMarketingContent() {
   const [expanded, setExpanded] = React.useState(null);
 
   const curriculum = [
-    { icon: '📊', title: 'Marketing Fundamentals & Strategy', items: ['Marketing Basics (Funnel, 4Ps, Buyer Persona)', 'Market Research & Competitor Analysis', 'Digital Marketing Strategy with AI'] },
-    { icon: '🌐', title: 'Website & Landing Page Development', items: ['Web Basics (Domain, Hosting)', 'Landing Page Creation with AI'] },
-    { icon: '🔍', title: 'Search Engine Optimization (SEO)', items: ['On-Page SEO with AI', 'Off-Page SEO & Link Building', 'Technical & Local SEO'] },
-    { icon: '✍️', title: 'Content Marketing', items: ['AI-Powered Content Planning', 'Content Strategy & Calendar'] },
-    { icon: '📱', title: 'Social Media Marketing', items: ['Organic Social Strategy', 'Paid Social Media (Meta, LinkedIn)', 'AI Captions & Hashtags'] },
-    { icon: '💰', title: 'Paid Ads & PPC', items: ['Google Ads Mastery', 'LinkedIn & YouTube Ads', 'AI-Assisted Targeting'] },
-    { icon: '📧', title: 'Email Marketing', items: ['Campaign Building & Automation', 'AI-Powered Email Content', 'Analytics & Optimization'] },
-    { icon: '🎥', title: 'Video Marketing & YouTube', items: ['Video Creation with AI', 'Video SEO & Monetization'] },
-    { icon: '📈', title: 'Analytics & Growth Hacking', items: ['Google Analytics Mastery', 'AI-Powered CRO'] },
-    { icon: '🤖', title: 'AI in Marketing & Automation', items: ['AI Content Generation', 'AI Automation Agents', 'AI Analytics'] },
-    { icon: '🏗️', title: 'Capstone Projects & Internship', items: ['Full Campaign Development', 'Live Client Work', 'Portfolio Building'] }
+    { 
+      icon: '📊', 
+      title: 'Marketing Fundamentals & Strategy', 
+      gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      items: [
+        { name: 'Marketing Basics', desc: 'Marketing funnel, 4Ps, Customer journey, Buyer persona with AI integration' },
+        { name: 'Market Research', desc: 'SWOT analysis, competitor benchmarking, AI-powered trend prediction' },
+        { name: 'Campaign Planning', desc: 'Multi-channel strategies, KPI definition, AI-assisted planning' }
+      ]
+    },
+    { 
+      icon: '🔍', 
+      title: 'Search Engine Optimization (SEO)', 
+      gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+      items: [
+        { name: 'On-Page SEO', desc: 'Titles, Meta tags, Headers - AI-powered keyword optimization' },
+        { name: 'Off-Page SEO', desc: 'Backlinks, Guest posting, Social signals with AI strategy' },
+        { name: 'Technical SEO', desc: 'Site speed, Mobile optimization, Google My Business' }
+      ]
+    },
+    { 
+      icon: '📱', 
+      title: 'Social Media Marketing', 
+      gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+      items: [
+        { name: 'Organic Strategy', desc: 'Instagram, Facebook, LinkedIn, YouTube Shorts - AI captions & hashtags' },
+        { name: 'Paid Social', desc: 'Meta Ads, LinkedIn Ads - AI-assisted targeting & creative generation' }
+      ]
+    },
+    { 
+      icon: '💰', 
+      title: 'Paid Ads & PPC', 
+      gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+      items: [
+        { name: 'Google Ads', desc: 'Search, Display, Retargeting with AI-assisted copy' },
+        { name: 'Advanced Campaigns', desc: 'LinkedIn & YouTube Ads - AI-based bidding optimization' }
+      ]
+    },
+    { 
+      icon: '📧', 
+      title: 'Email Marketing & Automation', 
+      gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+      items: [
+        { name: 'Campaign Building', desc: 'Segmentation, automation, AI-powered personalization' },
+        { name: 'Analytics', desc: 'Open rates, CTR, conversions - AI suggestions for improvement' }
+      ]
+    },
+    { 
+      icon: '🎥', 
+      title: 'Video Marketing & YouTube', 
+      gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+      items: [
+        { name: 'Video Creation', desc: 'AI scripting, AI video editing (Pictory, Descript)' },
+        { name: 'Video SEO', desc: 'Thumbnails, Tags, Titles - AI optimization for YouTube' }
+      ]
+    },
+    { 
+      icon: '🤖', 
+      title: 'AI in Marketing & Automation', 
+      gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)',
+      items: [
+        { name: 'AI Content Generation', desc: 'ChatGPT, Jasper, Writesonic across all channels' },
+        { name: 'AI Automation', desc: 'Buffer AI, Lately AI, Zapier - complete workflow automation' },
+        { name: 'AI Analytics', desc: 'Predictive insights, anomaly detection, optimization' }
+      ]
+    },
+    { 
+      icon: '🏗️', 
+      title: 'Live Projects & Internship', 
+      gradient: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)',
+      items: [
+        { name: 'Full Campaigns', desc: 'Website, Social, Paid Ads, Email, Video - end-to-end execution' },
+        { name: 'Client Work', desc: 'Real deliverables, deadlines, team collaboration' },
+        { name: 'Portfolio Building', desc: 'Hands-on, portfolio-ready by program end' }
+      ]
+    }
   ];
 
   return (
-    <div className="animate-on-scroll">
-      <h3 style={{ fontSize: '2rem', marginBottom: '2rem', textAlign: 'center', color: 'var(--text-primary)' }}>
-        📱 BrandShakti Digital Marketing Curriculum
-      </h3>
-      
-      {curriculum.map((part, i) => (
-        <div 
-          key={i}
-          onClick={() => setExpanded(expanded === i ? null : i)}
-          style={{
-            background: 'var(--bg-glass)',
-            backdropFilter: 'blur(20px)',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '20px',
-            padding: '2rem',
-            marginBottom: '1.5rem',
-            cursor: 'pointer',
-            transition: 'all 0.3s ease'
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-5px)';
-            e.currentTarget.style.boxShadow = '0 12px 40px var(--glow-purple)';
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)';
-            e.currentTarget.style.boxShadow = 'none';
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              <span style={{ fontSize: '2.5rem' }}>{part.icon}</span>
-              <h4 style={{ fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-primary)', margin: 0 }}>
+    <div style={{ animation: 'fadeIn 0.5s ease' }}>
+      {/* Header */}
+      <div className="curriculum-header" style={{
+        background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.1))',
+        border: '2px solid rgba(34, 197, 94, 0.3)',
+        borderRadius: '24px',
+        padding: '3rem',
+        marginBottom: '3rem',
+        textAlign: 'center'
+      }}>
+        <h3 style={{ 
+          fontSize: '2.5rem', 
+          fontWeight: 900,
+          marginBottom: '1rem',
+          background: 'linear-gradient(135deg, #22c55e, #3b82f6)',
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          backgroundClip: 'text'
+        }}>
+          📱 BRANDSHAKTI DIGITAL MARKETING CURRICULUM
+        </h3>
+        <p style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', margin: 0 }}>
+          Dynamic | Industry-Driven | AI-Integrated
+        </p>
+      </div>
+
+      {/* Curriculum Cards */}
+      <div style={{ display: 'grid', gap: '2rem' }}>
+        {curriculum.map((part, i) => (
+          <div 
+            key={i}
+            className="curriculum-card"
+            style={{
+              background: 'var(--bg-glass)',
+              backdropFilter: 'blur(30px)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              borderRadius: '24px',
+              overflow: 'hidden',
+              transition: 'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+              cursor: 'pointer',
+              position: 'relative'
+            }}
+            onClick={() => setExpanded(expanded === i ? null : i)}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-8px) scale(1.01)';
+              e.currentTarget.style.boxShadow = '0 20px 60px rgba(34, 197, 94, 0.4)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0) scale(1)';
+              e.currentTarget.style.boxShadow = 'none';
+            }}
+          >
+            {/* Gradient Top Bar */}
+            <div style={{
+              height: '6px',
+              background: part.gradient,
+              width: '100%'
+            }}></div>
+
+            {/* Card Header */}
+            <div style={{ padding: '2rem', position: 'relative' }}>
+              <div className="curriculum-card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="curriculum-card-header-content" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flex: 1 }}>
+                  <div className="curriculum-card-icon-box" style={{
+                    width: '70px',
+                    height: '70px',
+                    background: part.gradient,
+                    borderRadius: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                                   fontSize: '2.5rem',
+                boxShadow: '0 8px 25px rgba(34, 197, 94, 0.3)',
+                flexShrink: 0
+              }}>
+                {part.icon}
+              </div>
+              <h4 className="curriculum-card-title" style={{ 
+                fontSize: '1.5rem', 
+                fontWeight: 800,
+                color: 'var(--text-primary)',
+                margin: 0,
+                letterSpacing: '-0.5px'
+              }}>
                 {part.title}
               </h4>
             </div>
-            <span style={{ 
-              fontSize: '1.5rem', 
-              color: 'var(--accent-purple)',
-              transform: expanded === i ? 'rotate(180deg)' : 'rotate(0deg)',
-              transition: 'transform 0.3s ease',
-              display: 'inline-block'
-            }}>▼</span>
+            <div className="curriculum-arrow-btn" style={{
+              width: '40px',
+              height: '40px',
+              background: 'rgba(34, 197, 94, 0.1)',
+              borderRadius: '50%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0
+            }}>
+              <span style={{ 
+                fontSize: '1.5rem', 
+                color: '#22c55e',
+                transform: expanded === i ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 0.3s ease',
+                display: 'inline-block'
+              }}>▼</span>
+            </div>
           </div>
 
+          {/* Expanded Content */}
           {expanded === i && (
-            <div style={{ paddingTop: '1.5rem', marginTop: '1.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: '0.75rem' }}>
+            <div className="curriculum-expanded-content" style={{ 
+              marginTop: '2rem',
+              paddingTop: '2rem',
+              borderTop: '1px solid rgba(255, 255, 255, 0.1)'
+            }}>
+              <div style={{ display: 'grid', gap: '1.5rem' }}>
                 {part.items.map((item, j) => (
-                  <li key={j} style={{ 
-                    padding: '0.75rem 0', 
-                    paddingLeft: '2rem', 
-                    position: 'relative', 
-                    color: 'var(--text-secondary)', 
-                    fontSize: '1.05rem' 
-                  }}>
-                    <span style={{ position: 'absolute', left: '0', color: 'var(--accent-purple)', fontWeight: 700, fontSize: '1.2rem' }}>✓</span>
-                    {item}
-                  </li>
+                  <div key={j} className="curriculum-item" style={{
+                    padding: '1.5rem',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    borderLeft: `4px solid`,
+                    borderImage: part.gradient + ' 1',
+                    borderRadius: '12px',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.06)';
+                    e.currentTarget.style.transform = 'translateX(8px)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'rgba(255, 255, 255, 0.03)';
+                    e.currentTarget.style.transform = 'translateX(0)';
+                  }}
+                  >
+                    <h5 className="curriculum-item-title" style={{
+                      fontSize: '1.2rem',
+                      fontWeight: 700,
+                      color: '#22c55e',
+                      marginBottom: '0.75rem',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.75rem'
+                    }}>
+                      <span style={{ fontSize: '1.5rem' }}>✓</span>
+                      {item.name}
+                    </h5>
+                    <p className="curriculum-item-desc" style={{
+                      color: 'var(--text-secondary)',
+                      fontSize: '1.05rem',
+                      lineHeight: '1.7',
+                      margin: 0
+                    }}>
+                      {item.desc}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           )}
         </div>
-      ))}
-
-      {/* CTA Buttons */}
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', marginTop: '3rem', flexWrap: 'wrap' }}>
-        <button 
-          className="btn-primary"
-          onClick={() => {
-            trackButtonClick('btn-curriculum-marketing-join', 'Join Now - Marketing Curriculum', GOOGLE_FORM_JOIN);
-            window.open(GOOGLE_FORM_JOIN, '_blank');
-          }}
-        >
-          Join Now
-        </button>
-        <button 
-          className="btn-secondary"
-          onClick={() => {
-            trackButtonClick('btn-curriculum-marketing-syllabus', 'View Full Syllabus - Marketing', '#curriculum');
-            // Open PDF or detailed page
-          }}
-        >
-          View Full Syllabus
-        </button>
       </div>
-    </div>
-  );
-}
+    ))}
+  </div>
 
-// AI Content Component
-function PremiumAIContent() {
-  return (
-    <div className="animate-on-scroll" style={{
-      background: 'var(--bg-glass)',
-      backdropFilter: 'blur(20px)',
-      border: '2px solid rgba(239, 68, 68, 0.3)',
-      borderRadius: '24px',
-      padding: '4rem 3rem',
-      textAlign: 'center',
-      maxWidth: '800px',
-      margin: '0 auto'
+  {/* CTA Section */}
+  <div className="curriculum-cta-section" style={{
+    marginTop: '4rem',
+    background: 'linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(59, 130, 246, 0.1))',
+    border: '2px solid rgba(34, 197, 94, 0.3)',
+    borderRadius: '24px',
+    padding: '3rem',
+    textAlign: 'center'
+  }}>
+    <h3 style={{ 
+      fontSize: '2rem', 
+      fontWeight: 800, 
+      marginBottom: '2rem',
+      color: 'var(--text-primary)'
     }}>
-      <div style={{ fontSize: '5rem', marginBottom: '2rem' }}>🤖</div>
-      <h3 style={{ 
-        fontSize: '2.5rem', 
-        fontWeight: 800, 
-        marginBottom: '1.5rem',
-        background: 'linear-gradient(135deg, #a855f7, #ef4444)',
-        WebkitBackgroundClip: 'text',
-        WebkitTextFillColor: 'transparent',
-        backgroundClip: 'text'
-      }}>
-        AI Automation & AI Agents Curriculum
-      </h3>
-      
-      <div style={{
-        background: 'rgba(239, 68, 68, 0.1)',
-        border: '2px solid #ef4444',
-        borderRadius: '50px',
-        padding: '1rem 2rem',
-        display: 'inline-block',
-        marginBottom: '2rem'
-      }}>
-        <p style={{ fontSize: '1.3rem', fontWeight: 700, color: '#ef4444', margin: 0 }}>
-          🔥 RELEASING SOON
-        </p>
-      </div>
-
-      <p style={{ fontSize: '1.3rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '2rem' }}>
-        This cutting-edge curriculum is currently being developed with the latest AI technologies and industry best practices.
-      </p>
-
-      <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.7', marginBottom: '3rem' }}>
-        Be the first to access our revolutionary AI Automation & Agents program. Join the waitlist now to get exclusive early access and special pricing!
-      </p>
-
+      🚀 Start Your Marketing Journey Today!
+    </h3>
+    <div className="curriculum-cta-buttons" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
       <button 
-        className="btn-primary" 
-        style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
-        onClick={() => {
-          trackButtonClick('btn-curriculum-ai-waitlist', 'Join Waitlist - AI Curriculum', JOIN_WAITLIST);
-          window.open(JOIN_WAITLIST, '_blank');
-        }}
-      >
-        🚀 Join the Waitlist
+  id="btn-curriculum-tech-join"
+  data-button="curriculum-tech-join"
+  className="btn-primary"
+  style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
+  onClick={() => {
+    trackEvent('ButtonClick', { buttonId: 'btn-curriculum-tech-join', buttonName: 'Join Now - Tech Curriculum' });
+    window.open(JOIN_SPARK, '_blank');
+  }}
+>
+        🎯 Join Now
       </button>
-
-      <div style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
-        <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
-          💡 Early joiners get priority access and exclusive benefits
-        </p>
-      </div>
+      <button 
+  id="btn-curriculum-tech-syllabus"
+  data-button="curriculum-tech-syllabus"
+  className="btn-secondary"
+  style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
+  onClick={() => {
+    trackEvent('ButtonClick', { buttonId: 'btn-curriculum-tech-syllabus', buttonName: 'View Full Syllabus - Tech' });
+    window.open('https://forms.gle/pGGb7CsGwt3vZgte6', '_blank');
+    // here have to paste curriculum link notion or gamma
+  }}
+>
+  📄To Explore Curriculum
+</button>
+        
     </div>
-  );
+  </div>
+</div>
+);
+}
+// RESPONSIVE AI Content Component
+function PremiumAIContent() {
+return (
+<div className="curriculum-ai-content" style={{
+animation: 'fadeIn 0.5s ease',
+background: 'var(--bg-glass)',
+backdropFilter: 'blur(30px)',
+border: '2px solid rgba(239, 68, 68, 0.3)',
+borderRadius: '32px',
+padding: '5rem 4rem',
+textAlign: 'center',
+maxWidth: '900px',
+margin: '0 auto',
+boxShadow: '0 30px 90px rgba(239, 68, 68, 0.3)'
+}}>
+<div className="curriculum-ai-icon" style={{ fontSize: '6rem', marginBottom: '2rem', animation: 'bounce 2s infinite' }}>🤖</div>
+<h3 className="curriculum-ai-title" style={{
+fontSize: '3rem',
+fontWeight: 900,
+marginBottom: '1.5rem',
+background: 'linear-gradient(135deg, #a855f7, #ef4444)',
+WebkitBackgroundClip: 'text',
+WebkitTextFillColor: 'transparent',
+backgroundClip: 'text',
+letterSpacing: '-1px'
+}}>
+AI Automation & AI Agents Curriculum
+</h3>
+  <div className="curriculum-ai-badge" style={{
+    background: 'rgba(239, 68, 68, 0.15)',
+    border: '3px solid #ef4444',
+    borderRadius: '60px',
+    padding: '1.25rem 3rem',
+    display: 'inline-block',
+    marginBottom: '2.5rem',
+    animation: 'pulse 2s infinite'
+  }}>
+    <p style={{ fontSize: '1.5rem', fontWeight: 800, color: '#ef4444', margin: 0 }}>
+      🔥 RELEASING SOON
+    </p>
+  </div>
+
+  <p className="curriculum-ai-desc" style={{ fontSize: '1.4rem', color: 'var(--text-secondary)', lineHeight: '1.9', marginBottom: '2rem', maxWidth: '700px', margin: '0 auto 2rem' }}>
+    This cutting-edge curriculum is currently being developed with the latest AI technologies and industry best practices.
+  </p>
+
+  <p className="curriculum-ai-subdesc" style={{ fontSize: '1.2rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '3.5rem', maxWidth: '700px', margin: '0 auto 3.5rem' }}>
+    Be the first to access our revolutionary AI Automation & Agents program. Join the waitlist now to get exclusive early access and special pricing!
+  </p>
+
+  <button 
+  id="btn-curriculum-ai-waitlist"
+  data-button="curriculum-ai-waitlist"
+  className="btn-primary curriculum-ai-cta" 
+  style={{ fontSize: '1.3rem', padding: '1.5rem 4rem', boxShadow: '0 12px 40px rgba(239, 68, 68, 0.4)' }}
+  onClick={() => {
+    trackEvent('ButtonClick', { 
+      buttonId: 'btn-curriculum-ai-waitlist', 
+      buttonName: 'Join Waitlist - AI Curriculum',
+      destination: JOIN_WAITLIST
+    });
+    window.open(JOIN_WAITLIST, '_blank');
+  }}
+>
+  🚀 Join the Waitlist
+</button>
+
+  <div className="curriculum-ai-footer" style={{ marginTop: '3.5rem', paddingTop: '2.5rem', borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+    <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
+      💡 Early joiners get priority access, exclusive benefits, and special launch pricing
+    </p>
+  </div>
+</div>
+);
 }
 
 export default function App() {
@@ -8728,6 +9089,308 @@ font-size: 0.95rem;
 font-size: 0.85rem;
 }
 }
+/* ==========================================
+   CURRICULUM RESPONSIVE STYLES
+   ========================================== */
+
+/* Tablet and Below (1024px) */
+@media (max-width: 1024px) {
+  .curriculum-header h3 {
+    font-size: 2rem !important;
+  }
+  
+  .curriculum-card-icon-box {
+    width: 60px !important;
+    height: 60px !important;
+    font-size: 2rem !important;
+  }
+  
+  .curriculum-card-title {
+    font-size: 1.3rem !important;
+  }
+  
+  .curriculum-item-title {
+    font-size: 1.1rem !important;
+  }
+}
+
+/* Tablet Portrait (768px) */
+@media (max-width: 768px) {
+  .curriculum-header {
+    padding: 2rem !important;
+  }
+  
+  .curriculum-header h3 {
+    font-size: 1.8rem !important;
+  }
+  
+  .curriculum-header p {
+    font-size: 1rem !important;
+  }
+  
+  .curriculum-card {
+    padding: 1.5rem !important;
+  }
+  
+  .curriculum-card-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 1rem !important;
+  }
+  
+  .curriculum-card-icon-box {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.8rem !important;
+  }
+  
+  .curriculum-card-title {
+    font-size: 1.2rem !important;
+  }
+  
+  .curriculum-arrow-btn {
+    position: absolute !important;
+    top: 1.5rem !important;
+    right: 1.5rem !important;
+  }
+  
+  .curriculum-item {
+    padding: 1.25rem !important;
+  }
+  
+  .curriculum-item-title {
+    font-size: 1rem !important;
+  }
+  
+  .curriculum-item-desc {
+    font-size: 0.95rem !important;
+  }
+  
+  .curriculum-cta-section {
+    padding: 2rem !important;
+  }
+  
+  .curriculum-cta-section h3 {
+    font-size: 1.5rem !important;
+  }
+  
+  .curriculum-cta-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+  
+  .curriculum-cta-buttons button {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* Mobile (640px) */
+@media (max-width: 640px) {
+  .curriculum-header {
+    padding: 1.5rem !important;
+    margin-bottom: 2rem !important;
+  }
+  
+  .curriculum-header h3 {
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .curriculum-header p {
+    font-size: 0.95rem !important;
+  }
+  
+  .curriculum-card {
+    padding: 1.25rem !important;
+  }
+  
+  .curriculum-card-header-content {
+    gap: 1rem !important;
+  }
+  
+  .curriculum-card-icon-box {
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 1.5rem !important;
+    border-radius: 12px !important;
+  }
+  
+  .curriculum-card-title {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .curriculum-arrow-btn {
+    width: 35px !important;
+    height: 35px !important;
+    top: 1.25rem !important;
+    right: 1.25rem !important;
+  }
+  
+  .curriculum-arrow-btn span {
+    font-size: 1.2rem !important;
+  }
+  
+  .curriculum-expanded-content {
+    margin-top: 1.5rem !important;
+    padding-top: 1.5rem !important;
+  }
+  
+  .curriculum-item {
+    padding: 1rem !important;
+    border-left-width: 3px !important;
+    border-radius: 8px !important;
+  }
+  
+  .curriculum-item-title {
+    font-size: 0.95rem !important;
+    gap: 0.5rem !important;
+  }
+  
+  .curriculum-item-title span {
+    font-size: 1.2rem !important;
+  }
+  
+  .curriculum-item-desc {
+    font-size: 0.9rem !important;
+    line-height: 1.6 !important;
+  }
+  
+  .curriculum-cta-section {
+    padding: 1.5rem !important;
+    margin-top: 3rem !important;
+  }
+  
+  .curriculum-cta-section h3 {
+    font-size: 1.3rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .curriculum-cta-buttons button {
+    font-size: 1rem !important;
+    padding: 1rem 2rem !important;
+  }
+  
+  /* AI Content Responsive */
+  .curriculum-ai-content {
+    padding: 3rem 2rem !important;
+  }
+  
+  .curriculum-ai-icon {
+    font-size: 4rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .curriculum-ai-title {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .curriculum-ai-badge {
+    padding: 0.75rem 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .curriculum-ai-badge p {
+    font-size: 1.1rem !important;
+  }
+  
+  .curriculum-ai-desc {
+    font-size: 1.1rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+  
+  .curriculum-ai-subdesc {
+    font-size: 1rem !important;
+    margin-bottom: 2.5rem !important;
+  }
+  
+  .curriculum-ai-cta {
+    font-size: 1.1rem !important;
+    padding: 1.25rem 2.5rem !important;
+  }
+  
+  .curriculum-ai-footer {
+    margin-top: 2.5rem !important;
+    padding-top: 2rem !important;
+  }
+  
+  .curriculum-ai-footer p {
+    font-size: 0.95rem !important;
+  }
+}
+
+/* Small Mobile (480px) */
+@media (max-width: 480px) {
+  .curriculum-header h3 {
+    font-size: 1.3rem !important;
+  }
+  
+  .curriculum-header p {
+    font-size: 0.9rem !important;
+  }
+  
+  .curriculum-card-title {
+    font-size: 0.95rem !important;
+  }
+  
+  .curriculum-item-title {
+    font-size: 0.9rem !important;
+  }
+  
+  .curriculum-item-desc {
+    font-size: 0.85rem !important;
+  }
+  
+  .curriculum-cta-section h3 {
+    font-size: 1.2rem !important;
+  }
+  
+  .curriculum-cta-buttons button {
+    font-size: 0.95rem !important;
+    padding: 0.875rem 1.5rem !important;
+  }
+  
+  .curriculum-ai-title {
+    font-size: 1.8rem !important;
+  }
+}
+
+/* Extra Small Mobile (375px - iPhone SE) */
+@media (max-width: 375px) {
+  .curriculum-header {
+    padding: 1.25rem !important;
+  }
+  
+  .curriculum-header h3 {
+    font-size: 1.2rem !important;
+  }
+  
+  .curriculum-card {
+    padding: 1rem !important;
+  }
+  
+  .curriculum-card-icon-box {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1.3rem !important;
+  }
+  
+  .curriculum-card-title {
+    font-size: 0.9rem !important;
+  }
+  
+  .curriculum-item {
+    padding: 0.875rem !important;
+  }
+  
+  .curriculum-cta-buttons button {
+    font-size: 0.9rem !important;
+    padding: 0.75rem 1.25rem !important;
+  }
+}
 
 `}</style>
   {/* Custom Cursor */}
@@ -8800,8 +9463,8 @@ font-size: 0.85rem;
               className="btn-primary" 
               style={{ width: '100%' }}
               onClick={() => {
-                trackButtonClick('modal-cta-workshop', 'Join First Free Introductory Session - Modal', JOIN_WORKSHOP);
-                window.open(JOIN_WORKSHOP, '_blank');
+                trackButtonClick('modal-cta-workshop', 'Join First Free Introductory Session - Modal', JOIN_SPARK);
+                window.open(JOIN_SPARK, '_blank');
                 setShowModal(false);
               }}
             >
@@ -8957,8 +9620,8 @@ font-size: 0.85rem;
       </p>
 
       <div className="limited-banner" onClick={() => {
-        trackButtonClick('btn-hero-limited-banner', 'Limited Banner - Hero', JOIN_WORKSHOP);
-        window.open(JOIN_WORKSHOP, '_blank');
+        trackButtonClick('btn-hero-limited-banner', 'Limited Banner - Hero', JOIN_SPARK);
+        window.open(JOIN_SPARK, '_blank');
       }}>
         <p className="limited-text">🔥 LIMITED - Only 5 Seats! Click to Enquire 🔥</p>
       </div>
@@ -8987,8 +9650,8 @@ font-size: 0.85rem;
           data-button="join-workshop-hero"
           className="btn-primary" 
           onClick={() => {
-            trackButtonClick('btn-join-workshop-hero', 'Join First Free Introductory Session - Hero', JOIN_WORKSHOP);
-            window.open(JOIN_WORKSHOP, '_blank');
+            trackButtonClick('btn-join-workshop-hero', 'Join First Free Introductory Session - Hero', JOIN_SPARK);
+            window.open(JOIN_SPARK, '_blank');
           }}
         >
           Join Now Skilastra Advanced Tech Curriculmn - SPARK INNOVATOR
@@ -9317,8 +9980,8 @@ font-size: 0.85rem;
           data-button="workshop-reserve"
           className="btn-primary" 
           onClick={() => {
-            trackButtonClick('btn-workshop-reserve', 'Reserve Your Seat - Workshop', JOIN_WORKSHOP);
-            window.open(JOIN_WORKSHOP, '_blank');
+            trackButtonClick('btn-workshop-reserve', 'Reserve Your Seat - Workshop', JOIN_SPARK);
+            window.open(JOIN_SPARK, '_blank');
           }}
         >
           Enquire Now
