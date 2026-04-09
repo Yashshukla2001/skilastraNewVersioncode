@@ -13,6 +13,7 @@ const CURRICULUM_MARKETING_SYLLABUS = 'https://your-notion-or-pdf-link-here.com'
 const INSTAGRAM_HANDLE = 'https://www.instagram.com/skil_astra_?igsh=eGFwazhwNXRuZ3hr&utm_source=qr';
 const GOOGLE_FORM_JOIN = 'https://forms.gle/pGGb7CsGwt3vZgte6';
 const JOIN_SPARK = 'https://forms.gle/pGGb7CsGwt3vZgte6';
+const JOIN_12TH_WORKSHOP = 'https://forms.gle/yQwmxNSbXwmH1DmL6';
 const GOOGLE_FORM_AMBASSADOR = 'https://forms.gle/WDKfBgDgJf71kftQA';
 const JOIN_WAITLIST = 'https://forms.gle/c5QT67gVwLqHqYKP6';
 const FOUNDER_DESK = 'https://forms.gle/9Z4urAr8DtzNgFDQA';
@@ -22,7 +23,7 @@ const EXSORA_WEBSITE = 'https://exsora.in';
 const CAREER_OPPORTUNITIES = 'https://forms.gle/ZHoxtqSevi5erxBP6';
 const EMAIL = 'yashshukla2411@gmail.com';
 const PHONE = '+918305144924';
-const WORKSHOP_DATE = new Date('2026-02-2T10:00:00+05:30');
+const WORKSHOP_DATE = new Date('2026-05-01T10:00:00+05:30');
 
 // GTM & Meta Pixel IDs - REPLACE WITH YOUR ACTUAL IDs
 const GTM_ID = 'GTM-PGVLXM85'; // Replace with your GTM ID
@@ -54,7 +55,7 @@ const LandingPage = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       const now = new Date().getTime();
-      const target = new Date('2026-02-02T10:00:00+05:30').getTime();
+      const target = new Date('2026-05-01T10:00:00+05:30').getTime();
       const distance = target - now;
       
       if (distance > 0) {
@@ -1748,7 +1749,7 @@ const FinalCTASection = () => (
 );
 
 // Privacy Policy Component - Add after LandingPage component
-const PrivacyPolicy = () => {
+const PrivacyPolicy = () => { nnnnnnnnnnnnnnnnnnnnnnnnnnnn  
   return (
     <div className="privacy-policy-container">
       <div className="privacy-policy-content">
@@ -2259,7 +2260,7 @@ function PremiumTechContent() {
   style={{ fontSize: '1.2rem', padding: '1.25rem 3rem' }}
   onClick={() => {
     trackEvent('ButtonClick', { buttonId: 'btn-curriculum-tech-join', buttonName: 'Join Now - Tech Curriculum' });
-    window.open(JOIN_SPARK, '_blank');
+    window.open(JOIN_12TH_WORKSHOP, '_blank');
   }}
 >
             🎯 Join Now
@@ -2917,7 +2918,7 @@ useEffect(() => {
   useEffect(() => {
     const interval = setInterval(() => {
       const now = new Date().getTime();
-      const target = new Date('2026-02-02T10:00:00+05:30').getTime();
+      const target = new Date('2026-05-01T10:00:00+05:30').getTime();
       const distance = target - now;
       
       if (distance > 0) {
@@ -9421,21 +9422,36 @@ font-size: 0.85rem;
             Welcome to Skilastra!
           </h2>
           <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', marginBottom: '1rem', lineHeight: 1.6 }}>
-            Join India's First Tech Revolution
+           ⚠️ Just Passed 12th? This Decision Will Decide Your Next 5 Years.
           </p>
           <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginBottom: '2rem', lineHeight: 1.6 }}>
-            Limited to 5 seats remains only! Be part of Dewas' first offline skill advancement ecosystem. Enquire now for our Advanced Tech Curriculumn SPARK INNOVATOR Starts From February 02, 2026.
+            Most students will waste time in random degrees.
+A few will build real skills, start earning early, and stay ahead.
+
+👉 The choice is yours.
+Introducing Skilastra’s Job-Ready Tech + AI Program
+Built for students who don’t want to stay average.
+
+No boring theory.
+No outdated syllabus.
+Only real skills, real projects, real outcomes.
+
           </p>
           
           <div style={{ background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(234, 88, 12, 0.1))', border: '2px solid #ef4444', borderRadius: '16px', padding: '1rem', marginBottom: '2rem' }}>
             <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ef4444', margin: 0 }}>
-              🔥 Only 5 Seats Available! 🔥
+              🔥 EARLY REGISTRATION NOW LIVE – LIMITED SEATS ONLY 🔥
             </p>
           </div>
 
           <div style={{ marginBottom: '2rem', marginTop: '2rem' }}>
-            <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem', background: 'linear-gradient(135deg, #a855f7, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-              Skilastra Advanced Tech Curriculum SPARK INNOVATOR Starts In:
+            <h2 style={{ fontSize: '1rem', fontWeight: 700, marginBottom: '1rem', lineHeight: 1.6, background: 'linear-gradient(135deg, #a855f7, #3b82f6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              This is Dewas’ first offline industry-ready tech program
+and seats are filling FAST.
+
+
+          
+          <br></br> <b> Launchpad 2026 Batch Starts In:</b>
             </h2>
             <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <div style={{ background: 'var(--bg-glass)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '12px', padding: '0.75rem 1rem', minWidth: '70px', textAlign: 'center' }}>
@@ -9463,12 +9479,14 @@ font-size: 0.85rem;
               className="btn-primary" 
               style={{ width: '100%' }}
               onClick={() => {
-                trackButtonClick('modal-cta-workshop', 'Join First Free Introductory Session - Modal', JOIN_SPARK);
-                window.open(JOIN_SPARK, '_blank');
+                trackButtonClick('modal-cta-workshop', 'Join First Free Introductory Session - Modal', JOIN_12TH_WORKSHOP);
+                window.open(JOIN_12TH_WORKSHOP, '_blank');
                 setShowModal(false);
               }}
             >
-              Join Now Skilastra Advanced Tech Curriculmn - SPARK INNOVATOR
+              🚨 If you’re serious about your future, don’t wait.
+Claim My Free Offline Career Clarity Session Now
+
             </button>
             <button 
               id="modal-cta-whatsapp"
@@ -9481,7 +9499,7 @@ font-size: 0.85rem;
                 setShowModal(false);
               }}
             >
-              💬 Connect on WhatsApp
+             👉 Secure Your Seat Now / Want Detailed Curriculum.
             </button>
           </div>
          
@@ -9566,8 +9584,8 @@ font-size: 0.85rem;
           data-button="join-header"
           className="btn-primary" 
           onClick={() => {
-            trackButtonClick('btn-join-header', 'Join - Header', GOOGLE_FORM_JOIN);
-            window.open(GOOGLE_FORM_JOIN, '_blank');
+            trackButtonClick('btn-join-header', 'Join - Header', JOIN_12TH_WORKSHOP);
+            window.open(JOIN_12TH_WORKSHOP, '_blank');
           }}
         >
           Join
@@ -9620,10 +9638,10 @@ font-size: 0.85rem;
       </p>
 
       <div className="limited-banner" onClick={() => {
-        trackButtonClick('btn-hero-limited-banner', 'Limited Banner - Hero', JOIN_SPARK);
-        window.open(JOIN_SPARK, '_blank');
+        trackButtonClick('btn-hero-limited-banner', 'Limited Banner - Hero', JOIN_12TH_WORKSHOP);
+        window.open(JOIN_12TH_WORKSHOP, '_blank');
       }}>
-        <p className="limited-text">🔥 LIMITED - Only 5 Seats! Click to Enquire 🔥</p>
+        <p className="limited-text">🔥 Claim My Free Dewas's First  Offline Career Clarity Session Now. 🔥</p>
       </div>
       <div className="countdown" style={{ marginBottom: '1rem' ,marginTop: 'auto'}}>
         <div className="countdown-item">
@@ -9650,11 +9668,11 @@ font-size: 0.85rem;
           data-button="join-workshop-hero"
           className="btn-primary" 
           onClick={() => {
-            trackButtonClick('btn-join-workshop-hero', 'Join First Free Introductory Session - Hero', JOIN_SPARK);
-            window.open(JOIN_SPARK, '_blank');
+            trackButtonClick('btn-join-workshop-hero', 'Join First Free Introductory Session - Hero', JOIN_12TH_WORKSHOP);
+            window.open(JOIN_12TH_WORKSHOP, '_blank');
           }}
         >
-          Join Now Skilastra Advanced Tech Curriculmn - SPARK INNOVATOR
+          👉 Reserve My Free Offline Career Clarity Session With Founder.
         </button>
         <button 
           id="btn-ambassador-hero"
