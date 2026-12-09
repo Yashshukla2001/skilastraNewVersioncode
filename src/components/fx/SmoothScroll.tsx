@@ -60,7 +60,31 @@ export function SmoothScroll() {
     if (!window.location.hash) lenisRef.current?.scrollTo(0, { immediate: true });
   }, [pathname]);
 
+  // A link to the page you're already on (the logo or "Home" on the home page, "About" on
+  // /about) changes nothing by itself, so take the visitor back to the top instead. Capture
+  // phase, because Next's Link cancels the click's default. Two frames later, so a menu
+  // drawer closed by the same click has released the scroll lock first.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const url = new URL(a.href, window.location.href);
+      const here = window.location;
+      if (url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search || url.hash) return;
+      requestAnimationFrame(() => requestAnimationFrame(scrollToTop));
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
+
   return null;
+}
+
+/** Back to the top: through Lenis when it is active, otherwise native scrolling. */
+export function scrollToTop() {
+  if (document.documentElement.classList.contains("lenis")) window.dispatchEvent(new CustomEvent("scroll-to", { detail: 0 }));
+  else window.scrollTo({ top: 0, behavior: reducedNow() ? "auto" : "smooth" });
 }
 
 export function lockScroll(locked: boolean) {
