@@ -17,8 +17,9 @@ import { absoluteUrl, pageMeta } from "@/lib/seo";
 import { atCentres } from "@/lib/where";
 
 export const metadata = pageMeta({
-  title: "For parents: fees, timings and trust",
-  description: `For parents: fees, timings, language, certificates and how enrolment works at ${site.name}, a tech, AI and marketing startup ecosystem with its first centre in ${site.location.city}. Visit with your child, then start with one affordable month before you decide.`,
+  title: "For Parents | Technology Learning in Dewas | Skilastra",
+  absolute: true,
+  description: "Understand Skilastra's learning approach, mentor support, practical work and enrolment questions. Visit our Dewas centre with your child.",
   path: "/parents",
 });
 
@@ -267,7 +268,7 @@ export default function ParentsPage() {
               </li>
               <li>
                 <Link href="/guides/book-a-demo-then-first-month" className="guide-link">
-                  Book a demo, then what to check in the first month
+                  Visit before you join, then what to check in the first month
                 </Link>
               </li>
             </ul>
@@ -283,9 +284,9 @@ export default function ParentsPage() {
         <div className="shell grid items-start gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="visit-title" className="t-display">
-              Come with your child
+              Understand the plan together.
             </h2>
-            <p className="t-lead mt-6 max-w-md text-chalk/85">Call before you come, so a mentor is free to show you around and fix your child&apos;s demo class.</p>
+            <p className="t-lead mt-6 max-w-md text-chalk/85">Call or WhatsApp before visiting so the team can set aside time for your questions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {tel ? (
                 <a href={tel} className="btn btn-primary !min-h-[3.3rem] !px-6">

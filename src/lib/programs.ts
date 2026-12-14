@@ -3,6 +3,7 @@ import { pathways } from "@/content/pathways";
 import { site } from "@/content/site";
 import { firstMonth, weeksIn } from "@/content/first-month";
 import { atCentres, centresOpen } from "@/lib/where";
+import { whatsappUrl } from "@/lib/contact";
 import type { Audience, Availability, DeliveryFormat, Program, ProgramCategory } from "@/content/types";
 
 export const availabilityMeta: Record<Availability, { label: string; tone: "live" | "soon" | "neutral" | "muted"; order: number }> = {
@@ -129,12 +130,15 @@ export function announcement(): Announcement | null {
   const list = visiblePrograms();
   // Facts that are always true, shown after the batch news in the ticker.
   const facts = [
+    "Tech, AI and career guidance. Meet Skilastra in Dewas.",
+    "Ask about current availability.",
     firstMonth.ticker,
-    `${list.length} cohorts: coding, full stack, DSA, data, AI and digital marketing`,
-    `${centresOpen()}, taught in Hindi and English`,
-    "Online batches coming soon",
-    "Bring Skilastra to your city",
+    "For students, parents, schools and colleges.",
+    "First centre: Dewas. Learning in Hindi and English.",
+    site.online.label,
   ];
+  const visit = { cta: "Book a Campus Visit", href: whatsappUrl(site.whatsappMessages.visit) ?? "/dewas#visit" };
+  if (facts.length) return { text: facts[0], short: "Meet Skilastra in Dewas", ...visit, items: facts };
   if (site.announcement) return { ...site.announcement, items: [site.announcement.text, ...facts] };
   const dated = list
     .filter((p) => (p.availability === "open" || p.availability === "upcoming") && p.startDate)

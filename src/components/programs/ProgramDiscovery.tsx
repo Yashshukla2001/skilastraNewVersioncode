@@ -127,7 +127,7 @@ export function ProgramDiscovery({ programs }: { programs: Program[] }) {
         opts={options.format}
         selected={filters.format}
         onToggle={(v) => toggle("format", v as DeliveryFormat)}
-        note={options.format.length < 2 ? `All current cohorts run in person at ${atCentres()}. Online batches are coming soon.` : undefined}
+        note={options.format.length < 2 ? `All current cohorts run in person at ${atCentres()}. No online launch date is confirmed yet.` : undefined}
       />
       {activeCount ? (
         <button type="button" className="self-start text-sm font-semibold underline underline-offset-4" onClick={() => setFilters((f) => ({ ...empty, q: f.q }))}>

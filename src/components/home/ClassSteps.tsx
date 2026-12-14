@@ -11,29 +11,29 @@ type Step = { title: string; body: string; note: string; photo: PhotoKey; video?
 
 const STEPS: Step[] = [
   {
-    title: "A short explanation on the board",
+    title: "Understand the concept",
     body: "One idea at a time, with a small example you can see working. Not a two-hour lecture you have to sit through.",
     note: "Hinglish mein, jaise samajh aaye",
     photo: "whiteboard",
     tone: "navy",
   },
   {
-    title: "You write the code yourself",
+    title: "Practise it yourself",
     body: "Laptops open. You type it, break it and fix it, while the mentor walks round the room and helps whoever is stuck.",
     note: "copy-paste se kuch nahi seekhte",
-    photo: "codeChris",
-    video: "devScreen",
+    photo: "macbookCode",
+    video: "handsCoding",
     tone: "paper",
   },
   {
-    title: "Doubts get answered in the room",
+    title: "Work through the difficulty",
     body: "Ask the moment you get stuck. Nobody waits for a doubt session next week, or types a question into a comment box and hopes.",
     note: "no question is too basic",
     photo: "pairCoding",
     tone: "navy",
   },
   {
-    title: "Each module ends with a project",
+    title: "Present what you've built",
     body: "A small app, a dashboard or a model you built and can explain. It goes on your GitHub, and you show it to the batch.",
     note: "this is what you show in interviews",
     photo: "laptopsRoom",
@@ -55,9 +55,9 @@ export function ClassSteps() {
       <div className="shell">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <h2 id="class-title" className="t-display md:col-span-7">
-            What happens in a class
+            How skills become working projects
           </h2>
-          <p className="t-lead text-ink-soft md:col-span-5">Same pattern in every cohort, from C to machine learning. Most batches meet for about two hours.</p>
+          <p className="t-lead text-ink-soft md:col-span-5">Explanation, practice, feedback and application. Each has a job to do.</p>
         </div>
 
         <div ref={ref} className="mt-14">

@@ -17,8 +17,11 @@ export function pageMeta({
   noindex,
   ownImage = false,
   type = "website",
+  absolute = false,
 }: {
   title: string;
+  /** Use the title exactly as written, without the " | Skilastra" ending. */
+  absolute?: boolean;
   description: string;
   path: string;
   noindex?: boolean;
@@ -26,12 +29,13 @@ export function pageMeta({
   type?: "website" | "article";
 }): Metadata {
   const images = ownImage ? {} : { images: [defaultImage] };
+  const share = absolute ? title : `${title} · ${site.name}`;
   return {
-    title,
+    title: absolute ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { title: `${title} · ${site.name}`, description, url: path, siteName: site.name, locale: site.locale, type, ...images },
-    twitter: { card: "summary_large_image", title: `${title} · ${site.name}`, description, ...images },
+    openGraph: { title: share, description, url: path, siteName: site.name, locale: site.locale, type, ...images },
+    twitter: { card: "summary_large_image", title: share, description, ...images },
     // A page's own robots value replaces the layout's, so preview deployments are handled here too.
     robots: isPreview ? { index: false, follow: false } : noindex ? { index: false, follow: true } : undefined,
   };

@@ -153,7 +153,6 @@ function Tank({ mode }: { mode: SceneMode }) {
           {credits}
           {actions}
         </div>
-        <p className="absolute bottom-3 left-5 text-xs text-white/40">Stock footage</p>
       </section>
     );
   }
@@ -186,7 +185,6 @@ function Tank({ mode }: { mode: SceneMode }) {
               </p>
               <LightLine progress={line} />
             </div>
-            <p className="absolute bottom-3 left-5 z-40 text-xs text-white/40">Stock footage</p>
           </div>
         </div>
         <div className="shell relative pb-[clamp(5rem,11vw,7.5rem)] pt-10 text-center">
@@ -237,7 +235,6 @@ function Tank({ mode }: { mode: SceneMode }) {
             </motion.div>
           </div>
         </div>
-        <p className="absolute bottom-3 left-5 z-40 text-xs text-white/40">Stock footage</p>
       </div>
     </section>
   );

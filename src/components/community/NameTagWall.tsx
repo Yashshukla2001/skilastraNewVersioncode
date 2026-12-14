@@ -52,7 +52,7 @@ function Wall({ mode }: { mode: SceneMode }) {
           <h2 id="who-title" className="t-display">
             Who&apos;s it for?
           </h2>
-          <p className="hand mt-3 -rotate-1 text-[1.6rem] text-[#ffe36e]">honestly, anyone who&apos;s curious</p>
+          <p className="hand mt-3 -rotate-1 text-[1.6rem] text-[#ffe36e]">Bring your curiosity. Contribute what you can.</p>
         </div>
         <div ref={pinBox} className="relative h-[230vh]">
           <div ref={box} className="stage flex flex-col justify-center overflow-hidden px-[var(--gutter)] py-4">
@@ -82,7 +82,7 @@ function Wall({ mode }: { mode: SceneMode }) {
             <h2 id="who-title" className="t-display">
               Who&apos;s it for?
             </h2>
-            <p className="hand mt-3 -rotate-1 text-[1.8rem] text-[#ffe36e]">honestly, anyone who&apos;s curious</p>
+            <p className="hand mt-3 -rotate-1 text-[1.8rem] text-[#ffe36e]">Bring your curiosity. Contribute what you can.</p>
             <motion.p style={animate ? { opacity: promiseOpacity } : undefined} className="t-lead mt-6 text-ink-soft">
               {community.promise}
             </motion.p>

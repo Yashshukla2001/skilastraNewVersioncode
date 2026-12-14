@@ -6,8 +6,9 @@ import { visibleProjects } from "@/lib/collections";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Projects",
-  description: "Projects built by Skilastra students: the problem, what they built, the technology and the team.",
+  title: "Student Projects & Demonstrations | Skilastra",
+  absolute: true,
+  description: "Explore published Skilastra projects, their problems, technical decisions and contributors. See what learners can explain and demonstrate.",
   path: "/projects",
 });
 
@@ -19,8 +20,8 @@ export default function ProjectsPage() {
       <PageHero
         video="devScreen"
         photo="macbookCode"
-        title={"Student projects"}
-        note="samples for now, real ones as batches finish"
+        title={"Work with a name\nbehind it."}
+        note="Project briefs, working demos and the people who built them."
         size="mega"
         crumbs={[{ href: "/projects", label: "Projects" }]}
         intro="Each project page shows the problem, what was built, the tools used and who built it."

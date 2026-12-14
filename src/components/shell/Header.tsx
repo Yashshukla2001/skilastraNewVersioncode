@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav } from "@/content/navigation";
 import { site } from "@/content/site";
 import { visiblePrograms, categoryMeta, categoryOrder } from "@/lib/programs";
-import { fullAddress, telUrl, whatsappUrl } from "@/lib/contact";
+import { fullAddress, telUrl, visitHref, whatsappUrl } from "@/lib/contact";
 import { lockScroll } from "@/components/fx/SmoothScroll";
 import { WhatsAppIcon } from "@/components/icons";
 import { cn } from "@/lib/cn";
@@ -179,7 +179,7 @@ export function Header() {
                                     ))}
                                   <div className="col-span-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                                     <p className="text-ink-soft">
-                                      All cohorts run in person at {atCentres()}. Online batches are coming soon.
+                                      All cohorts run in person at {atCentres()}. Online learning: no launch date confirmed yet.
                                     </p>
                                     <div className="flex gap-2">
                                       <Link href="/programs" className="btn btn-ink !min-h-10 text-sm">
@@ -221,9 +221,9 @@ export function Header() {
                   <span className="tabular-nums">{site.contact.phoneDisplay?.replace("+91 ", "")}</span>
                 </a>
               ) : null}
-              <Link href="/#first-month" className="btn btn-primary hidden !min-h-11 !rounded-xl !px-4 text-[0.95rem] sm:inline-flex">
-                Book your demo
-              </Link>
+              <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary hidden !min-h-11 !rounded-xl !px-4 text-[0.95rem] sm:inline-flex">
+                Book a Campus Visit
+              </a>
               <button
                 type="button"
                 className="grid size-11 place-items-center rounded-xl border border-white/15 bg-white/5 xl:hidden"
@@ -284,9 +284,9 @@ export function Header() {
               </ul>
             </nav>
             <div className="shell relative flex flex-col gap-3 border-t border-white/10 py-6">
-              <Link href="/#first-month" onClick={() => setDrawer(false)} className="btn btn-primary w-full">
-                Book your demo
-              </Link>
+              <a href={visitHref()} target="_blank" rel="noopener noreferrer" onClick={() => setDrawer(false)} className="btn btn-primary w-full">
+                Book a Campus Visit
+              </a>
               <div className="grid grid-cols-2 gap-3">
                 {tel ? (
                   <a href={tel} className="btn btn-ghost">

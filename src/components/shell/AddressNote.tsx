@@ -26,7 +26,7 @@ export function AddressNote({ className }: { className?: string }) {
           </a>
         ) : null}
         <a href={mapsUrl()} target="_blank" rel="noopener noreferrer" className="btn !min-h-10 border-[#1f1d14]/35 !px-4 text-sm text-[#1f1d14] hover:border-[#1f1d14]">
-          Directions <ExternalLink className="size-4" aria-hidden />
+          Get Directions <ExternalLink className="size-4" aria-hidden />
         </a>
       </div>
     </div>

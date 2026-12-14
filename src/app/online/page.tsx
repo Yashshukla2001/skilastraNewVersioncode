@@ -12,8 +12,9 @@ import { pageMeta } from "@/lib/seo";
 import { atCentres } from "@/lib/where";
 
 export const metadata = pageMeta({
-  title: "Online cohorts (coming soon)",
-  description: `Skilastra online batches are being planned. Join the waitlist and tell us which cohort you want online. Until then, every cohort runs in person at ${atCentres()}.`,
+  title: "Online Learning Interest List | Skilastra",
+  absolute: true,
+  description: "Register your interest in online technology learning with Skilastra. No launch date is confirmed. In-person learning is available at our Dewas centre.",
   path: "/online",
 });
 
@@ -34,14 +35,14 @@ export default function OnlinePage() {
         video="coffeeDev"
         photo="macbookProgramming"
         size="mega"
-        title={"Online batches\nare coming"}
-        note="not open yet, we'll message you first"
+        title={"Online learning:\nregister your interest"}
+        note="No launch date confirmed. Share what you want to learn."
         crumbs={[{ href: "/online", label: "Online" }]}
         intro={`We're preparing live online classes for people anywhere in India who can't come to a centre. Until they open, every cohort runs in person at ${atCentres()}.`}
         actions={
           <>
             <a href="#waitlist" className="btn btn-primary">
-              Join the waitlist
+              Register your interest
             </a>
             <Link href="/dewas" className="btn btn-ghost">
               Learn in person in {site.location.city}
@@ -80,9 +81,8 @@ export default function OnlinePage() {
           <div className="lg:col-span-5">
             <div className="relative rotate-2 overflow-hidden rounded-xl border border-white/10">
               <div className="relative aspect-[4/3]">
-                <MediaFrame seed="online-side" src={photos.laptopTable.url} alt="" className="absolute inset-0" />
+                <MediaFrame seed="online-side" src={photos.laptopTable.url} alt={photos.laptopTable.alt} className="absolute inset-0" />
               </div>
-              <span className="absolute bottom-2 right-3 text-xs text-white/60">Stock photo</span>
             </div>
           </div>
         </div>
@@ -91,13 +91,13 @@ export default function OnlinePage() {
       <section id="waitlist" aria-labelledby="wl-title" className="section scroll-mt-20 bg-night">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHead title="Join the waitlist" id="wl-title">
+            <SectionHead title="Register your interest" id="wl-title">
               Tell us which cohort you want online. The cohorts with the most requests open first.
             </SectionHead>
             <ContactActions className="mt-8" message={site.whatsappMessages.online} subject="Online waitlist" variant="ink" />
           </div>
           <div className="lg:col-span-7">
-            <Enquiry kind="student" enquiryType="Online waitlist" intro="I'd like to join the waitlist for the online cohorts." submitLabel="Join the waitlist" />
+            <Enquiry kind="student" enquiryType="Online waitlist" intro="I'm interested in online learning with Skilastra." submitLabel="Register your interest" />
           </div>
         </div>
       </section>

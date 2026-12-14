@@ -30,7 +30,7 @@ export function LeadTeam() {
           The lead team
         </h2>
         <p className="t-lead mt-5 max-w-2xl text-ink-soft">
-          Two co-founders, in the room in {site.location.city}: one running the learning, one running how the world finds out about it and the team that carries it.
+          Yash Shukla and Saloni Satpute lead {site.name}, supported by the team behind its learning, operations, outreach and community.
         </p>
         <ul className="mx-auto mt-14 grid max-w-4xl gap-10 sm:grid-cols-2 lg:gap-14">
           {people.map((m, i) => (

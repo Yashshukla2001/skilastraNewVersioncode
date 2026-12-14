@@ -11,17 +11,17 @@
  */
 export const firstMonth = {
   /** One line used in the ticker, notes and cards. */
-  short: "Book your demo. Then start with one real month at a very affordable price.",
+  short: "Visit the centre, meet a mentor and find your starting point.",
   /** The same line for the batch ticker above the navbar. */
-  ticker: "Demo classes are open: book your demo, then start with one affordable month",
-  kicker: "Book your demo",
-  title: ["See it for yourself.", "Then decide."] as const,
-  body: "Come and try a class before you decide. Sit in with the mentors, see how we teach and check whether the pace suits you. If it feels right, start with one real month at a very affordable price: the same mentors, the actual timetable, building from day one.",
+  ticker: "Visit the centre. Meet the mentors. See how we work.",
+  kicker: "Your first step",
+  title: ["Meet the people", "behind your next step."] as const,
+  body: "Visit our Dewas centre, meet a mentor and see how learning works here. Discuss your interests, starting level and available options before deciding what to join.",
   offer: {
-    kicker: "How you start here",
-    title: "Book a demo. Then start your month.",
-    body: "Book your demo first and see how it feels. If it's right for you, begin with a first month at a very affordable price, then carry on with the cohort.",
-    price: "Ask us for the demo timings and the first-month price: visit, call or WhatsApp us.",
+    kicker: "Your first step",
+    title: "Find your starting point.",
+    body: "Tell us what you want to learn or build. Meet the team and discuss a suitable starting point, available sessions, time commitment and fees before you enrol.",
+    price: "Ask about available sessions, the learning plan and confirmed fees.",
   },
   /** The timeline in the homepage section: only a drawn sliver for the demo (no length is stated), then the first month, thirty days. */
   demoDays: 2,

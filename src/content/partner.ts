@@ -9,15 +9,15 @@
  */
 
 export const partner = {
-  title: "Bring Skilastra to your city.",
+  title: "Build your city's Skilastra centre.",
   intro:
-    "You provide the infrastructure: the space, computer systems and furniture. We bring and run everything else, from the brand and cohorts to mentors, marketing and events. Your city's students get a place to learn tech and AI by building, without moving away.",
+    "Provide a suitable local space, systems and furniture. Discuss a partnership in which Skilastra coordinates the brand, learning delivery, mentors and agreed operating support. Investment, responsibilities and commercial terms are agreed in writing.",
 
   /** The whole "You" column: one line, the infrastructure. */
   you: [
     {
       title: "The infrastructure",
-      body: "A ready, accessible centre in your city, set up with the basics. We check it with you and share a setup plan.",
+      body: "A suitable space with the agreed systems, furniture and local support. We assess readiness together before committing to a launch.",
       items: [
         { title: "Space", body: "A ready, accessible place in your city." },
         { title: "Computer systems", body: "Working systems for a batch of students." },
@@ -62,10 +62,10 @@ export const partner = {
   ],
 
   business: [
-    { title: "Demand is growing", body: "More students in smaller cities want tech, AI and marketing skills, and there are few good places to learn them in person." },
-    { title: "A model that already runs", body: "Skilastra's first centre runs offline in Dewas today. Come and see it working before you decide." },
-    { title: "You don't need to know tech", body: "We run the teaching, the cohorts and the day-to-day. You provide and look after the infrastructure." },
-    { title: "Students find you", body: "Our marketing, Instagram reels and events bring students to your city's centre." },
+    { title: "Assess demand in your city", body: "More students in smaller cities want tech, AI and marketing skills, and there are few good places to learn them in person." },
+    { title: "See our Dewas centre", body: "Skilastra's first centre runs offline in Dewas today. Come and see it working before you decide." },
+    { title: "Agree who handles each responsibility", body: "Skilastra coordinates learning delivery and mentors; you provide and look after the infrastructure. Responsibilities are agreed in writing." },
+    { title: "Plan local outreach together", body: "We plan how students in your city hear about the centre, with events and outreach agreed together." },
   ],
 
   honest: "No guaranteed income or ROI promises. Real terms are shared on a call and in writing.",

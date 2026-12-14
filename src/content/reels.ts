@@ -34,11 +34,11 @@ export interface Reel {
 }
 
 export const reels: Reel[] = [
-  { caption: "A bug I fixed today, and how I found it", topic: "Debugging", builder: null, stockVideo: "devScreen", stockPhoto: "macbookCode", url: null, sample: true },
-  { caption: "Recursion, explained in 30 seconds", topic: "DSA", builder: null, stockVideo: "codeScreen", stockPhoto: "codeText", url: null, sample: true },
-  { caption: "Demo: the app our team built this week", topic: "Full stack", builder: null, stockVideo: "classroomTeam", stockPhoto: "computerLab", url: null, sample: true },
-  { caption: "One AI tool that saves me an hour a day", topic: "AI", builder: null, stockVideo: "engineer", stockPhoto: "aiBrain", url: null, sample: true },
-  { caption: "From idea to pitch: our Skilastra Tank prep", topic: "Startups", builder: null, stockVideo: "presentation", stockPhoto: "laptopsRoom", url: null, sample: true },
+  { caption: "Python dictionaries, on the big screen", topic: "Python", builder: null, video: "/media/reels/reel-board.mp4", poster: "/media/reels/reel-board.jpg", url: null, sample: false },
+  { caption: "Explaining what I built to the mentor", topic: "Project review", builder: null, video: "/media/reels/reel-presents.mp4", poster: "/media/reels/reel-presents.jpg", url: null, sample: false },
+  { caption: "The batch, mid-session", topic: "Inside Skilastra", builder: null, video: "/media/reels/reel-students.mp4", poster: "/media/reels/reel-students.jpg", url: null, sample: false },
+  { caption: "Writing code at the lab", topic: "Coding", builder: null, video: "/media/reels/reel-coding.mp4", poster: "/media/reels/reel-coding.jpg", url: null, sample: false },
+  { caption: "Debugging on the laptop", topic: "Debugging", builder: null, video: "/media/reels/reel-laptop.mp4", poster: "/media/reels/reel-laptop.jpg", url: null, sample: false },
 ];
 
 export const reelSteps = [

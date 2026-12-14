@@ -42,7 +42,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
               </h2>
               <p className="hand on-rule text-[1.35rem] text-[#2340c7]">We confirm the final fee before you pay, and tell you if instalments are available.</p>
               <p className="hand on-rule text-[1.35rem] text-[#2340c7]">
-                Book a demo first, then start with one month at a very affordable price.{" "}
+                Discuss your learning goal, starting level, timetable and fees with the team.{" "}
                 <a href="#first-month" className="underline decoration-2 underline-offset-4 hover:text-[#d9302c]">
                   How it works
                 </a>

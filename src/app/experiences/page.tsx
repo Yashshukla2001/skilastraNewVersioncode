@@ -14,8 +14,9 @@ import { pageMeta } from "@/lib/seo";
 export const revalidate = 3600; // keeps upcoming/past event labels current
 
 export const metadata = pageMeta({
-  title: "Experiences",
-  description: "Skilastra in action — offline sessions, workshops, hackathons, project demos, community moments and campus events.",
+  title: "Inside Skilastra | Projects, Sessions & Community",
+  absolute: true,
+  description: "See approved photos, videos and work from Skilastra: technology learning, student demonstrations, campus sessions and the 404 Club community.",
   path: "/experiences",
 });
 
@@ -31,10 +32,10 @@ export default function ExperiencesPage() {
         video="presentation"
         photo="laptopsRoom"
         size="mega"
-        title={"Photos and\nvideos"}
-        note="stock for now, ours from the centre are coming"
-        crumbs={[{ href: "/experiences", label: "Experiences" }]}
-        intro="This is where photos from our classes, build days and campus workshops will go. Until we've taken enough of our own, the pictures here are stock and are marked that way."
+        title={"Inside Skilastra"}
+        note="from our Dewas centre"
+        crumbs={[{ href: "/experiences", label: "Inside Skilastra" }]}
+        intro="Photos and short clips from sessions at our Dewas centre: the lab, the mentors and the students building their work."
         actions={
           <>
             <Link href="/events" className="btn btn-primary">
@@ -65,7 +66,7 @@ export default function ExperiencesPage() {
             />
             <figcaption className="mt-4 flex flex-wrap justify-between gap-2 text-sm text-muted">
               <span>{reel ? reel.caption : "Highlight reel"}</span>
-              {reel?.placeholder ? <span className="text-xs">Stock footage</span> : null}
+              {reel?.placeholder ? <span className="text-xs">Stock</span> : null}
             </figcaption>
           </figure>
         </div>
@@ -164,7 +165,7 @@ export default function ExperiencesPage() {
             <p className="t-lead text-ink-soft">We run workshops, hackathons and short bootcamps at colleges and schools in and around Dewas.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/institutions#plan" className="btn btn-ink">
-                Plan a session
+                Discuss an Institution Partnership
               </Link>
               <Link href="/contact" className="btn btn-ghost">
                 Contact the team

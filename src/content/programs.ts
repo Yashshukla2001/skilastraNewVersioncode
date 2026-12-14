@@ -1,6 +1,5 @@
 import type { Audience, CurriculumModule, FAQ, Level, Program, ProgramCategory } from "./types";
 import { photos, videos, type PhotoKey, type VideoKey } from "./stock";
-import { startsWithFirstMonth } from "./first-month";
 import { atCentres } from "@/lib/where";
 
 /**
@@ -83,34 +82,30 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "Do you help with placements?",
-    a: "We help you get ready: real projects, a portfolio, resume reviews and interview practice. We don't promise jobs or placements — the work you do is what we guarantee.",
+    a: "Your first consultation is free. Get career counselling, résumé reviews, interview preparation and referrals for suitable internships and jobs.",
   },
   {
-    q: "Can I attend a demo class first?",
-    a: "Yes. Book a demo to see how the cohort is taught. If it suits you, start with the first month at a very affordable price, in a real batch with the same mentors, and decide after that whether to carry on. Call or WhatsApp us for demo timings and the first-month price.",
+    q: "Can I visit before I join?",
+    a: "Yes. Book a campus visit: meet a mentor, see how the cohort is taught and discuss your starting level, available sessions, time commitment and fees before you enrol.",
   },
   {
     q: "Are classes online or offline?",
-    a: `All current batches are offline, in person at ${atCentres()}. Online batches are coming soon — join the waitlist on the Online page to hear first.`,
+    a: `All current batches are offline, in person at ${atCentres()}. No online launch date is confirmed. Register your interest on the Online page.`,
   },
   {
     q: "Where is the centre?",
-    a: "Our first centre is in Dewas, Madhya Pradesh, and classes there are offline, in person. Call or WhatsApp +91 83051 44924 and we'll share directions (the full address is on the contact page), and make sure a mentor is free to show you around.",
+    a: "First Floor, Sendhav Building, opposite Pioneer Public School, Dewas, Madhya Pradesh 455001. Open Monday to Sunday, 12 PM to 9 PM. Call or WhatsApp +91 83051 44924 before you come.",
   },
   {
     q: "Do I need my own laptop?",
-    a: "A laptop is recommended so you can keep building at home. If you don't have one yet, talk to the team before enrolling and they'll suggest options.",
+    a: "We have a computer lab at the centre, but your own laptop is better so you can keep building at home.",
   },
 ];
 
 /** Short cohorts (a month or less) don't start with a first month, so their demo answer differs. */
 function commonFaqs(duration: string): FAQ[] {
-  if (startsWithFirstMonth(duration)) return COMMON_FAQS;
-  return COMMON_FAQS.map((f) =>
-    f.q === "Can I attend a demo class first?"
-      ? { q: f.q, a: "Yes. Book a demo, visit the centre, meet a mentor and ask anything before you join. Call or WhatsApp us for the timings." }
-      : f,
-  );
+  void duration;
+  return COMMON_FAQS;
 }
 
 /** Every cohort gets a coding clip; a cohort can override it with `video`. */

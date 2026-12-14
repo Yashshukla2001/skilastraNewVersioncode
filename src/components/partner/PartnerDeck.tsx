@@ -76,7 +76,7 @@ function Deck({ mode }: { mode: SceneMode }) {
               <li key={s.title} className="min-w-0">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
                   <MediaFrame seed={`deck-${i}`} src={photos[s.photo].url} video={s.video ? videos[s.video].base : undefined} alt="" className="absolute inset-0" sizes="(max-width: 768px) 100vw, 50vw" />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">{s.video ? "Stock footage" : "Stock photo"}</span>
+                  {!s.video && photos[s.photo].credit.source !== "Skilastra" ? <span className="absolute bottom-3 right-3 rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">Stock photo</span> : null}
                 </div>
                 <p className="mt-5 text-sm font-semibold text-[#9db7ff]">
                   {pad(i + 1)} · {s.group}
@@ -155,7 +155,7 @@ function Deck({ mode }: { mode: SceneMode }) {
           <div className="stage flex flex-col gap-4 overflow-hidden px-[var(--gutter)] pb-5 pt-3">
             <div className="relative aspect-[16/10] shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-[#0a0f20]">
               {pictures("100vw")}
-              <span className="absolute bottom-3 right-3 z-[20] rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">{s.video ? "Stock footage" : "Stock photo"}</span>
+              {!s.video && photos[s.photo].credit.source !== "Skilastra" ? <span className="absolute bottom-3 right-3 z-[20] rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">Stock photo</span> : null}
             </div>
             {progress}
             <div ref={textBox} aria-hidden className="min-h-0 flex-1">
@@ -203,7 +203,7 @@ function Deck({ mode }: { mode: SceneMode }) {
 
           <div className="relative col-span-7 h-[min(calc(100svh_-_var(--header-h)_-_4rem),42rem)] overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0a0f20]">
             {pictures("60vw")}
-            <span className="absolute bottom-4 right-4 z-[20] rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">{s.video ? "Stock footage" : "Stock photo"}</span>
+            {!s.video && photos[s.photo].credit.source !== "Skilastra" ? <span className="absolute bottom-4 right-4 z-[20] rounded-full bg-black/45 px-2 py-0.5 text-[10px] text-white/75">Stock photo</span> : null}
           </div>
         </div>
       </div>

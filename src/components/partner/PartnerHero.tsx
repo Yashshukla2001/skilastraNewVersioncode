@@ -78,7 +78,6 @@ export function PartnerHero() {
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#060912] to-transparent" />
         <div className="tx-grid absolute inset-0 opacity-60 [mask-image:radial-gradient(70%_60%_at_70%_40%,#000,transparent_75%)]" />
       </div>
-      <span className="absolute bottom-4 right-5 text-[10px] text-white/45">Stock footage</span>
 
       <div className="shell relative grid items-center gap-14 pb-20 lg:grid-cols-12 lg:pb-28">
         <div className="min-w-0 lg:col-span-6">

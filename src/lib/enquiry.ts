@@ -162,10 +162,8 @@ export function summarise(p: EnquiryPayload, labels: { interest?: string } = {})
 
 const studentIntro = (topic?: string, cohort?: string) => {
   switch (topic) {
-    case "Book a demo":
-      return cohort ? `I'd like to book a demo class for ${cohort}.` : "I'd like to book a demo class.";
-    case "Start with the first month":
-      return cohort ? `I'd like to start ${cohort} with the first month.` : "I'd like to start with the first month.";
+    case "Book my free consultation":
+      return "I'd like to book my free first career consultation. Please share a suitable time.";
     case "Visit the centre":
       return "I'd like to visit the centre.";
     case "Get career counselling":

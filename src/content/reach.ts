@@ -18,12 +18,12 @@
 export const reach = {
   note: "one centre today",
   title: "Started in Dewas. Built to travel.",
-  intro: "The Dewas centre is where Skilastra runs today: cohorts, mentors in the room, demo days and Skilastra Tank. It's set up so that another city can have its own.",
+  intro: "Dewas is home to our first centre. We're developing the learning, community and operational foundations for future partnerships. New locations will be listed when confirmed.",
   figure: "An illustration, not a map. Dewas is our only centre today.",
   /** Read by screen readers in place of the moving picture. */
   summary: "An illustration: Dewas lit up in the middle, rings spreading out from it, then lines reaching out to empty places, ending on one marked 'your city?'.",
   beats: [
-    { name: "Dewas, today", line: "Our first centre is open on Beema Road, with cohorts, batches and events run in person." },
+    { name: "Dewas, today", line: "Our first centre is open in Sendhav Building, with learning, sessions and events run in person." },
     { name: "Elsewhere", line: "In a partner city, we run the teaching, cohorts and events. A local partner provides the space, systems and furniture." },
     { name: "Your city?", line: "If you'd like one in yours, tell us. Terms are shared plainly, in writing, with no promises on income or returns." },
   ],

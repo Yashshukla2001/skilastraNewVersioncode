@@ -39,9 +39,42 @@ export interface TourFilm {
 
 export const centreTour = {
   title: "Walk through the centre",
-  note: "the real one, on Beema Road",
+  note: "the real one, in Dewas",
   intro: "This is where the cohorts happen: the room, the desks and the wall the projects end up on. Have a look, then come and see it in person.",
-  stops: [] as TourStop[],
+  stops: [
+    {
+      name: "The lab",
+      title: "Where the classes happen",
+      caption: "Rows of computers, a projector at the front and room for every student to build at their own desk.",
+      photo: "/media/real/dewas-lab-class-in-session.jpg",
+      alt: "Students at the computers in the Skilastra lab, Dewas",
+      video: "/media/real/video/class-wide.mp4",
+    },
+    {
+      name: "The screen",
+      title: "Explained on the big screen",
+      caption: "A mentor walks through the concept with real examples, then everyone tries it.",
+      photo: "/media/real/yash-teaching-python.jpg",
+      alt: "Yash Shukla teaching a Python session in front of the projector",
+      video: "/media/real/video/board-explain.mp4",
+    },
+    {
+      name: "Your desk",
+      title: "Practise it yourself",
+      caption: "Laptops open. You write the code, get stuck, and work through it with help nearby.",
+      photo: "/media/real/student-coding-laptop.jpg",
+      alt: "A student writing code on her laptop at Skilastra",
+      video: "/media/real/video/hands-coding.mp4",
+    },
+    {
+      name: "The review",
+      title: "Show what you built",
+      caption: "Students explain their work to a mentor and take the feedback back to their desk.",
+      photo: "/media/real/class-with-banner.jpg",
+      alt: "A Skilastra session with the Skilastra banner beside the screen",
+      video: "/media/real/video/student-presents.mp4",
+    },
+  ] as TourStop[],
   /** Optional walk-through film, with sound, shown after the stops. */
   film: null as TourFilm | null,
   /**

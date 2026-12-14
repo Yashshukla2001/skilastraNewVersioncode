@@ -56,7 +56,7 @@ export function VideoWall() {
           className={cn("shell relative z-20 text-center", animate ? "pointer-events-none absolute inset-x-0 top-[3.5%]" : "mb-10")}
         >
           <h2 id="wall-title" className="t-display mx-auto max-w-[18ch] !text-[clamp(2rem,3.6vw,3.2rem)]">
-            The kind of things you’ll build here
+            Put your skills to work
           </h2>
           {animate ? <p className="hand mx-auto mt-1 text-2xl text-[#a9c1ff]">keep scrolling</p> : null}
         </motion.div>
@@ -94,7 +94,7 @@ export function VideoWall() {
               animate ? (phone ? "absolute inset-x-4 bottom-4 text-center" : "absolute right-6 top-5 text-right") : "mt-4 text-center",
             )}
           >
-            Stock footage for now. Our own class videos are coming.
+            Filmed at the Skilastra centre in Dewas.
           </p>
         </motion.div>
       </div>

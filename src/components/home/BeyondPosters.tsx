@@ -87,9 +87,9 @@ function Beyond({ mode }: { mode: SceneMode }) {
       <section ref={section} aria-labelledby="beyond-title" className="relative bg-deep pt-20">
         <div className="shell">
           <h2 id="beyond-title" className="t-display">
-            More than classes
+            Practice with a purpose
           </h2>
-          <p className="t-lead mt-4 text-ink-soft">Hackathons, startup builds, pitching, real projects and coding contests. This is where you use what you learn, with a deadline and an audience.</p>
+          <p className="t-lead mt-4 text-ink-soft">Use your skills in build challenges, project reviews, coding contests and pitch practice. Contact the team for the next confirmed activity.</p>
           {wa ? (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-6">
               <WhatsAppIcon className="size-4" /> Ask what&apos;s coming up
@@ -122,10 +122,10 @@ function Beyond({ mode }: { mode: SceneMode }) {
           {split ? <div aria-hidden className="pointer-events-none absolute inset-y-0 left-full w-14 bg-gradient-to-r from-deep to-transparent" /> : null}
           <div className="max-w-2xl">
             <h2 id="beyond-title" className={cn("t-display", split && "!text-[clamp(2.3rem,4vw,3.6rem)]")}>
-              More than classes
+              Practice with a purpose
             </h2>
             <p className={cn("mt-4 text-ink-soft", split ? "text-[1.05rem] leading-relaxed" : "t-lead")}>
-              Hackathons, startup builds, pitching, real projects and coding contests. This is where you use what you learn, with a deadline and an audience.
+              Use your skills in build challenges, project reviews, coding contests and pitch practice. Contact the team for the next confirmed activity.
             </p>
           </div>
           {wa ? (
@@ -217,7 +217,6 @@ function Poster({
             <p className={cn("mt-3 text-ink-soft", phone && "text-[0.95rem] leading-snug")}>{item.body}</p>
             {lines}
           </div>
-          <span className="absolute right-4 top-3 text-xs text-white/50">Stock footage</span>
         </article>
       ) : item.tone === "paper" ? (
         <article className={cn(base, "paper sheet-shadow rounded-md")}>
@@ -229,7 +228,7 @@ function Poster({
               <div className={cn("relative flex-1 overflow-hidden bg-panel", phone ? "min-h-[2.75rem]" : "min-h-[4.5rem]")}>
                 <MediaFrame seed={`poster-${item.slug}`} src={p.url} alt="" reveal={false} className="absolute inset-0" sizes="18rem" />
               </div>
-              <figcaption className="hand absolute inset-x-0 bottom-1.5 text-center text-base text-[#2340c7]">stock photo</figcaption>
+              <figcaption className="hand absolute inset-x-0 bottom-1.5 text-center text-base text-[#2340c7]">{p.credit.source === "Skilastra" ? "at skilastra" : "stock photo"}</figcaption>
             </figure>
             <p className={cn("mt-6 text-ink-soft", phone && "mt-4 text-[0.95rem] leading-snug")}>{item.body}</p>
           </div>

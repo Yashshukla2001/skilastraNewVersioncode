@@ -26,24 +26,25 @@ const ENGAGEMENT_PHOTOS = [
 ];
 
 export const metadata = pageMeta({
-  title: "Coding & AI workshops for colleges and schools",
+  title: "School & College Technology Partnerships | Skilastra",
+  absolute: true,
   description:
-    "Coding, AI, web and DSA workshops, seminars and hackathons for colleges, schools and student clubs in and around Dewas, planned with your faculty.",
+    "Bring AI workshops, technology learning and Skilastra-managed campus delivery to schools and colleges in Dewas, Indore, Ujjain and Bhopal.",
   path: "/institutions",
 });
 
 const audiences = [
-  { who: "Principals and directors", need: "who want something practical for students, run properly from start to finish" },
-  { who: "Faculty and HoDs", need: "who want sessions that add to the syllabus instead of repeating it" },
-  { who: "Placement and career cells", need: "who want students using the tools recruiters actually ask about" },
-  { who: "Student clubs and fest teams", need: "who need a workshop, talk or hackathon for their tech fest" },
+  { who: "School and college leaders", need: "who want a technology offering they can explain clearly to parents and students." },
+  { who: "Faculty teams", need: "looking for practical activities, current tools and delivery support that fits the academic calendar." },
+  { who: "Career and placement teams", need: "looking to strengthen student projects, technical preparation and professional exposure." },
+  { who: "Student communities", need: "planning workshops, coding challenges or hackathons with a defined format and delivery team." },
 ];
 
 const commitments = [
-  { title: "Students build something", body: "Every session has laptops open and something working at the end, not 60 slides." },
-  { title: "Pitched at the right level", body: "First-years and final-years need different sessions. We match tools and difficulty to the batch." },
-  { title: "We come to you", body: "Our team runs it on your campus and sorts out logistics with your faculty coordinator." },
-  { title: "We ask how it went", body: "After the session we check what worked and suggest a sensible next step, if there is one." },
+  { title: "Planning, curriculum and mentor coordination", body: "We plan the sessions, prepare the material and coordinate the mentors who deliver them." },
+  { title: "Practical work and student assessments", body: "Students work on practical tasks, and we assess their progress against the agreed goals." },
+  { title: "Managed by Skilastra", body: "The institution provides all computers and infrastructure. Skilastra does not arrange hardware." },
+  { title: "Quality control and progress reviews", body: "We review delivery and student progress with your team at agreed points." },
 ];
 
 export default function InstitutionsPage() {
@@ -54,14 +55,14 @@ export default function InstitutionsPage() {
         video="campusWalk"
         photo="campusGroup"
         size="mega"
-        title={"Workshops for colleges\nand schools"}
-        note="in and around Dewas"
-        crumbs={[{ href: "/institutions", label: "Institutions" }]}
-        intro="Coding, AI, web development and DSA sessions on your campus, planned with your faculty. One afternoon, a week-long bootcamp or a full hackathon."
+        title={"Your campus. Your students.\nOur technology team."}
+        note="Dewas, Indore, Ujjain and Bhopal"
+        crumbs={[{ href: "/institutions", label: "For institutions" }]}
+        intro="Schools and colleges in Dewas, Indore, Ujjain and Bhopal can book a standalone seminar or workshop or choose ongoing support. Your institution provides the computers and infrastructure. Skilastra manages lab operations, mentors, sessions and assessments."
         actions={
           <>
             <a href="#plan" className="btn btn-primary">
-              Plan a session
+              Discuss an Institution Partnership
             </a>
             <a href="#engagements" className="btn btn-ghost">
               See what we run
@@ -75,7 +76,7 @@ export default function InstitutionsPage() {
           <div className="paper torn-top sheet-shadow rounded-b-xl md:rotate-[0.4deg]">
             <div className="paper-body pb-10 pt-12">
               <h2 id="who-title" className="font-display text-[1.6rem] font-bold leading-[var(--rule)] [font-stretch:88%] md:leading-[calc(var(--rule)*2)]">
-                Who usually gets in touch
+                For institutions ready to put technology into practice
               </h2>
               <ul className="mt-2 grid gap-x-12 md:grid-cols-2">
                 {audiences.map((a) => (
@@ -93,7 +94,7 @@ export default function InstitutionsPage() {
         <Link href="/talks" className="chalkboard board-frame group relative block overflow-hidden rounded-xl px-8 py-12 md:px-14">
           <p className="chalk chalk-yellow text-[1.6rem]">new: talks by Yash Shukla</p>
           <h2 id="talks-band" className="mt-2 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-none text-[#f3f1e8] [font-stretch:82%]">
-            Career clarity, AI and the future, for your students
+            Give students a clearer view of the work ahead.
           </h2>
           <p className="mt-4 max-w-2xl text-[#e6e3d6]/85">Tech careers, options after 10th and 12th, Yash&apos;s journey, motivation talks and tech seminars, at your school or college.</p>
           <span className="chalk mt-6 inline-block text-[1.4rem] underline decoration-2 underline-offset-8 group-hover:decoration-[#f5e27a]">see the talks and book one</span>
@@ -104,9 +105,9 @@ export default function InstitutionsPage() {
         <div className="shell">
           <div className="grid gap-6 md:grid-cols-12 md:items-end">
             <h2 id="eng-title" className="t-h2 md:col-span-7">
-              What we can run
+              A first session. An ongoing partnership.
             </h2>
-            <p className="t-lead text-chalk/75 md:col-span-5">Pick one, combine a few, or tell us what you have in mind.</p>
+            <p className="t-lead text-chalk/75 md:col-span-5">Begin with an AI seminar or practical workshop. For ongoing delivery, agree a plan covering mentors, learning goals, lab use, assessments and progress reviews.</p>
           </div>
           <HoverPreviewList
             className="mt-14 border-t border-line"
@@ -147,11 +148,10 @@ export default function InstitutionsPage() {
               <h2 id="how-title" className="t-h2">
                 How it works
               </h2>
-              <p className="t-lead mt-6 text-chalk/75">From your first message to the day of the session.</p>
+              <p className="t-lead mt-6 text-chalk/75">We agree the scope, schedule, responsibilities and review points before delivery begins.</p>
               <div className="relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl border border-white/10">
                 <MediaFrame seed="inst-how" src={photos.projectorRoom.url} video={videos.campusWalk.base} alt={videos.campusWalk.title} className="absolute inset-0" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep/70 to-transparent" />
-                <span className="absolute bottom-3 right-4 text-xs text-white/55">Stock footage</span>
               </div>
             </div>
           </div>
@@ -173,7 +173,7 @@ export default function InstitutionsPage() {
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="commit-title" className="t-display">
-              What you can expect
+              What Skilastra takes responsibility for
             </h2>
           </div>
           <div className="lg:col-span-7">
@@ -193,14 +193,14 @@ export default function InstitutionsPage() {
         <div className="shell grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="plan-title" className="t-display">
-              Plan a session
+              Discuss an Institution Partnership
             </h2>
             <p className="t-lead mt-6 text-chalk/75">
-              Send us the basics. We&apos;ll call to talk through the students, what you want them to get out of it, the format and dates. Nothing is fixed until you agree.
+              Share your institution, student age group, available lab and preferred timeline. We&apos;ll discuss a suitable first engagement, ongoing support and
+              responsibilities on each side.
             </p>
             <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl border border-white/10 lg:block">
               <MediaFrame seed="campus-session" src={photos.classroomLaptop.url} video={videos.presentation.base} alt={videos.presentation.title} className="absolute inset-0" />
-              <span className="absolute bottom-3 right-4 text-xs text-white/55">Stock footage</span>
             </div>
             <ContactActions
               className="mt-8"

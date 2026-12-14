@@ -38,7 +38,6 @@ export function VideoBand({
           {children ? <div className="mt-5 text-lg text-ink-soft">{children}</div> : null}
           {actions ? <div className={cn("mt-8 flex flex-wrap gap-3", align === "center" && "justify-center")}>{actions}</div> : null}
           {kicker ? <p className="hand mt-6 -rotate-1 text-2xl text-[#ffe36e]">{kicker}</p> : null}
-          <p className="mt-8 text-xs text-white/50">Stock footage</p>
         </div>
       </div>
     </section>

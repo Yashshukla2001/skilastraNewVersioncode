@@ -24,7 +24,7 @@ import { isPreview } from "@/lib/deploy";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: tech, AI and startup ecosystem, starting in ${site.location.city}`,
+    default: `${site.name} | Tech, AI & Career Ecosystem in ${site.location.city}`,
     template: `%s | ${site.name}`,
   },
   description: site.seoDescription,

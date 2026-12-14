@@ -66,14 +66,13 @@ function Reels({ mode }: { mode: SceneMode }) {
 
   const intro = (
     <div>
-      <p className="hand text-[clamp(1.4rem,2.2vw,1.9rem)] text-[#ff8fb3]">on Instagram</p>
+      <p className="hand text-[clamp(1.4rem,2.2vw,1.9rem)] text-[#ff8fb3]">filmed at the centre</p>
       <h2 id="reels-title" className="t-display mt-1 short:lg:!text-[clamp(2.2rem,3.8vw,3.4rem)]">
-        Our builders, on camera.
+        The person behind the project matters.
       </h2>
       <p className="t-lead mt-5 max-w-xl text-chalk/85 short:lg:mt-3 short:lg:text-[1.02rem] short:lg:leading-relaxed">
-        A lot of {site.name} happens on Instagram. Builders from our cohorts teach what they&apos;ve learned in short reels: a bug they fixed, a concept in 30
-        seconds, a demo of what their team built. They get real exposure and a portfolio of videos they can show anyone. You get to see what learning here
-        actually looks like.
+        Meet the people learning and building at {site.name}. Watch them explain a problem, demonstrate a project and describe their contribution. We publish
+        approved student work with credit and consent.
       </p>
     </div>
   );

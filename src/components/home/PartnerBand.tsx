@@ -34,13 +34,13 @@ export function PartnerBand() {
 
       <div className="shell relative grid items-center gap-12 py-[clamp(4.5rem,9vw,7.5rem)] lg:grid-cols-12">
         <div className="min-w-0 lg:order-2 lg:col-span-6">
-          <p className="font-display text-lg font-semibold text-[#9db7ff] [font-stretch:92%]">Partner with us</p>
+          <p className="font-display text-lg font-semibold text-[#9db7ff] [font-stretch:92%]">City partnerships</p>
           <h2 id="partner-band-title" className="t-display mt-2">
-            Bring {site.name} to your city.
+            Build your city&apos;s {site.name} centre.
           </h2>
           <p className="t-lead mt-4 max-w-xl text-chalk/75">
-            {site.name} started in {site.location.city} and is growing city by city. You provide the infrastructure: space, computer systems and furniture. We bring and run
-            everything else, from the brand and cohorts to mentors, marketing and events.
+            Our first centre is in {site.location.city}. We&apos;re exploring partnerships with people who can provide suitable space and systems, with {site.name}
+            coordinating agreed learning and operations. Discuss the model for your city.
           </p>
 
           <form onSubmit={submit} className="mt-8 max-w-md">
@@ -63,7 +63,7 @@ export function PartnerBand() {
             </div>
           </form>
           <Link href="/partner" className="mt-6 inline-flex font-semibold text-[#9db7ff] underline decoration-[#5b8cff]/50 underline-offset-[6px] transition-colors hover:text-white">
-            How partnering works
+            Explore city partnerships
           </Link>
         </div>
 

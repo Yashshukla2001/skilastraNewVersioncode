@@ -12,11 +12,11 @@ import type { PhotoKey, VideoKey } from "./stock";
 export const community = {
   name: "404 Club",
   /** Shown as the page title. */
-  headline: "The 404 Club: Dewas's tech & AI community",
+  headline: "Dewas’s First Tech & AI Community",
   status: "Now open",
   by: "Yash Shukla",
   intro:
-    "An offline community for anyone in and around Dewas who wants a career in tech or AI, or is simply curious about it. Meet people, build things together, find opportunities and hear about what's happening, in person.",
+    "Find people who share your interest in tech and something worth building together. Join 404 Club for meetups, events, free workshops and hackathons. Meet collaborators, share what you're working on, and get job openings and hiring alerts from the community. Membership is free and open to everyone.",
   /** "Hello, I'm…" name tags: who it's for. */
   tags: [
     "in 10th, picked maths",
@@ -43,7 +43,7 @@ export const community = {
     { flap: "MENTORS", line: "People a few steps ahead who can tell you what actually worked." },
   ],
   promise:
-    "Open to everyone, whatever you study or did study. You don't need to be a Skilastra student, and you don't need to know how to code yet.",
+    "For students, developers, creators, working professionals and founders interested in technology. You can explore the community without enrolling in paid learning at Skilastra.",
 };
 
 /**
@@ -73,7 +73,7 @@ export const talks = {
   title: "Talks for schools and colleges",
   by: "Yash Shukla",
   intro:
-    "Students often have to choose a stream, a degree or a career without anyone explaining what the options actually are. Yash Shukla comes to your school or college to talk about tech careers, AI and what the future looks like, honestly and in a way students can use.",
+    "Invite Yash Shukla for a conversation about AI, technology careers and building useful skills. We plan the session around your students' stage and questions, with practical examples and time for discussion.",
   /** Talk topics. Not a sequence. */
   topics: [
     { title: "Career clarity in tech", body: "What developers, data analysts, AI engineers, designers and founders actually do, and how people get there." },
@@ -81,7 +81,7 @@ export const talks = {
     { title: "After 10th and 12th", body: "Maths or not, BCA vs BTech vs diploma, and how to pick without guessing." },
     { title: "Making the most of college", body: "For BCA and BTech students: projects, internships, coding practice and what to start in first year." },
     { title: "Yash's journey", body: "The story behind starting Skilastra in Dewas, and what he learned along the way." },
-    { title: "Motivation and mindset", body: "Dealing with doubt, comparison and pressure, and building habits that last longer than a motivational video." },
+    { title: "Decisions, ownership and execution", body: "Dealing with doubt, comparison and pressure, and building habits that last longer than a motivational video." },
     { title: "Hands-on tech sessions", body: "Live demos and short build-alongs: a website, an AI tool or a small app, made in front of the students." },
     { title: "Seminars for faculty", body: "How AI tools are changing teaching and what students now need from their institution." },
   ],

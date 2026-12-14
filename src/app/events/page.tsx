@@ -10,8 +10,9 @@ import { absoluteUrl, pageMeta } from "@/lib/seo";
 export const revalidate = 3600; // re-evaluate upcoming/past status hourly
 
 export const metadata = pageMeta({
-  title: "Events & workshops",
-  description: "Upcoming Skilastra workshops, college sessions, seminars, hackathons, bootcamps and community events — plus highlights from past ones.",
+  title: "Tech Events, AI Workshops & Hackathons | Skilastra",
+  absolute: true,
+  description: "Find confirmed Skilastra technology events, AI workshops, campus sessions and community activities in Dewas. Check dates and participation details.",
   path: "/events",
 });
 
@@ -42,8 +43,8 @@ export default function EventsPage() {
         video="college"
         photo="contestDesks"
         size="mega"
-        title={"Events and\nworkshops"}
-        note="a good way to try us before a full cohort"
+        title={"Build, discuss and meet\nat Skilastra."}
+        note="Workshops, campus sessions and community activities."
         crumbs={[{ href: "/events", label: "Events" }]}
         intro="One-day workshops, college sessions, hackathons and short bootcamps, at the centre or on your campus."
       />
@@ -61,7 +62,7 @@ export default function EventsPage() {
           ) : (
             <div className="rounded-2xl border border-dashed border-ink/20 p-10">
               <p className="t-h3">No events are scheduled right now</p>
-              <p className="mt-2 max-w-lg text-chalk/70">New workshops and sessions are announced here first. Ask the team to hear about the next one.</p>
+              <p className="mt-2 max-w-lg text-chalk/70">Check this page for confirmed dates, eligibility and registration. Contact the team to ask about the next opportunity to participate.</p>
               <Link href="/contact" className="btn btn-primary mt-6">
                 Ask about upcoming events
               </Link>
@@ -91,7 +92,7 @@ export default function EventsPage() {
         className="pt-[var(--section-y)]"
         actions={
           <Link href="/institutions#plan" className="btn btn-primary">
-            Plan a session
+            Discuss an Institution Partnership
           </Link>
         }
       >

@@ -35,7 +35,6 @@ export function HeroBackdrop({ seed, video, photo }: { seed: string; video?: Vid
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-r from-deep via-deep/85 to-deep/35" />
       <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-deep to-transparent" />
-      <p className="absolute right-5 top-4 hidden text-xs text-white/50 sm:block">Stock footage</p>
     </div>
   );
 }

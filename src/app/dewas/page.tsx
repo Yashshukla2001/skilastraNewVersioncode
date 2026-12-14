@@ -19,13 +19,11 @@ import { sortPrograms, visiblePrograms } from "@/lib/programs";
 import { absoluteUrl, pageMeta } from "@/lib/seo";
 import { fullAddress, placeLd } from "@/lib/contact";
 import { centreTour } from "@/content/centre-tour";
-import { fitDescription } from "@/lib/search";
 
 export const metadata = pageMeta({
-  title: `Coding, AI & digital marketing classes in ${site.location.city}`,
-  description: fitDescription(
-    `${site.name}'s ${site.location.city} centre on Beema Road: in-person classes in coding, Python, Java, full stack, DSA, data, AI and digital marketing, with real projects.`,
-  ),
+  title: "Skilastra Dewas | Coding, AI & Career Guidance",
+  absolute: true,
+  description: "Visit Skilastra in Dewas for practical tech learning, AI and career guidance. Open daily, 12 PM to 9 PM. Book a campus visit or free first consultation.",
   path: "/dewas",
 });
 
@@ -45,9 +43,9 @@ const names = (list: { name: string }[]) => {
 };
 
 const localFaqs = (programs: ReturnType<typeof visiblePrograms>) => [
-  { q: `Where exactly is the ${site.location.city} centre?`, a: `${fullAddress() ?? `${site.location.city}, ${site.location.region}`}. It's opposite Pioneer Public School. Tap Directions on this page for the map, and call before you come.` },
+  { q: `Where exactly is the ${site.location.city} centre?`, a: `${fullAddress() ?? `${site.location.city}, ${site.location.region}`}. Open Monday to Sunday, 12 PM to 9 PM. Tap Get Directions on this page for the map, and call before you come.` },
   { q: "What are the batch timings?", a: "Most cohorts run weekday morning, weekday evening and weekend batches. Exact timings for the next batch are shared on enquiry." },
-  { q: "Can I visit before joining?", a: "Yes, please do. Call, WhatsApp or use the form on this page and we'll fix a time. You can also book a demo class first, then start with one month at a very affordable price if it feels right." },
+  { q: "Can I visit before joining?", a: "Yes, please do. Book a campus visit on WhatsApp, call, or use the form on this page and we'll fix a time to meet the team." },
   { q: "Are classes taught in Hindi or English?", a: "Both. Classes are mostly in Hinglish, with all code, notes and material in English." },
   {
     q: `Which coding classes in ${site.location.city} suit a complete beginner?`,
@@ -61,7 +59,7 @@ const localFaqs = (programs: ReturnType<typeof visiblePrograms>) => [
     q: "Do cohorts include a practical internship?",
     a: "Many cohorts end with an internship-style project: you build something for a real or realistic business problem, document it and present it. It's hands-on experience, not a job offer or a paid internship unless we say so in writing.",
   },
-  { q: "Is there an online option?", a: "Not yet. Online batches are being planned; until then every cohort runs in person in Dewas. You can join the online waitlist." },
+  { q: "Is there an online option?", a: "No launch date is confirmed. In-person learning is available at our Dewas centre. Interested in online learning? Register your interest on the Online page." },
 ];
 
 export default function DewasPage() {
@@ -101,8 +99,8 @@ export default function DewasPage() {
         video="classroomTeam"
         photo="computerLab"
         size="mega"
-        title={`Tech & AI,\nbuilt in ${site.location.city}`}
-        note="Beema Road, opposite Pioneer Public School"
+        title={`${site.location.city}.\nWhere Skilastra begins.`}
+        note="First Floor, Sendhav Building, opposite Pioneer Public School"
         crumbs={[{ href: "/dewas", label: `${site.location.city} centre` }]}
         intro={`${programs.length} hands-on cohorts, from your first line of code to AI agents and growth marketing, plus hackathons and startup builds, all in person at Skilastra’s first centre, here in ${site.location.city}.`}
         actions={
@@ -128,7 +126,6 @@ export default function DewasPage() {
               <div className="relative aspect-[4/3]">
                 <MediaFrame seed="dewas-class" src={photos.computerLab.url} video={videos.classroomTeam.base} alt={videos.classroomTeam.title} className="absolute inset-0" />
               </div>
-              <span className="absolute bottom-2 right-3 text-xs text-white/60">Stock footage</span>
             </div>
           </div>
           <div className="paper torn-top sheet-shadow rounded-b-xl lg:col-span-7 lg:rotate-[0.6deg]">
@@ -185,15 +182,15 @@ export default function DewasPage() {
       <section id="visit" className="section scroll-mt-20" aria-labelledby="visit-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHead title="Book your demo, or visit us" id="visit-title">
-              Tell us what you want to learn and when you can come. We&apos;ll fix your demo class, show you around, answer everything and share the first-month price. We&apos;ll call
+            <SectionHead title="Meet the team at our Dewas centre" id="visit-title">
+              Tell us what you want to learn and when you can come. We&apos;ll show you around, answer your questions and discuss a suitable starting point. We&apos;ll call
               or WhatsApp to confirm a time.
             </SectionHead>
             <CentreMap className="mt-8" />
             <ContactActions className="mt-6" message={site.whatsappMessages.visit} subject={`Visit — ${site.location.city} centre`} />
           </div>
           <div className="card p-5 sm:p-8 lg:col-span-7">
-            <Enquiry kind="student" enquiryType={`${site.location.city} centre: demo / visit / first month`} defaultTopic="Book a demo" submitLabel="Book your demo" />
+            <Enquiry kind="student" enquiryType={`${site.location.city} centre: campus visit`} defaultTopic="Visit the centre" submitLabel="Book a Campus Visit" />
           </div>
         </div>
       </section>
@@ -216,8 +213,8 @@ export default function DewasPage() {
       <section className="shell pb-[var(--section-y)]" aria-label="Online coming soon">
         <Link href="/online" className="sticky-note group relative block -rotate-1 p-8 text-[#2b2a1f] transition-transform hover:rotate-0 md:p-10">
           <span className="hand block text-2xl text-[#2340c7]">not in {site.location.city}?</span>
-          <span className="mt-1 block font-display text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight [font-stretch:88%]">Online batches are coming. Join the waitlist and we&apos;ll message you first.</span>
-          <span className="mt-4 inline-block font-semibold underline decoration-2 underline-offset-4">Join the online waitlist</span>
+          <span className="mt-1 block font-display text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight [font-stretch:88%]">Interested in online learning? Register your interest.</span>
+          <span className="mt-4 inline-block font-semibold underline decoration-2 underline-offset-4">Register your interest</span>
         </Link>
       </section>
     </>

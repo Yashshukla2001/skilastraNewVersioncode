@@ -186,7 +186,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "Want to do this with a mentor in the room? Skilastra's cohorts in Dewas work the same build-first way, and everyone starts with one affordable month. [See the cohorts](/programs).",
+        text: "Want to do this with a mentor in the room? Skilastra's cohorts in Dewas work the same build-first way, and you can visit the centre before you join. [See the cohorts](/programs).",
       },
     ],
   },
@@ -270,9 +270,9 @@ export const guides: Guide[] = [
   },
   {
     slug: "book-a-demo-then-first-month",
-    short: "Book a demo, then your first month",
-    title: "Book a demo, then what to check in your first month",
-    description: "Book a demo to see how we teach, then start with one real, affordable month. Here is what a demo shows, what only a month can, and a checklist to judge any place you join.",
+    short: "Visit first, then decide",
+    title: "Visit before you join, then what to check in your first month",
+    description: "Visit the centre and meet a mentor before you enrol. Here is what to ask on a visit, what only the first weeks can show, and a checklist to judge any place you join.",
     topic: "How we teach",
     forWhom: "for students and parents comparing options",
     published: "2026-10-13",
@@ -281,9 +281,9 @@ export const guides: Guide[] = [
       { type: "p", text: firstMonth.body },
       {
         type: "p",
-        text: `So book a demo first. If it feels right, start with one full month at a deliberately affordable price, and decide after that. ${firstMonth.offer.price}`,
+        text: `So book a campus visit first, meet the team and ask your questions. ${firstMonth.offer.price}`,
       },
-      { type: "h2", id: "month", text: "What a month shows you that a demo can't" },
+      { type: "h2", id: "month", text: "What the first month shows you that a visit can't" },
       {
         type: "list",
         items: [
@@ -307,7 +307,7 @@ export const guides: Guide[] = [
         ],
       },
       { type: "p", text: "If most answers are yes, keep going. If they aren't, you've spent a month finding out, not a year." },
-      { type: "note", text: "Ready? [Book your demo](/dewas#visit): we'll fix a time, show you around and share the first-month price." },
+      { type: "note", text: "Ready? [Book a campus visit](/dewas#visit): we'll fix a time, show you around and answer your questions." },
     ],
   },
   {

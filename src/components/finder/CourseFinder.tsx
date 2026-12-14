@@ -523,7 +523,7 @@ function Result({
         </button>
       </div>
       <p className="mt-6 max-w-xl text-sm text-[#59617e]">
-        This is a starting point, not a verdict. Book a demo and a mentor will check whether it fits, and your first month will tell you for sure. Fees are indicative and confirmed before you pay.
+        This is a starting point, not a verdict. Book a campus visit and a mentor will check whether it fits. Fees are indicative and confirmed before you pay.
       </p>
     </div>
   );

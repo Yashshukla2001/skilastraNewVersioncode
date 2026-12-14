@@ -114,7 +114,7 @@ function RoomScene({ mode }: { mode: SceneMode }) {
   const head = (
     <div>
       <h2 id="room-title" className="t-h2">
-        From an empty room to a working centre.
+        Plan the centre before opening the doors.
       </h2>
     </div>
   );

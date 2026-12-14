@@ -24,9 +24,9 @@ export function YouUs() {
       <div aria-hidden className="tx-fade-y pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(45%_40%_at_15%_30%,rgba(49,87,255,0.12),transparent_70%)]" />
       <div className="shell">
         <h2 id="youus-title" className="t-display max-w-4xl">
-          One thing from you.
+          Local infrastructure.
           <br />
-          <span className="text-chalk/45">Twelve from us.</span>
+          <span className="text-chalk/45">Skilastra delivery.</span>
         </h2>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-0">

@@ -69,14 +69,14 @@ export default function Home() {
               </div>
             </div>
             <span aria-hidden className="tape absolute -top-3 left-10 h-7 w-28 -rotate-6" />
-            <p className="hand absolute -bottom-7 right-4 rotate-2 text-xl text-muted">stock footage</p>
           </div>
           <div className="lg:col-span-6">
             <h2 id="inst-title" className="t-display">
-              Workshops and talks at your college or school
+              Your campus. Skilastra&apos;s technology team.
             </h2>
             <p className="t-lead mt-6 max-w-xl text-ink-soft">
-              We come to your campus in and around {site.location.city} with laptops-open sessions, planned with your faculty. One afternoon or a full week.
+              Bring AI and technology learning to your students. Start with a campus session or discuss ongoing support for mentors, practical work, assessments and
+              delivery.
             </p>
             <ul className="mt-8 flex flex-wrap gap-2">
               {engagements.slice(0, 7).map((e) => (
@@ -87,14 +87,14 @@ export default function Home() {
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/institutions#plan" className="btn btn-primary">
-                Plan a session
+                Discuss an Institution Partnership
               </Link>
               <Link href="/institutions" className="btn btn-ghost">
-                What we run for institutions
+                For institutions
               </Link>
             </div>
             <Link href="/talks" className="sticky-note hand mt-10 inline-block -rotate-2 px-6 py-4 text-[1.4rem] leading-snug text-[#2b2a1f] transition-transform hover:rotate-0">
-              Yash Shukla also gives career and AI talks at schools and colleges. See the talks
+              Invite founder Yash Shukla to discuss AI, technology careers and the questions your students are asking.
             </Link>
           </div>
         </div>
@@ -109,7 +109,7 @@ export default function Home() {
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="faq-title" className="t-display">
-              Questions people ask us
+              Before you join Skilastra
             </h2>
             <div className="sticky-note hand mt-10 w-60 -rotate-2 p-5 text-[1.35rem] leading-snug">
               Something else?{" "}

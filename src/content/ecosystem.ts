@@ -76,15 +76,15 @@ export const engagements: Engagement[] = [
   { slug: "innovation-challenge", title: "Innovation challenges", summary: "Structured idea challenges where teams frame a problem and pitch a solution.", formats: ["One-day", "Multi-week"], bestFor: "Clubs and E-cells" },
   { slug: "hackathons", title: "Hackathons", summary: "Planned and run end to end: problem statements, mentoring, judging and demos.", formats: ["24–48 hours", "Weekend"], bestFor: "Tech fests and clubs" },
   { slug: "bootcamps", title: "Practical technology bootcamps", summary: "Intensive multi-day programs where every participant builds and presents a project.", formats: ["3–10 days"], bestFor: "Departments and placement cells" },
-  { slug: "custom", title: "Custom sessions", summary: "Designed around your students, schedule and goals.", formats: ["Any"], bestFor: "Specific institutional needs" },
+  { slug: "custom", title: "Ongoing campus technology partnerships", summary: "Mentors, practical work, assessments and lab operations, managed by Skilastra across the academic year.", formats: ["Any"], bestFor: "Specific institutional needs" },
 ];
 
 export const collaborationSteps = [
-  { title: "You tell us about your students", body: "Which year, which branch, roughly how many, and what you'd like them to come away with." },
-  { title: "We agree the format", body: "A single workshop, a series, a seminar or a hackathon, and how long it should be." },
-  { title: "We plan the content", body: "Topics, difficulty, software to install and what to bring, shaped around your batch." },
-  { title: "We run it on your campus", body: "Our team comes to you. Students work on laptops through the session." },
-  { title: "We follow up", body: "We check what worked with you and suggest a next step if it makes sense." },
+  { title: "Understand your students and resources", body: "Which year, which branch, roughly how many, and what you'd like them to come away with." },
+  { title: "Agree the scope and responsibilities", body: "A single workshop, a series, a seminar or a hackathon, and how long it should be." },
+  { title: "Plan mentors, activities and assessment", body: "Topics, difficulty, software to install and what to bring, shaped around your batch." },
+  { title: "Deliver on your campus", body: "Our team delivers on your campus, using the computers and lab your institution provides." },
+  { title: "Review progress with your team", body: "We review student progress with you and agree the next step." },
 ];
 
 export const institutionTypes = [
@@ -173,11 +173,11 @@ export const beyondClass: BeyondItem[] = [
 /** Skilastra Tank: our pitch event. Format only; confirm details before each edition. */
 export const tank = {
   name: "Skilastra Tank",
-  line: "Pitch your idea to a panel.",
+  line: "Give your idea a proper hearing.",
   /** The trailer's title cards, one per shot. Keep them true to the format (no pitch length,
    *  prizes or dates until they're confirmed for an edition). */
   cards: ["Your idea.", "One stage.", "Real questions."],
-  body: "Our own take on the TV pitch shows. Student teams pitch a startup idea, or a product they have built, to a panel of mentors and guests who ask the questions an investor would. You come away with honest feedback on the idea, the product and the pitch.",
+  body: "Skilastra Tank brings the pitch-room experience to learning: explain the problem, demonstrate your idea and answer questions. Contact the team for confirmed event details and participation requirements.",
   steps: [
     { title: "Register your team and idea", body: "Tell us the problem you want to solve and who is on the team." },
     { title: "Build and practise with mentors", body: "Make a prototype or a clear demo, and a short pitch. Mentors help you sharpen both." },

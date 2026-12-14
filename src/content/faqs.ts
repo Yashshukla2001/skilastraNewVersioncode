@@ -12,10 +12,10 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         q: "What is Skilastra?",
-        a: "A tech, AI and marketing startup ecosystem for India's cities, starting with Dewas, Madhya Pradesh, where our first centre is open. You learn coding, web development, DSA, data, AI and digital marketing by building, with mentors in the room, and take ideas further through hackathons, startup builds and Skilastra Tank. Skilastra is powered by Exsora.",
+        a: "India's first tech, AI and career ecosystem, starting with our first centre in Dewas, Madhya Pradesh. You learn coding, web development, DSA, data, AI and digital marketing by building, with mentors in the room, and take ideas further through hackathons, startup builds and Skilastra Tank. Skilastra is powered by Exsora.",
       },
       {
-        q: "How is this different from regular coaching?",
+        q: "How do learning, projects and community connect?",
         a: "Most of the class time goes on writing code, not listening. A topic is explained briefly, then you build it on your own laptop while the mentor helps. Each module ends with a small project, so after a few months you have work you can actually show.",
       },
       {
@@ -34,7 +34,7 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         q: "Where is the centre?",
-        a: "Our first centre is in Dewas, Madhya Pradesh, and classes there are offline, in person. Call or WhatsApp +91 83051 44924 and we'll share directions; the full address is on the contact page. Call before you come so someone is free to show you around.",
+        a: "First Floor, Sendhav Building, opposite Pioneer Public School, Dewas, Madhya Pradesh 455001. Open Monday to Sunday, 12 PM to 9 PM. Call or WhatsApp +91 83051 44924 before you come so the team can set aside time for you.",
       },
       {
         q: "What are the batch timings?",
@@ -45,12 +45,12 @@ export const faqGroups: FAQGroup[] = [
         a: "Every cohort page shows its fee. The fees are indicative for now; we confirm the final amount, and whether you can pay in instalments, before you pay anything.",
       },
       {
-        q: "Do you offer a demo class?",
-        a: "Yes. Book your demo first and see how we teach. If it feels right, start with one full month of real classes at a very affordable first-month price, then carry on with the cohort. Visit the centre, call or WhatsApp us for demo timings and the price.",
+        q: "Can I visit before I join?",
+        a: "Yes. Book a campus visit: meet a mentor, see how learning works here and discuss your starting level, available sessions, time commitment and fees before you enrol.",
       },
       {
-        q: "What does the first month cost?",
-        a: "It's kept very affordable on purpose, so that starting is an easy decision. We share the first-month price, along with the next batch dates, when you visit, call or WhatsApp us.",
+        q: "How do I find the right starting point?",
+        a: "Tell us what you want to learn or build. Meet the team and discuss a suitable starting point, available sessions, time commitment and fees before you enrol.",
       },
       {
         q: "Is it only classes, or are there hackathons and competitions too?",
@@ -66,7 +66,7 @@ export const faqGroups: FAQGroup[] = [
       },
       {
         q: "Do I need my own laptop?",
-        a: "It helps, because you can keep practising at home. If you don't have one yet, ask us before you join and we'll tell you what's possible at the centre.",
+        a: "We have a computer lab at the centre, but your own laptop is better so you can keep building at home.",
       },
       {
         q: "Do you promise placements?",
@@ -84,7 +84,7 @@ export const faqGroups: FAQGroup[] = [
       },
       {
         q: "Will there be online classes?",
-        a: `Yes, they're being planned. Until then every cohort runs in person at ${atCentres()}. Join the online waitlist and we'll message you when the first batch opens.`,
+        a: `No launch date is confirmed. In-person learning is available at ${atCentres()}. Register your interest on the Online page and we'll message you.`,
       },
     ],
   },

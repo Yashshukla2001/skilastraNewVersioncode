@@ -15,8 +15,9 @@ import { telUrl, whatsappUrl } from "@/lib/contact";
 import { absoluteUrl, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Partner with us: bring Skilastra to your city",
-  description: `Bring ${site.name}, a tech, AI and marketing startup ecosystem, to your city. You provide the infrastructure (space, computer systems, furniture); we bring and run the brand, cohorts, mentors, marketing, events and support. Apply to become a city partner.`,
+  title: "City Partnerships | Bring Skilastra to Your City",
+  absolute: true,
+  description: "Partner with Skilastra to bring technology learning to your city. Discuss infrastructure, mentor delivery, operations and the commercial model.",
   path: "/partner",
 });
 
@@ -54,7 +55,7 @@ export default function PartnerPage() {
             <h2 id="apply-title" className="t-display">
               Apply to partner
             </h2>
-            <p className="t-lead mt-5 text-chalk/75">Tell us about your city and your infrastructure. We&apos;ll call you to talk it through, with no obligation.</p>
+            <p className="t-lead mt-5 text-chalk/75">Share your city, available space, systems and involvement. We&apos;ll discuss feasibility, operating responsibilities and commercial terms before you invest.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {wa ? (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">

@@ -58,3 +58,12 @@ export function placeLd() {
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
   };
 }
+
+/** The main call to action everywhere: book a campus visit on WhatsApp. */
+export const visitHref = () => whatsappUrl(site.whatsappMessages.visit) ?? "/dewas#visit";
+/** Free first career consultation on WhatsApp. */
+export const consultationHref = () => whatsappUrl(site.whatsappMessages.consultation) ?? "/contact";
+/** Institution partnership enquiries go here until the team's Google Form link is ready. */
+export const institutionHref = "/institutions#plan";
+/** 404 Club registration (Google Form). */
+export const clubJoinUrl = "https://forms.gle/BAdZDhRQFgRHvYkq6";

@@ -20,6 +20,6 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     kicker: categoryMeta[p.category].label,
     title: p.name,
     note: [`In person in ${site.location.city}`, p.duration].filter(Boolean).join(" · "),
-    tag: startsWithFirstMonth(p.duration) ? "Book your demo, then start with one affordable month" : "Real projects, mentors in the room",
+    tag: startsWithFirstMonth(p.duration) ? "Visit the centre, meet a mentor, find your starting point" : "Real projects, mentors in the room",
   });
 }

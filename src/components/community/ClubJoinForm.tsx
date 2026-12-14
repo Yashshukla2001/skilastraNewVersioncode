@@ -253,9 +253,9 @@ export function ClubJoinForm() {
 
       <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:gap-4">
         <button type="submit" className="btn btn-primary !min-h-[3.3rem]">
-          <WhatsAppIcon className="size-4" /> Join the {community.name} on WhatsApp
+          <WhatsAppIcon className="size-4" /> Join {community.name}
         </button>
-        <p className="t-small opacity-70">{clubGroupUrl ? "Opens the club's WhatsApp group." : "Opens WhatsApp with your details filled in. Just press send."} Free to join.</p>
+        <p className="t-small opacity-70">{clubGroupUrl ? "Opens the club's WhatsApp group." : "Opens WhatsApp with your details filled in. Just press send."} Free membership. Open to everyone.</p>
       </div>
     </form>
   );

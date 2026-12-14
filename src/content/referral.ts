@@ -15,15 +15,15 @@
  */
 export const referral = {
   /** What the person who shares gets when the friend joins. null = nothing promised. */
-  reward: null as string | null,
+  reward: "a discount on your registration fee" as string | null,
   /** What the friend gets. null = nothing promised. */
   friendReward: null as string | null,
   /** The conditions, one or two short lines. Needed whenever a reward is set. */
-  terms: null as string | null,
+  terms: "Applies when your friend enrols. The team confirms the discount amount." as string | null,
   /** Where shared links land: the Dewas page, which has the visit form. */
   landing: "/dewas",
   /** The message that goes with the link. */
-  message: "Have a look at Skilastra in Dewas: coding, AI and digital marketing, learnt in person by building real projects. You start with one affordable month.",
+  message: "Have a look at Skilastra in Dewas: coding, AI and digital marketing, learnt in person by building real projects. Book a campus visit and meet the team.",
 };
 
 /** One honest line about what sharing does, with the offer only when it's set. */

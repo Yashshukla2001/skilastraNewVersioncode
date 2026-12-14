@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { clubJoinUrl } from "@/lib/contact";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { NameTag } from "@/components/community/NameTag";
@@ -51,18 +52,16 @@ export function CommunityTeaser() {
           {community.headline}
         </h2>
         <p className="t-lead mx-auto mt-5 max-w-2xl text-chalk/85">
-          Networking, meetups, hackathons, projects, referrals and opportunities, offline in Dewas. For 10th-pass students, BCA and BTech students, passouts, career
-          switchers and founders. Started by {community.by}.
+          {community.intro}
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Link href="/community" className="btn btn-primary">
-            See the club
-          </Link>
-          <Link href="/community#join" className="btn btn-ghost">
-            Join the club
+          <a href={clubJoinUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Join 404 Club
+          </a>
+          <Link href="/community" className="btn btn-ghost">
+            Explore 404 Club
           </Link>
         </div>
-        <p className="absolute bottom-3 right-4 text-xs text-white/45">Stock footage</p>
       </div>
     </section>
   );

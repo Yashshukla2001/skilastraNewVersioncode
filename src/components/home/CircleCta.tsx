@@ -6,8 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons";
 import { site } from "@/content/site";
-import { firstMonth } from "@/content/first-month";
-import { telUrl, whatsappUrl } from "@/lib/contact";
+import { telUrl, visitHref, whatsappUrl } from "@/lib/contact";
 import { PIN_MD, PIN_PHONE_SM, useMedia } from "@/lib/use-media";
 import { useFit } from "@/lib/use-fit";
 import { useImmersive } from "@/lib/immersive";
@@ -37,7 +36,7 @@ export function CircleCta() {
   const textY = useTransform(p, [0.25, 0.65], [50, 0]);
   const textOpacity = useTransform(p, [0.3, 0.6], [0, 1]);
   const tel = telUrl();
-  const wa = whatsappUrl(site.whatsappMessages.demo);
+  const wa = whatsappUrl(site.whatsappMessages.general);
 
   return (
     <section ref={ref} aria-labelledby="cta-title" className={cn("relative bg-night", pin && "h-[150vh]")}>
@@ -50,10 +49,10 @@ export function CircleCta() {
         >
           <div style={fit < 1 ? { scale: fit } : undefined}>
             <h2 id="cta-title" className="t-mega mx-auto max-w-[14ch]">
-              Give it a month.
+              Bring us your next question.
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-[1.08rem] text-[#3d3a2a] md:text-xl">
-              Book a demo, no pressure. If it feels right, start with one real month at a very affordable price. {firstMonth.offer.price}
+              Have a skill to learn, a career question or a campus plan? Talk with the {site.name} team and agree a practical starting point.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               {tel ? (
@@ -66,9 +65,9 @@ export function CircleCta() {
                   <WhatsAppIcon className="size-4" /> WhatsApp us
                 </a>
               ) : null}
-              <Link href="/dewas#visit" className="btn border-[#1f1d14]/40 text-[#1f1d14] hover:border-[#1f1d14]">
-                Plan a visit
-              </Link>
+              <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn border-[#1f1d14]/40 text-[#1f1d14] hover:border-[#1f1d14]">
+                Book a Campus Visit
+              </a>
             </div>
             <Link
               href="/dewas#bring-a-friend"

@@ -50,7 +50,7 @@ export function CentreMap({ className }: { className?: string }) {
           </div>
         </div>
         <a href={open} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-10 !px-4 text-sm">
-          Open in Maps <ExternalLink className="size-4" aria-hidden />
+          Get Directions <ExternalLink className="size-4" aria-hidden />
         </a>
       </div>
     </div>

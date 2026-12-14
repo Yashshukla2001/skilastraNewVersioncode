@@ -71,7 +71,6 @@ export function LegalDoc({ doc, other }: { doc: Doc; other: { href: string; labe
               <div className="relative aspect-[16/9]">
                 <MediaFrame seed="legal-centre" src={photos.computerLab.url} alt="" className="absolute inset-0" />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" />
-                <span className="absolute bottom-2 right-3 text-xs text-white/50">Stock photo</span>
               </div>
               <div className="flex flex-col gap-3 p-5 text-sm">
                 <p className="font-semibold">Questions? Talk to us.</p>

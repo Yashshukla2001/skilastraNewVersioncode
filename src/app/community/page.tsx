@@ -4,20 +4,20 @@ import { CommunityHero } from "@/components/community/CommunityHero";
 import { NameTagWall } from "@/components/community/NameTagWall";
 import { FlapBoard } from "@/components/community/FlapBoard";
 import { EarlyAccessPass } from "@/components/community/EarlyAccessPass";
-import { ClubJoinForm } from "@/components/community/ClubJoinForm";
 import { CrossTapes } from "@/components/home/CrossTapes";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { WhatsAppIcon } from "@/components/icons";
 import { JsonLd } from "@/components/shell/JsonLd";
-import { clubGroupUrl, community } from "@/content/community";
+import { community } from "@/content/community";
 import { site } from "@/content/site";
 import { photos, videos } from "@/content/stock";
-import { whatsappUrl } from "@/lib/contact";
+import { clubJoinUrl, whatsappUrl } from "@/lib/contact";
 import { absoluteUrl, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "404 Club: tech & AI community in Dewas",
-  description: `${community.headline}: an offline community for students, graduates, career-switchers and founders in and around ${site.location.city}. Networking, hackathons, projects, referrals and events. By ${community.by}. Join free on WhatsApp.`,
+  title: "404 Club | Tech & AI Community in Dewas | Skilastra",
+  absolute: true,
+  description: "Join 404 Club, a free tech and AI community in Dewas. Find meetups, workshops, hackathons, collaborators and job alerts. Open to everyone.",
   path: "/community",
 });
 
@@ -63,16 +63,14 @@ export default function CommunityPage() {
               Who&apos;s behind it
             </h2>
             <p className="t-lead mt-6 max-w-2xl text-ink-soft">
-              The community is being started by {community.by}, founder of {site.name}, with the {site.name} team in {site.location.city}. The idea is a
-              place where people interested in tech and AI can meet in person, help each other and build things together, whatever they study and wherever
-              they are starting from.
+              Founded by {community.by} with the {site.name} team, {community.name} brings people together around technology, ideas and opportunities. Our
+              ambition is a connected network of local communities, beginning with {site.location.city}.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="relative overflow-hidden rounded-xl border border-white/10">
                 <div className="relative aspect-[16/10]">
                   <MediaFrame seed="community-side-1" src={photos.handsIn.url} video={videos.classroomTeam.base} alt="" className="absolute inset-0" />
                 </div>
-                <span className="absolute bottom-2 right-3 text-xs text-white/60">Stock footage</span>
               </div>
               <div className="sticky-note -rotate-1 p-6 text-[#2b2a1f]">
                 <p className="hand text-2xl text-[#2340c7]">announced on WhatsApp first</p>
@@ -88,11 +86,10 @@ export default function CommunityPage() {
         <div className="shell grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="join-title" className="t-display">
-              Join the {community.name}
+              Join {community.name}
             </h2>
             <p className="t-lead mt-5 text-ink-soft">
-              The club has started. Fill in the form, press the button, and WhatsApp opens{clubGroupUrl ? " with the club group" : " with your details filled in for the team"}. It&apos;s free, and open to
-              everyone.
+              Membership is free and open to everyone. Register using the {community.name} Google Form.
             </p>
             <div className="mt-10">
               <EarlyAccessPass />
@@ -104,7 +101,18 @@ export default function CommunityPage() {
             ) : null}
           </div>
           <div className="lg:col-span-7">
-            <ClubJoinForm />
+            <div className="card p-8 sm:p-10">
+              <p className="hand text-2xl text-[#ffe36e]">two minutes, one form</p>
+              <h3 className="t-h2 mt-2">Register for {community.name}</h3>
+              <p className="mt-4 text-ink-soft">
+                Tell us who you are and what you&apos;re interested in. You&apos;ll hear about meetups, events, free workshops, hackathons and job alerts from the
+                community.
+              </p>
+              <a href={clubJoinUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8 !min-h-[3.3rem]">
+                Join {community.name}
+              </a>
+              <p className="t-small mt-3 opacity-70">Free membership. Open to everyone.</p>
+            </div>
           </div>
         </div>
       </section>

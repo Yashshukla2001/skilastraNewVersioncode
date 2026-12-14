@@ -10,21 +10,21 @@ import type { SocialLink } from "./types";
 export const site = {
   name: "Skilastra",
   wordmark: "SKILASTRA",
-  positioning: "Evolving Tech Ecosystem",
+  positioning: "India’s First Tech, AI & Career Ecosystem",
   poweredBy: "Exsora",
   poweredByUrl: null as string | null,
   /**
    * The brand in one line: where Skilastra is going, with Dewas as where it started. Brand
    * lines (who we are) use this; lines about where you can study today use lib/where.ts.
    */
-  ambition: "Building a tech, AI and startup ecosystem for India's cities, starting with Dewas.",
+  ambition: "Building India's tech, AI and career ecosystem, starting in Dewas.",
   description:
-    "Skilastra is a tech, AI and marketing startup ecosystem for India's cities, starting with Dewas, Madhya Pradesh, where our first centre is open. Learn coding, full stack, DSA, data, AI and digital marketing by building real projects with mentors in the room, then take it further with hackathons, coding contests, startup builds and Skilastra Tank, our pitch event. In person, in Hindi and English. Online batches are coming soon.",
+    "Skilastra connects technology learning, AI, career preparation and people who build. Learn at our Dewas centre, join 404 Club or bring Skilastra to your school or college.",
   /** The short version for search results and link previews (about 155 characters). */
   seoDescription:
-    "Learn coding, full stack, DSA, data, AI and digital marketing at Skilastra's first centre in Dewas, MP: real projects, mentors in the room, Hindi and English.",
+    "Explore coding, AI and career preparation at Skilastra in Dewas. Meet mentors, build projects, join 404 Club or discuss a school partnership.",
   mission:
-    "To help people develop practical, future-relevant skills through building, collaboration, and meaningful technology experiences.",
+    "Make technology skills, career guidance and opportunities accessible through learning, building and collaboration.",
   /**
    * Public address: NEXT_PUBLIC_SITE_URL once the domain is connected; until then Vercel's
    * production address (exposed to the build automatically), so canonical links and shared
@@ -65,7 +65,7 @@ export const site = {
   },
   /** Online status shown across the site. Flip `onlineProgramsLive` in flags when online batches open. */
   online: {
-    label: "Online batches coming soon",
+    label: "Interested in online learning? Register your interest.",
   },
 
   contact: {
@@ -75,16 +75,16 @@ export const site = {
     phoneDisplay: "+91 83051 44924" as string | null,
     /** Digits only with country code, e.g. "919876543210". Used for wa.me links. */
     whatsapp: "918305144924" as string | null,
-    email: null as string | null,
+    email: "teamskilastra@gmail.com" as string | null,
     /** Separate inbox for colleges/partners, falls back to `email`. */
-    institutionsEmail: null as string | null,
+    institutionsEmail: "teamskilastra@gmail.com" as string | null,
     address: {
-      line1: "Sendhav Building, Beema Road, opp. Pioneer Public School",
-      line2: "Mukherjee Nagar, Raja Ram Nagar",
+      line1: "First Floor, Sendhav Building",
+      line2: "Opposite Pioneer Public School",
       city: "Dewas",
       state: "Madhya Pradesh",
       postalCode: "455001",
-      mapUrl: "https://maps.app.goo.gl/iP8iq9qmwEeBXFiU7",
+      mapUrl: "https://maps.app.goo.gl/PZ9nurbBnTAtuE6d6?g_st=ic",
     } as null | {
       line1: string;
       line2?: string;
@@ -93,7 +93,7 @@ export const site = {
       postalCode: string;
       mapUrl?: string;
     },
-    hours: null as string | null,
+    hours: "Monday to Sunday, 12 PM to 9 PM" as string | null,
   },
 
   social: [] as SocialLink[],
@@ -114,9 +114,9 @@ export const site = {
    */
   founder: {
     name: "Yash Shukla" as string | null,
-    role: "Founder, Skilastra",
+    role: "Founder",
     image: "/media/team/founder.jpg",
-    bio: null as string | null,
+    bio: "Yash Shukla founded Skilastra in Dewas to bring practical technology learning and career guidance to students." as string | null,
     linkedin: null as string | null,
   },
 
@@ -126,10 +126,10 @@ export const site = {
    */
   cofounder: {
     name: "Saloni Satpute",
-    role: "Co-founder, Skilastra",
-    focus: "Leads marketing and manages the lead team",
+    role: "Co-founder",
+    focus: "Leads marketing and team coordination",
     image: "/media/team/saloni.jpg",
-    bio: null as string | null,
+    bio: "Saloni Satpute is the co-founder of Skilastra and leads marketing and team coordination." as string | null,
     linkedin: null as string | null,
   },
 
@@ -151,18 +151,19 @@ export const site = {
   whatsappMessages: {
     general: "Hi Skilastra, I'd like to know more about Skilastra.",
     student: "Hi Skilastra, I want to know more about your offline cohorts in Dewas and the upcoming batches.",
-    online: "Hi Skilastra, please add me to the waitlist for your online batches.",
-    visit: "Hi Skilastra, I'd like to visit your Dewas centre and know about starting with the first month.",
-    demo: "Hi Skilastra, I'd like to book a demo class. Which cohort demos are running, and when can I come?",
-    firstMonth: "Hi Skilastra, I'd like to start with the first month. What's the first-month price, and when does the next batch start?",
+    online: "Hi Skilastra, I'm interested in online learning. Please let me know when it's available.",
+    visit: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
+    consultation: "Hi Skilastra, I'd like to book my free first career consultation. Please share a suitable time.",
+    demo: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
+    firstMonth: "Hi Skilastra, I'd like to find a suitable starting point. What sessions are available, and what are the fees?",
     institution:
       "Hi Skilastra, we would like to discuss a workshop or technology session for our institution.",
     program: (name: string) =>
-      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre — the next batch dates, the first-month price and how to enrol.`,
+      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre — the next batch dates, the fees and how to enrol.`,
     event: (name: string) => `Hi Skilastra, I'd like to know more about ${name}.`,
     tank: "Hi Skilastra, I have an idea I'd like to pitch at Skilastra Tank. How do my team and I register?",
     build: "Hi Skilastra, I'd like to know about your hackathons, competitions and project-building activities.",
-    community: "Hi Skilastra, I'd like to join the 404 Club.",
+    community: "Hi Skilastra, I have a question about 404 Club.",
     talk: "Hi Skilastra, we'd like to invite Yash Shukla for a career / AI talk at our school or college.",
     partner: "Hi Skilastra, I'd like to bring Skilastra to my city as a partner. I can provide the infrastructure (space, systems and furniture).",
   },

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { consultationHref } from "@/lib/contact";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
@@ -121,18 +122,18 @@ export default async function GuidePage({ params }: Props) {
       <section className="shell pb-[var(--section-y)]" aria-labelledby="guide-month">
         <div className="grid items-center gap-8 rounded-[1.75rem] border border-white/10 bg-[#0a0e22] p-7 sm:p-10 lg:grid-cols-12 lg:p-12">
           <div className="lg:col-span-7">
-            <p className="hand -rotate-1 text-[1.5rem] text-[#ffe36e]">book a demo</p>
+            <p className="hand -rotate-1 text-[1.5rem] text-[#ffe36e]">free first consultation</p>
             <h2 id="guide-month" className="t-h2 mt-1">
-              {firstMonth.offer.title}
+              Book Your Free Consultation
             </h2>
             <p className="mt-4 max-w-xl text-ink-soft">
-              {firstMonth.offer.body} {firstMonth.offer.price}
+              Your first consultation is free. Get career counselling, résumé reviews, interview preparation and referrals for suitable internships and jobs.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Link href="/dewas#visit" className="btn btn-primary">
-              Plan a visit
-            </Link>
+            <a href={consultationHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Book Your Free Consultation
+            </a>
             <Link href="/cohort-finder" className="btn btn-ghost">
               Find your cohort
             </Link>

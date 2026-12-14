@@ -19,6 +19,16 @@ export const mediaCategories: { id: MediaCategory; label: string }[] = [
   { id: "behind-the-scenes", label: "Behind the scenes" },
 ];
 
+/** Skilastra's own photo or clip from the Dewas centre: no stock label, no credit line. */
+const ours = (id: string, category: MediaCategory, title: string, caption: string, photo: PhotoKey, video?: VideoKey, hue = 0.58): MediaItem => ({
+  ...stock(id, category, title, caption, photo, video, hue),
+  alt: photos[photo].alt,
+  location: "Skilastra, Dewas",
+  placeholder: false,
+  credit: null,
+  videoCredit: null,
+});
+
 const stock = (id: string, category: MediaCategory, title: string, caption: string, photo: PhotoKey, video?: VideoKey, hue = 0.58): MediaItem => {
   const p = photos[photo];
   const v = video ? videos[video] : null;
@@ -41,16 +51,16 @@ const stock = (id: string, category: MediaCategory, title: string, caption: stri
 };
 
 export const media: MediaItem[] = [
-  stock("m1", "sessions", "Building in the classroom", "Laptops open, everyone writing code.", "computerLab", "classroomTeam"),
-  stock("m2", "hackathons", "Build sprint", "Teams heads-down against the clock.", "contestDesks", undefined, 0.1),
-  stock("m3", "projects", "Shipping the demo", "The moment a build finally runs.", "pairCoding", "devScreen", 0.12),
-  stock("m4", "workshops", "Hands-on workshop", "Concepts on the screen, practice at the desk.", "projectorRoom", undefined, 0.55),
-  stock("m5", "community", "Better together", "Future Builders backing each other.", "handsIn", undefined, 0.08),
-  stock("m6", "institutional", "Campus session", "A technology session for a full room of students.", "whiteboard", "campusWalk", 0.62),
-  stock("m7", "behind-the-scenes", "Planning the build", "Ideas, sticky notes and whiteboards.", "stickyNotes", "coffeeDev", 0.52),
-  stock("m8", "sessions", "Mentor check-in", "Feedback on a work in progress.", "twoAtComputer", undefined, 0.6),
-  stock("m9", "hackathons", "Late-night debugging", "When the bug finally gives up.", "hoodieHeadphones", undefined, 0.12),
-  stock("m10", "projects", "Code review", "Reading each other’s code, line by line.", "reactEditor", "codeScreen", 0.58),
-  stock("m11", "community", "Study circle", "Working through problems as a group.", "tableWriting", undefined, 0.1),
-  stock("m12", "workshops", "Team presentation", "Explaining what you built and why.", "laptopsRoom", "presentation", 0.55),
+  ours("m1", "sessions", "A class in session", "Laptops open, everyone writing code.", "computerLab", "classroomTeam"),
+  ours("m2", "sessions", "Python, explained on the big screen", "Dictionaries and key-value storage, one example at a time.", "whiteboard", "codeScreen", 0.1),
+  ours("m3", "projects", "Writing the code yourself", "Practice at your own desk, straight after the explanation.", "classroomLaptop", "handsCoding", 0.12),
+  ours("m4", "workshops", "The full lab", "A session on the projector for the whole batch.", "projectorRoom", undefined, 0.55),
+  ours("m5", "community", "The people in the room", "Students who learn, build and help each other.", "handsIn", "college", 0.08),
+  ours("m6", "projects", "Explaining your work", "A student talks the mentor through what he built.", "classBanner", "presentation", 0.62),
+  ours("m7", "sessions", "Mentor at the front", "Questions welcome, mid-session.", "yashScreen", "bigScreen", 0.52),
+  ours("m8", "sessions", "Side by side", "Working through the same problem together.", "twoAtComputer", undefined, 0.6),
+  ours("m9", "behind-the-scenes", "Code on the screen", "Close-up of a work in progress.", "macbookCode", "devScreen", 0.12),
+  ours("m10", "workshops", "A mentor-led session", "A mentor guides the batch through the next step.", "stickyNotes", undefined, 0.58),
+  ours("m11", "community", "Visitors welcome", "Parents and students see the centre for themselves.", "campusGroup", "campusWalk", 0.1),
+  ours("m12", "sessions", "Questions from the batch", "Hands up when something isn't clear.", "laptopsRoom", "projectorClass", 0.55),
 ];

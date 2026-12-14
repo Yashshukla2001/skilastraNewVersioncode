@@ -12,13 +12,11 @@ import { AddressNote } from "@/components/shell/AddressNote";
 import { photos, videos } from "@/content/stock";
 import { visiblePrograms } from "@/lib/programs";
 import { pageMeta } from "@/lib/seo";
-import { fitDescription } from "@/lib/search";
 
 export const metadata = pageMeta({
-  title: `Contact: call, WhatsApp or visit us in ${site.location.city}`,
-  description: fitDescription(
-    `${site.contact.phoneDisplay ? `Call or WhatsApp ${site.contact.phoneDisplay}, or visit` : "Visit"} ${site.name}'s ${site.location.city} centre. Book a demo, or ask about cohorts, fees, the first month, campus workshops or partnerships.`,
-  ),
+  title: "Contact Skilastra | Visit Our Dewas Centre",
+  absolute: true,
+  description: "Call or WhatsApp Skilastra on +91 83051 44924. Visit our Dewas centre or discuss technology learning, 404 Club and institutional partnerships.",
   path: "/contact",
 });
 
@@ -44,10 +42,10 @@ export default async function ContactPage({ searchParams }: Props) {
         video="studying"
         photo="classroomLaptop"
         size="mega"
-        title={"Talk to us"}
+        title={"Tell us what you want\nto work on."}
         note="Hindi ya English, dono chalega"
         crumbs={[{ href: "/contact", label: "Contact" }]}
-        intro="To book a demo, ask about a cohort, the first-month price, a workshop for your college or anything else. Calling or WhatsApp is quickest; the form below works too."
+        intro="Book a campus visit, ask about learning at Skilastra, join 404 Club or discuss an institution partnership. Calling or WhatsApp is quickest; the form below works too."
         aside={<AddressNote />}
       />
 
@@ -89,8 +87,7 @@ export default async function ContactPage({ searchParams }: Props) {
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep via-deep/30 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
                 <p className="t-h3">Come and see the centre</p>
-                <p className="mt-1 text-sm text-ink-soft">Call or WhatsApp first so a mentor is free to show you around.</p>
-                <p className="mt-3 text-xs text-white/50">Stock footage</p>
+                <p className="mt-1 text-sm text-ink-soft">Monday to Sunday, 12 PM to 9 PM</p>
               </div>
             </div>
           </div>

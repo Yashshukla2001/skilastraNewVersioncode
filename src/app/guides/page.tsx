@@ -4,15 +4,13 @@ import { PageHero } from "@/components/ui/PageHero";
 import { JsonLd } from "@/components/shell/JsonLd";
 import { guides, readMinutes } from "@/content/guides";
 import { site } from "@/content/site";
-import { fitDescription } from "@/lib/search";
 import { absoluteUrl, pageMeta } from "@/lib/seo";
 import { cn } from "@/lib/cn";
 
 export const metadata = pageMeta({
-  title: "Guides: careers, coding and AI, in plain words",
-  description: fitDescription(
-    "Plain guides for students and parents: options after 12th, a BCA plan, DSA in 30 days, learning AI from zero, and how to judge where to learn.",
-  ),
+  title: "Technology & Career Guides for Students | Skilastra",
+  absolute: true,
+  description: "Explore Skilastra guides on technology careers, coding practice and learning decisions. Practical questions for students and parents, starting in Dewas.",
   path: "/guides",
 });
 
@@ -31,9 +29,9 @@ export default function GuidesPage() {
         }}
       />
       <PageHero
-        title="Guides"
+        title={"Better information.\nBetter next steps."}
         size="mega"
-        note="plain words, no jargon"
+        note="Make your next education or career decision with better information."
         crumbs={[{ href: "/guides", label: "Guides" }]}
         intro="Straight answers to what students and parents ask us most: what to study, what to learn alongside it, and how to practise."
       />

@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/icons";
 import { community } from "@/content/community";
 import { site } from "@/content/site";
 import { photos, videos } from "@/content/stock";
-import { whatsappUrl } from "@/lib/contact";
+import { clubJoinUrl, whatsappUrl } from "@/lib/contact";
 import { useIntroDone } from "@/lib/intro";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { NameTag } from "./NameTag";
@@ -84,8 +84,8 @@ export function CommunityHero() {
             {community.intro}
           </motion.p>
           <motion.div {...rise(0.3)} className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#join" className="btn btn-primary !min-h-[3.4rem] !px-6 text-[1.05rem]">
-              Join the {community.name}
+            <a href={clubJoinUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[3.4rem] !px-6 text-[1.05rem]">
+              Join {community.name}
             </a>
             {wa ? (
               <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-[3.4rem] !px-5 text-[1.05rem]">
@@ -105,7 +105,6 @@ export function CommunityHero() {
           <span className="stamp text-[clamp(1.6rem,3vw,2.6rem)] text-[#ff6b5e]">{community.status.toUpperCase()}</span>
         </motion.div>
       </div>
-      <p className="absolute right-6 top-4 hidden text-xs text-white/45 md:block">Stock footage</p>
     </section>
   );
 }

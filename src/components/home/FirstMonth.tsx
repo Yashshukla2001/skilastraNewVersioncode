@@ -7,7 +7,7 @@ import { animate, easeInOut, motion, useInView, useMotionValue, useTransform } f
 import { WhatsAppIcon } from "@/components/icons";
 import { firstMonth as fm } from "@/content/first-month";
 import { site } from "@/content/site";
-import { telUrl, whatsappUrl } from "@/lib/contact";
+import { telUrl, visitHref, whatsappUrl } from "@/lib/contact";
 import { cn } from "@/lib/cn";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -35,7 +35,7 @@ export function FirstMonth() {
   const p = useMotionValue(1);
   const armed = useRef(false);
   const tel = telUrl();
-  const wa = whatsappUrl(site.whatsappMessages.demo);
+  const wa = whatsappUrl(site.whatsappMessages.visit);
 
   // Rewind to the start only if the timeline is still off screen, so nothing flickers.
   useEffect(() => {
@@ -104,7 +104,7 @@ export function FirstMonth() {
         {/* The timeline: a demo, then a whole month */}
         <div ref={track} className="relative mt-14 md:mt-20">
           <p className="sr-only">
-            Start with a demo class. Then your first month covers {DAYS} days.
+            Visit the centre and agree a starting point.
           </p>
           <div aria-hidden className="relative h-[9.6rem] select-none">
             <motion.p style={{ opacity: done }} className="hand absolute right-0 top-0 -rotate-2 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-none text-[#ffe36e]">
@@ -152,7 +152,7 @@ export function FirstMonth() {
 
             <div className="absolute inset-x-0 top-[7.45rem] text-[0.85rem] text-white/50">
               <motion.span className="absolute left-0 whitespace-nowrap font-semibold text-[#ffe36e]" style={{ opacity: demoDim }}>
-                Your demo
+                Your visit
               </motion.span>
               {WEEKS.map((d) => (
                 <span key={d} className={cn("absolute -translate-x-1/2 whitespace-nowrap", d !== 14 && "max-sm:hidden")} style={{ left: pct(d) }}>
@@ -180,12 +180,12 @@ export function FirstMonth() {
               <p className="mt-4 text-[1.05rem] leading-relaxed text-chalk/85">{fm.offer.body}</p>
               <p className="mt-3 text-[0.95rem] text-ink-soft">{fm.offer.price}</p>
               <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/dewas#visit" className="btn btn-primary">
-                  Book your demo
-                </Link>
+                <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Book a Campus Visit
+                </a>
                 {wa ? (
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
-                    <WhatsAppIcon className="size-4" /> Book on WhatsApp
+                    <WhatsAppIcon className="size-4" /> Ask on WhatsApp
                   </a>
                 ) : null}
               </div>

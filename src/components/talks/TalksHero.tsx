@@ -46,13 +46,13 @@ export function TalksHero() {
           </motion.p>
           <h1 id="talks-title" className="mt-3 font-display text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.95] text-[#f3f1e8] [font-stretch:82%] [text-shadow:0_0_1px_rgba(255,255,255,.6)]">
             <motion.span {...write(0.25)} className="block">
-              Talks that help
+              Bring students&apos;
             </motion.span>
             <motion.span {...write(0.6)} className="block">
-              students choose
+              career questions
             </motion.span>
             <motion.span {...write(0.95)} className="block">
-              their path in tech
+              into the room.
             </motion.span>
           </h1>
           <svg aria-hidden viewBox="0 0 400 20" className="mt-2 h-4 w-[min(70%,26rem)] overflow-visible">
@@ -90,10 +90,9 @@ export function TalksHero() {
             className="relative mx-auto origin-top bg-[#f4f4f0] p-2.5 pb-8 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)]"
           >
             <div className="relative aspect-[16/10] overflow-hidden bg-[#111]">
-              <MediaFrame seed="talks-screen" src={p.url} video={v.base} alt={`${v.title} (stock footage)`} eager reveal={false} className="absolute inset-0" />
+              <MediaFrame seed="talks-screen" src={p.url} video={v.base} alt={v.title} eager reveal={false} className="absolute inset-0" />
             </div>
             <span aria-hidden className="absolute bottom-2 left-1/2 h-3 w-10 -translate-x-1/2 rounded-b-full bg-[#9a9a9a]" />
-            <span className="absolute bottom-1.5 right-3 text-[11px] text-[#666]">Stock footage</span>
           </motion.div>
           <p className="chalk chalk-pink mt-5 rotate-[-3deg] text-center text-[1.6rem]">questions welcome, always</p>
         </div>

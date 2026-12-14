@@ -8,7 +8,7 @@ import { MediaFrame } from "@/components/media/MediaFrame";
 import { WhatsAppIcon } from "@/components/icons";
 import { site } from "@/content/site";
 import { photos, videos } from "@/content/stock";
-import { telUrl, whatsappUrl } from "@/lib/contact";
+import { institutionHref, telUrl, visitHref, whatsappUrl } from "@/lib/contact";
 import { useIntroDone } from "@/lib/intro";
 import { useFit } from "@/lib/use-fit";
 import { useMedia } from "@/lib/use-media";
@@ -16,7 +16,6 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { useImmersive } from "@/lib/immersive";
 import { useSceneMode, type SceneMode } from "@/lib/scene-mode";
 import { cn } from "@/lib/cn";
-import { atCentres } from "@/lib/where";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const INSIDE = videos.classroomTeam;
@@ -133,37 +132,36 @@ function HeroScene({ mode }: { mode: SceneMode }) {
         />
         {/* The brand travels; this line says exactly where you can study today. */}
         <span>
-          Coding, AI and startups. <span className="whitespace-nowrap">Offline, at {atCentres()}.</span>
+          LEARNING. PROJECTS. PEOPLE. OPPORTUNITIES.
         </span>
       </motion.p>
       <h2 id="scene-title" className="mt-5 font-display text-[clamp(2.8rem,min(5.7vw,9.5vh),5.9rem)] font-extrabold leading-[0.94] [font-stretch:80%] [@media(max-height:820px)]:mt-3">
         <span className="sr-only">
-          Code it, train it, ship it, pitch it: learn coding and AI, build real products and pitch your startup at {site.name}, a tech, AI and marketing startup
-          ecosystem for India&apos;s cities, with its first centre in {site.location.city}.
+          Your skills need somewhere to go. {site.name} is India’s first tech, AI and career ecosystem, starting in {site.location.city}.
         </span>
         <span aria-hidden className="block">
-          <CineLine text="Code it. Train it." run={go} still={reduce} delay={0.2} />
-          <CineLine text="Ship it. Pitch it." run={go} still={reduce} delay={0.5} lit />
+          <CineLine text="Your skills need" run={go} still={reduce} delay={0.2} />
+          <CineLine text="somewhere to go." run={go} still={reduce} delay={0.5} lit />
         </span>
       </h2>
       <motion.p {...show(0.9)} className="t-lead mt-7 max-w-[32rem] text-ink-soft [@media(max-height:820px)]:mt-5">
-        Write real code, train AI models, ship real apps, and pitch your idea on stage at Skilastra Tank. Every concept explained properly first, then built with
-        your own hands, with mentors in the room.
+        Learn the technology. Build work you can show. Prepare for the next opportunity. Skilastra brings mentors, projects, career guidance and community
+        together, starting in Dewas.
       </motion.p>
       <motion.div {...show(1.05)}>
         <Beats still={reduce} />
       </motion.div>
       <motion.div {...show(1.15)} className="mt-8 flex flex-wrap gap-3 [@media(max-height:820px)]:mt-6">
-        <a href="#first-month" className="btn btn-primary !min-h-[3.3rem] !px-6">
-          Book your demo
+        <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[3.3rem] !px-6">
+          Book a Campus Visit
         </a>
-        <Link href="/programs" className="btn btn-ghost !min-h-[3.3rem]">
-          See cohorts and fees
+        <Link href={institutionHref} className="btn btn-ghost !min-h-[3.3rem]">
+          Discuss an Institution Partnership
         </Link>
       </motion.div>
       {/* The promise behind the button: try a demo first. */}
       <motion.p {...show(1.3)} className="mt-5 text-balance text-[0.95rem] text-ink-soft [@media(max-height:820px)]:mt-3">
-        Demo classes are open. Book yours, then decide.
+        100+ students • 50+ projects completed
       </motion.p>
     </div>
   );
@@ -186,19 +184,19 @@ function HeroScene({ mode }: { mode: SceneMode }) {
   const insideHead = (
     <>
       <p className="hand text-[clamp(1.5rem,2.4vw,2.1rem)] text-[#ffe36e]">{animate || phone ? "you're in." : "come on in."}</p>
-      <h2 className="t-mega mt-2 max-w-[15ch] !text-[clamp(2.6rem,5.6vw,5.4rem)] short:!text-[clamp(2.4rem,min(4.6vw,8.6vh),4.6rem)]">Explained by a mentor. Built by you.</h2>
+      <h2 className="t-mega mt-2 max-w-[15ch] !text-[clamp(2.6rem,5.6vw,5.4rem)] short:!text-[clamp(2.4rem,min(4.6vw,8.6vh),4.6rem)]">Build work you can put your name on.</h2>
     </>
   );
   const insideText = (
     <>
       <p className="t-lead mt-6 max-w-[34rem] text-chalk/85 short:mt-4 short:text-[1.05rem]">
-        Every class runs the same way: a short explanation on the board, then laptops open and you build it yourself while the mentor walks the room. Each module ends
-        with a project you can show, and ideas worth building can go on stage at Skilastra Tank.
+        Understand the concept, practise it and apply it. Work through mistakes with mentors. Explain your decisions in project reviews. Leave with work you can
+        demonstrate and a clearer view of what to improve.
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-3 short:mt-6">
-        <Link href="/dewas#visit" className="btn btn-primary !min-h-[3.4rem] !px-6 text-[1.05rem]">
-          Visit the centre
-        </Link>
+        <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[3.4rem] !px-6 text-[1.05rem]">
+          Book a Campus Visit
+        </a>
         {wa ? (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa !min-h-[3.4rem] !px-5 text-[1.05rem]">
             <WhatsAppIcon className="size-5" /> WhatsApp us
@@ -262,7 +260,6 @@ function HeroScene({ mode }: { mode: SceneMode }) {
             <motion.div style={{ opacity: actTwo, y: actTwoY, visibility: actTwoVis }} className="absolute inset-x-0 bottom-0 top-0 flex items-end pb-[12%]">
               <div className="shell">{insideHead}</div>
             </motion.div>
-            <p className="absolute right-4 top-3 text-xs text-white/45">Stock footage</p>
           </div>
         </div>
         <div className="relative pb-[clamp(6rem,10vw,9rem)] pt-4">
@@ -313,7 +310,6 @@ function HeroScene({ mode }: { mode: SceneMode }) {
             <div className="absolute inset-0 bg-[#0e1430]/85" />
           </div>
           <div className="shell">{insideCopy}</div>
-          <p className="shell mt-10 text-xs text-white/45">Stock footage</p>
         </div>
       </section>
     );
@@ -365,7 +361,6 @@ function HeroScene({ mode }: { mode: SceneMode }) {
             {insideCopy}
           </div>
         </motion.div>
-        <p className="absolute right-6 top-4 text-xs text-white/45">Stock footage</p>
       </div>
     </section>
   );

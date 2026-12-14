@@ -47,7 +47,7 @@ export interface EnquiryFormProps {
   intro?: string;
 }
 
-const STUDENT_TOPICS = ["Book a demo", "Know cohort details & fees", "Start with the first month", "Visit the centre", "Get career counselling"];
+const STUDENT_TOPICS = ["Visit the centre", "Know cohort details & fees", "Book my free consultation", "Get career counselling"];
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
@@ -112,7 +112,7 @@ export function EnquiryForm({
     if (status === "whatsapp" || status === "sent" || status === "unconfigured") statusRef.current?.focus();
   }, [status]);
 
-  const label = submitLabel ?? (kind === "institution" ? "Plan a session with Skilastra" : waEnabled ? "Send on WhatsApp" : "Send enquiry");
+  const label = submitLabel ?? (kind === "institution" ? "Discuss an Institution Partnership" : waEnabled ? "Send on WhatsApp" : "Send enquiry");
   const type = enquiryType ?? (kind === "institution" ? "Institutional engagement" : program ? `Cohort: ${programName(program) ?? program}` : kind === "student" ? "Cohort enquiry" : "General enquiry");
   const msgRequired = messageRequired(kind, topic);
 

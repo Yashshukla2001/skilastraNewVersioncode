@@ -191,7 +191,6 @@ function Route({ mode }: { mode: SceneMode }) {
           <div className="stage flex flex-col justify-center overflow-hidden">
             {backdrop}
             {line}
-            <p className="absolute right-4 top-3 text-xs text-white/45">Stock footage</p>
           </div>
         </div>
       </section>
@@ -204,7 +203,6 @@ function Route({ mode }: { mode: SceneMode }) {
         {backdrop}
         {inline ? null : <div className="shell relative">{head}</div>}
         {line}
-        <p className="absolute right-4 top-3 text-xs text-white/45">Stock footage</p>
       </div>
     </section>
   );

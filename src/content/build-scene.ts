@@ -13,8 +13,8 @@ export type CodeToken = [text: string, kind: CodeKind];
 
 export const buildScene = {
   note: "one module, start to finish",
-  title: "From a blank screen to an app that runs.",
-  intro: "Every module has the same shape: the idea first, then you write it yourself, then you finish with something that runs. Scroll to watch one small project go through it.",
+  title: "Make it work. Know why it works.",
+  intro: "Work from an idea to a first version. Test it, fix it and explain the choices behind it. This illustration shows that process.",
   figure: "A small module project, drawn for this page. It isn't a student's real work.",
   /** Read by screen readers in place of the moving picture. */
   summary: "A small study planner app being built: a plan in plain words, then the code that makes it, then the finished app with its tasks ticked off.",

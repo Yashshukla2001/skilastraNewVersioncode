@@ -2,19 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { institutionHref, visitHref } from "@/lib/contact";
 import { motion } from "motion/react";
 import { site } from "@/content/site";
 import { useIntroDone } from "@/lib/intro";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { atCentres } from "@/lib/where";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /** Who is reading, and where they should go. Real pages only. */
 const paths = [
   { who: "I'm a student", line: "Find the cohort that fits you", href: "/cohort-finder" },
-  { who: "I run a college", line: "Sessions, workshops, hackathons", href: "/institutions" },
-  { who: "I'm a parent", line: "Book a demo for your child", href: "/parents" },
+  { who: "Schools and colleges", line: "Seminars, workshops and partnerships", href: "/institutions" },
+  { who: "I'm a parent", line: "Visit the centre with your child", href: "/parents" },
   { who: "I want to partner", line: "Bring Skilastra to your city", href: "/partner" },
 ];
 
@@ -44,35 +44,35 @@ export function HeroStart() {
           <motion.p {...show(0)} className="flex items-start gap-3 text-[clamp(0.92rem,1.1vw,1.02rem)] font-semibold text-[#a9c1ff]">
             <span aria-hidden className="mt-[0.72em] h-px w-10 shrink-0 bg-gradient-to-r from-[#a9c1ff] to-transparent" />
             <span>
-              Tech, AI and marketing. <span className="whitespace-nowrap">Offline, at {atCentres()}.</span>
+              SKILASTRA | STARTING IN DEWAS
             </span>
           </motion.p>
 
           <motion.h1 {...show(0.1)} id="hero-title" className="mt-5 font-display text-[clamp(2.7rem,min(5.4vw,9vh),5.6rem)] font-extrabold leading-[0.95] [font-stretch:80%]">
-            Learn by building.
-            <span className="mt-1 block bg-[linear-gradient(90deg,#8fb0ff,#b79bff_60%,#e59bff)] bg-clip-text text-transparent">With mentors in the room.</span>
+            India’s First Tech,
+            <span className="mt-1 block bg-[linear-gradient(90deg,#8fb0ff,#b79bff_60%,#e59bff)] bg-clip-text text-transparent">AI &amp; Career Ecosystem</span>
           </motion.h1>
 
           <motion.p {...show(0.25)} className="t-lead mt-6 max-w-[34rem] text-ink-soft">
-            Write real code, train AI models, ship real apps, and pitch your idea on stage at Skilastra Tank. Every concept is explained first, then built with your own
-            hands.
+            Learn the technology. Build work you can show. Prepare for the next opportunity. Skilastra brings mentors, projects, career guidance and community
+            together, starting in Dewas.
           </motion.p>
 
           <motion.div {...show(0.4)} className="mt-8 flex flex-wrap gap-3">
-            <a href="#first-month" className="btn btn-primary !min-h-[3.3rem] !px-6">
-              Book your demo
+            <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[3.3rem] !px-6">
+              Book a Campus Visit
             </a>
-            <Link href="/dewas#visit" className="btn btn-ghost !min-h-[3.3rem]">
-              Visit the centre
+            <Link href={institutionHref} className="btn btn-ghost !min-h-[3.3rem]">
+              Discuss an Institution Partnership
             </Link>
           </motion.div>
           <motion.p {...show(0.5)} className="mt-4 text-[0.95rem] text-ink-soft">
-            Demo classes are open. Book yours, then decide.
+            100+ students • 50+ projects completed
           </motion.p>
 
           {/* Who are you? One tap to the right page. */}
           <motion.nav {...show(0.62)} aria-label="Where to start" className="mt-9">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-white/50">Start here</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.28em] text-white/50">Choose where you want to begin.</p>
             <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4">
               {paths.map((p) => (
                 <li key={p.href}>
@@ -119,12 +119,12 @@ export function HeroStart() {
               {...(reduce ? {} : { initial: { opacity: 0, scale: 0.8 }, animate: go ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }, transition: { duration: 0.7, ease, delay: 0.95 } })}
               className="sticky-note hand absolute bottom-[3%] left-[-0.5rem] z-10 w-[38%] min-w-[7.5rem] -rotate-[5deg] p-3 text-[1.1rem] leading-tight sm:left-[-1.5rem]"
             >
-              Pehle demo, phir decide karo.
+              Bring your questions. Meet the team.
             </motion.p>
           </div>
           <motion.div {...show(0.9)} className="mt-6 text-center lg:text-right">
             <Link href="/about#lead-team" className="link-u text-[0.95rem] font-semibold text-[#a9c1ff] hover:text-white">
-              Meet the lead team →
+              Meet the team →
             </Link>
           </motion.div>
         </div>

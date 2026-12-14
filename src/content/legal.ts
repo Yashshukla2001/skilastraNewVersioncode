@@ -76,7 +76,7 @@ export const terms: LegalDoc = {
           note: "Fees shown on this website are indicative. The final fee, what it includes, taxes (if any) and payment options are confirmed in writing — on your enrolment form or fee receipt — before you pay. That written confirmation takes precedence over anything on the website.",
         },
         "Batch start dates are announced on enquiry. A batch may be rescheduled, merged or cancelled if there are too few participants or for reasons outside our control; if that happens before your batch starts we will offer you another batch or follow the refund terms you were given.",
-        "Some photos and videos on this website are licence-free stock footage, labelled “illustrative”. They show the kind of environment we aim for and are not photos of our own sessions or participants unless stated.",
+        "Most photos and videos on this website were taken at our Dewas centre. Some topic images, for example on cohort pages, are licence-free stock and are labelled as stock.",
         `Online batches are not yet available. Anything said on this website about online learning describes future plans, which may change.`,
       ],
     },
@@ -131,7 +131,7 @@ export const terms: LegalDoc = {
       id: "certificates",
       title: "8. Certificates, internships and careers",
       body: [
-        "Certificates are issued to participants who meet the completion criteria explained at the start of the cohort (for example attendance, assignments and a final project). A Skilastra certificate confirms that you completed our cohort; it is not a university degree or a government-recognised qualification unless explicitly stated.",
+        "Certificates are issued by Skilastra. Eligibility requires at least 90% attendance, project completion and completion of the required assessment. A Skilastra certificate confirms that you completed our cohort; it is not a university degree or a government-recognised qualification unless explicitly stated.",
         "Where a cohort includes a practical internship, live project or project-based work experience, its nature, duration, eligibility and any stipend are described to you in writing. An internship is a learning opportunity, not an offer of employment.",
         {
           note: "We do not guarantee jobs, placements, internships with any particular company, salaries or interview results. Career support such as resume reviews, mock interviews and referrals depends on your effort and on opportunities available at the time.",

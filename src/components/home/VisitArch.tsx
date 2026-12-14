@@ -36,18 +36,18 @@ export function VisitArch() {
               sizes="15rem"
             />
           </div>
-          <figcaption className="hand absolute inset-x-0 bottom-2 text-center text-lg text-[#2340c7]">{real ? "our centre" : "stock photo, ours soon"}</figcaption>
+          <figcaption className="hand absolute inset-x-0 bottom-2 text-center text-lg text-[#2340c7]">{real ? "our centre" : "our centre"}</figcaption>
         </figure>
 
         <div className="shell grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5 lg:pt-14">
             <h2 id="visit-title" className="t-display">
-              Come to the centre
+              Visit Skilastra in Dewas
             </h2>
             <p className="mt-6 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight [font-stretch:90%]">
               Our first centre: {site.location.city}, {site.location.region}
             </p>
-            <p className="hand mt-4 -rotate-1 text-[1.6rem] text-[#ffe36e]">{a ? "tap Directions, or call and we'll guide you" : "call and we'll guide you"}</p>
+            <p className="hand mt-4 -rotate-1 text-[1.6rem] text-[#ffe36e]">{a ? "tap Get Directions, or call and we'll guide you" : "call and we'll guide you"}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {tel ? (
                 <a href={tel} className="btn btn-ink">
@@ -56,14 +56,14 @@ export function VisitArch() {
               ) : null}
               {wa ? (
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
-                  <WhatsAppIcon className="size-4" /> Book a visit
+                  <WhatsAppIcon className="size-4" /> Book a Campus Visit
                 </a>
               ) : null}
               <a href={mapsUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-                Directions <ExternalLink className="size-4" aria-hidden />
+                Get Directions <ExternalLink className="size-4" aria-hidden />
               </a>
             </div>
-            <p className="mt-8 max-w-md text-ink-soft">Call before you come so a mentor is free to show you around and fix your demo class.</p>
+            <p className="mt-8 max-w-md text-ink-soft">Call or WhatsApp before visiting so the team can set aside time for your questions.</p>
           </div>
 
           {/* Map, taped on, rising over the arch */}
@@ -88,7 +88,7 @@ export function VisitArch() {
               href="/online"
               className="sticky-note hand absolute -bottom-12 left-4 z-10 w-52 -rotate-3 p-4 text-[1.3rem] leading-tight transition-transform hover:rotate-0 lg:-left-10"
             >
-              Not in {site.location.city}? Online batches are coming. Join the waitlist.
+              Not in {site.location.city}? Interested in online learning? Register your interest.
             </Link>
           </div>
         </div>

@@ -27,7 +27,7 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-sm text-[0.98rem] leading-relaxed text-ink-soft">
-            A tech, AI and marketing startup ecosystem for India&apos;s cities, starting with {site.location.city}. Cohorts, real projects, hackathons and Skilastra Tank, in person, in Hindi and English.
+            Tech skills. AI applications. Career preparation. A community to build with. {site.name} brings them together, starting in {site.location.city}. Powered by Exsora.
           </p>
           <ul className="mt-5 flex flex-col gap-2.5 text-[0.95rem]">
             {tel ? (
@@ -49,7 +49,7 @@ export function Footer() {
                 <a href={mapsUrl()} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2.5 text-chalk">
                   <MapPin className="mt-1 size-4 shrink-0 text-accent" aria-hidden />
                   <span className="transition-colors group-hover:text-white">
-                    First centre: {site.location.city}, {site.location.region} <span className="text-ink-soft">· Directions</span>
+                    First centre: {site.location.city}, {site.location.region} <span className="text-ink-soft">· Get Directions</span>
                   </span>
                 </a>
               </li>
@@ -122,7 +122,7 @@ export function Footer() {
             ) : (
               site.poweredBy
             )}
-            . Some photos and videos are stock footage until our own are ready.
+            . Photos and videos are from our Dewas centre; topic images on cohort pages are licence-free stock.
           </p>
           <ul className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
             {footerNav.legal.map((l) => (

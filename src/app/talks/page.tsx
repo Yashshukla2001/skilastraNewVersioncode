@@ -11,8 +11,9 @@ import { whatsappUrl } from "@/lib/contact";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Career and AI talks for schools and colleges",
-  description: `${talks.by} gives talks on tech career clarity, AI and the future, options after 10th and 12th, his journey and motivation, plus tech sessions and seminars, at schools and colleges in and around ${site.location.city}.`,
+  title: "AI & Career Seminars for Schools | Yash Shukla",
+  absolute: true,
+  description: "Invite Skilastra founder Yash Shukla for AI and career seminars at schools and colleges. Practical examples and student questions, starting in Dewas.",
   path: "/talks",
 });
 
@@ -110,12 +111,12 @@ export default function TalksPage() {
         photo="campusGroup"
         id="talks-cta"
         className="pt-[var(--section-y)]"
-        title="Help your students see what’s possible"
-        kicker="one talk can change what a student picks next"
+        title="Give students a practical introduction to AI and tech careers."
+        kicker="Give students clearer questions and a practical next step."
         actions={
           wa ? (
             <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
-              <WhatsAppIcon className="size-4" /> Book a talk on WhatsApp
+              <WhatsAppIcon className="size-4" /> Discuss a session with Yash
             </a>
           ) : (
             <a href="#book" className="btn btn-primary">

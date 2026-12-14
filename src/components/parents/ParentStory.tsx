@@ -90,7 +90,6 @@ function Story({ mode }: { mode: SceneMode }) {
                 </motion.span>
                 <span className="mb-1 font-display text-base font-bold text-white/70">/ {String(N).padStart(2, "0")}</span>
               </div>
-              <span className="absolute bottom-2 right-3 text-[10px] text-white/70">Stock footage</span>
             </motion.div>
             <div ref={stepsWrap} className="min-h-0 flex-1">
               <div ref={stepsBox} style={phoneFit < 1 ? { scale: phoneFit, transformOrigin: "0% 0%" } : undefined}>
@@ -118,7 +117,6 @@ function Story({ mode }: { mode: SceneMode }) {
                   <span aria-hidden className="absolute left-4 top-3 font-display text-5xl font-extrabold text-white/90 [font-stretch:75%] [text-shadow:0_4px_24px_rgba(0,0,0,0.6)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="absolute bottom-2 right-3 text-xs text-white/70">Stock footage</span>
                 </div>
                 <h3 className="mt-5 font-display text-[1.6rem] font-bold leading-tight [font-stretch:90%]">
                   <span className="sr-only">Step {i + 1}: </span>
@@ -149,7 +147,6 @@ function Story({ mode }: { mode: SceneMode }) {
               </motion.span>
               <span className="mb-2 font-display text-lg font-bold text-white/70">/ {String(N).padStart(2, "0")}</span>
             </div>
-            <span className="absolute bottom-3 right-4 text-xs text-white/70">Stock footage</span>
           </motion.div>
 
           {/* The steps */}

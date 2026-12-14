@@ -58,7 +58,7 @@ export default function ProgramsPage() {
         intro={
           <>
             {programs.length} cohorts, all taught in person at {atCentres()}, each with a project in every module. Fees start at{" "}
-            {fromFee ? `₹${fromFee.toLocaleString("en-IN")}` : "a few thousand rupees"}. Book a demo first, then start with one month at a very affordable price.
+            {fromFee ? `₹${fromFee.toLocaleString("en-IN")}` : "a few thousand rupees"}. Discuss your learning goal, starting level, timetable and fees with the team.
           </>
         }
         aside={
@@ -168,13 +168,12 @@ export default function ProgramsPage() {
             <p className="t-lead mt-5 text-chalk/75">A workshop is an easy way to try us out before you join a full cohort.</p>
             <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
               <MediaFrame seed="programs-opps" src={photos.contestDesks.url} video={videos.college.base} alt={videos.college.title} className="absolute inset-0" />
-              <span className="absolute bottom-3 right-4 text-xs text-white/55">Stock footage</span>
             </div>
             {!site.flags.onlineProgramsLive ? (
               <p className="mt-8 rounded-xl border border-line p-5 text-sm text-chalk/75">
-                <strong className="text-chalk">Online batches aren&apos;t open yet.</strong> Every cohort runs in person at {atCentres()}.{" "}
+                <strong className="text-chalk">No online launch date is confirmed.</strong> Every cohort runs in person at {atCentres()}.{" "}
                 <Link href="/online" className="font-semibold text-accent underline underline-offset-4">
-                  Join the online waitlist
+                  Register your interest in online learning
                 </Link>
                 .
               </p>

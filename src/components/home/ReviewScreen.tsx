@@ -40,7 +40,7 @@ export function ReviewScreen({ cohortNames = {} }: { cohortNames?: Record<string
     <div>
       <p className="hand text-[clamp(1.4rem,2.2vw,1.9rem)] text-[#ffe36e]">in their own words</p>
       <h2 id="reviews-title" className="t-display mt-1">
-        {list.length ? "Builder reviews" : "Video reviews from real builders"}
+        {list.length ? "Builder reviews" : "Hear from the people doing the work."}
       </h2>
       <p className="t-lead mt-4 max-w-xl text-chalk/80">
         {list.length
@@ -301,7 +301,6 @@ function Waiting({ tilt, reduce, head, ctas }: { tilt: Tilt; reduce: boolean; he
               <p className="hand absolute inset-x-6 top-1/2 -translate-y-1/2 text-center text-[1.9rem] leading-tight text-white [text-shadow:0_2px_14px_rgba(0,0,0,0.8)]">
                 first reviews are being recorded
               </p>
-              <span className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[10px] text-white/60">Stock footage</span>
             </div>
           </motion.div>
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { visitHref } from "@/lib/contact";
 import { PageHero } from "@/components/ui/PageHero";
 import { Founder } from "@/components/home/Founder";
 import { MediaFrame } from "@/components/media/MediaFrame";
@@ -8,13 +9,11 @@ import { photos, videos } from "@/content/stock";
 import { LeadTeam } from "@/components/about/LeadTeam";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
-import { fitDescription } from "@/lib/search";
 
 export const metadata = pageMeta({
-  title: "About us",
-  description: fitDescription(
-    `Why ${site.name} exists: a tech, AI and startup ecosystem for India's cities, starting with ${site.location.city}. Learn by building, with mentors in the room. Started by ${site.founder.name ?? "our founder"}, powered by ${site.poweredBy}.`,
-  ),
+  title: "About Skilastra | Tech, AI & Career Ecosystem",
+  absolute: true,
+  description: "Meet the team building Skilastra in Dewas: practical technology learning, career preparation, 404 Club and partnerships with schools and colleges.",
   path: "/about",
 });
 
@@ -31,8 +30,8 @@ const contrast = [
 const phases = [
   { when: "Now", title: `Our first centre, in ${site.location.city}`, body: `Every cohort runs offline at our ${site.location.city} centre, plus workshops at colleges and schools nearby.` },
   { when: "Next", title: "More cohorts and team builds", body: "New subjects get added only once we can teach them properly." },
-  { when: "Soon", title: "Online batches", body: "Live, mentor-led online classes, for people who can't come to a centre." },
-  { when: "Then", title: "City by city", body: "More Skilastra centres in more cities, with partners who provide the space and systems while we bring everything else.", href: "/partner", cta: "Bring Skilastra to your city" },
+  { when: "Soon", title: "Online learning", body: "No launch date is confirmed yet. Register your interest and we'll let you know." },
+  { when: "Then", title: "City by city", body: "More Skilastra centres in more cities, with partners who provide the space and systems while we bring everything else.", href: "/partner", cta: "Explore city partnerships" },
 ];
 
 export default function AboutPage() {
@@ -42,8 +41,8 @@ export default function AboutPage() {
         video="engineer"
         photo="reactEditor"
         size="mega"
-        title={"Why Skilastra\nexists"}
-        note={`started in ${site.location.city}, going city by city`}
+        title={"Build capability.\nOpen access."}
+        note="Dewas is our starting point. India is our ambition."
         crumbs={[{ href: "/about", label: "About" }]}
         intro={`Too many students finish months of classes able to describe something but not build it. So we built a place where you learn by doing the work, with someone next to you when you get stuck. It started in ${site.location.city}, and it’s built to go city by city.`}
       />
@@ -64,9 +63,9 @@ export default function AboutPage() {
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="diff" className="t-display">
-              What we do differently
+              The commitments behind the work
             </h2>
-            <p className="hand mt-4 -rotate-1 text-2xl text-[#ffe36e]">corrected in red pen</p>
+            <p className="hand mt-4 -rotate-1 text-2xl text-[#ffe36e]">Learning. Application. Accountability.</p>
           </div>
           <ul className="lg:col-span-8">
             {contrast.map(([before, after]) => (
@@ -90,15 +89,15 @@ export default function AboutPage() {
         <div className="shell grid gap-10 md:grid-cols-2">
           {[
             {
-              title: "Practical work is the whole point",
-              body: "Concepts come in when a build needs them, so you always know why you're learning something.",
+              title: "Understand it well enough to use it.",
+              body: "Learn the foundations, practise them and apply them in projects. Explain your choices and use feedback to improve the result.",
               photo: photos.macbookCode.url,
               video: videos.devScreen.base,
               tilt: "-rotate-[1.5deg]",
             },
             {
-              title: "You learn with other people",
-              body: "Team builds, code reviews and demo days. Working well with others is part of the job, so we practise it.",
+              title: "Learn to contribute to a team.",
+              body: "Discuss approaches, review work and present what you've built. Collaboration and communication belong alongside technical practice.",
               photo: photos.pairCoding.url,
               video: videos.classroomTeam.base,
               tilt: "rotate-[1.2deg] md:mt-16",
@@ -109,7 +108,6 @@ export default function AboutPage() {
                 <div className="relative aspect-[4/3]">
                   <MediaFrame seed={`about-${c.title}`} src={c.photo} video={c.video} alt="" className="absolute inset-0" parallax={30} />
                 </div>
-                <span className="absolute bottom-2 right-3 text-xs text-white/60">Stock footage</span>
               </div>
               <h2 className="t-h2 mt-7">{c.title}</h2>
               <p className="mt-3 max-w-md text-lg text-ink-soft">{c.body}</p>
@@ -129,7 +127,8 @@ export default function AboutPage() {
               Powered by {site.poweredBy}
             </h2>
             <p className="t-lead mt-5 max-w-2xl text-ink-soft">
-              {site.name} is powered by {site.poweredBy}, which takes care of the background so the centre can focus on teaching.
+              {site.name} is part of {site.poweredBy}. Our technology and business experience informs how we approach practical learning, project work and institutional
+              delivery.
             </p>
             {site.poweredByUrl ? (
               <a href={site.poweredByUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-8">
@@ -144,7 +143,7 @@ export default function AboutPage() {
       <section aria-labelledby="heading" className="section">
         <div className="shell">
           <h2 id="heading" className="t-h2">
-            Where it&apos;s heading
+            Build in Dewas. Connect across India.
           </h2>
           <p className="t-lead mt-5 max-w-3xl text-balance text-ink-soft">{site.ambition}</p>
           <ol className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -171,19 +170,19 @@ export default function AboutPage() {
         photo="laptopsRoom"
         id="about-cta"
         title="Come and see the centre"
-        kicker="then give it a month"
+        kicker="bring your questions"
         actions={
           <>
-            <Link href="/#first-month" className="btn btn-primary">
-              Book your demo
-            </Link>
+            <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Book a Campus Visit
+            </a>
             <Link href="/programs" className="btn btn-ghost">
               See cohorts and fees
             </Link>
           </>
         }
       >
-        Visit the {site.location.city} centre, meet the mentors and ask anything. Book a demo, and if it feels right, start with one month at a very affordable price.
+        Visit the {site.location.city} centre, meet the team and ask anything. Discuss your goals, starting level, available sessions and fees before you decide.
       </VideoBand>
     </>
   );

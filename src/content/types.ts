@@ -145,7 +145,7 @@ export type MediaCategory =
 /** Credit for licence-free stock media (Unsplash License / Mixkit Free License). */
 export interface MediaCredit {
   name: string;
-  source: "Unsplash" | "Mixkit" | "Pexels";
+  source: "Unsplash" | "Mixkit" | "Pexels" | "Skilastra";
   url?: string;
 }
 

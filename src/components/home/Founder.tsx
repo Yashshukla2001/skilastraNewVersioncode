@@ -26,16 +26,12 @@ export function Founder({ compact = false }: { compact?: boolean }) {
       </figure>
       <div className="lg:col-span-7">
         <h2 id="founder-title" className="t-display">
-          {f.name ? `${f.name} started ${site.name} in ${site.location.city}` : `Who started ${site.name}`}
+          A founder&apos;s response to an access gap
         </h2>
-        {f.bio ? (
-          <p className="t-lead mt-6 max-w-2xl text-ink-soft">{f.bio}</p>
-        ) : (
-          <p className="t-lead mt-6 max-w-2xl text-ink-soft">
-            The idea was simple: people in cities like {site.location.city} should be able to learn tech, AI and marketing properly, and build real products and
-            startups, without moving to a metro for it, with mentors in the room when they get stuck.
-          </p>
-        )}
+        <p className="t-lead mt-6 max-w-2xl text-ink-soft">
+          {site.name} began in {site.location.city} because access to mentors, practical technology work and industry conversations should reach beyond metro
+          cities. We&apos;re building a place where students can learn, apply their skills and take informed career steps, alongside institutions and collaborators.
+        </p>
         <p className="mt-8 max-w-2xl border-l-2 border-[#ffe36e] pl-5 text-lg text-chalk">{site.mission}</p>
         {!compact ? (
           <div className="mt-9 flex flex-wrap gap-3">

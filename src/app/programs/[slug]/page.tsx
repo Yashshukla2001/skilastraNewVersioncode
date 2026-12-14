@@ -120,8 +120,7 @@ export default async function ProgramPage({ params }: Props) {
           <div className="relative hidden rotate-[1.5deg] lg:block">
             <span aria-hidden className="tape absolute -top-3 left-10 z-10 h-7 w-28 -rotate-6" />
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-white/10 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
-              <MediaFrame seed={`${p.slug}-hero`} src={p.media.image} video={p.media.video} alt={`${p.name} (stock photo)`} className="absolute inset-0" eager />
-              <span className="absolute bottom-2 right-3 text-xs text-white/60">Stock footage</span>
+              <MediaFrame seed={`${p.slug}-hero`} src={p.media.image} video={p.media.video} alt={`${p.name} at Skilastra`} className="absolute inset-0" eager />
             </div>
             {p.fee ? (
               <p className="sticky-note hand absolute -left-8 -top-6 z-10 -rotate-3 px-5 py-3 text-[1.6rem] text-[#2b2a1f]">
@@ -271,8 +270,8 @@ export default async function ProgramPage({ params }: Props) {
                 {p.feeStatus === "indicative" ? <p className="mt-3 text-sm text-muted">{p.feeNote}</p> : null}
                 {monthFirst ? (
                   <p className="mt-4 border-l-2 border-[#2340c7] pl-3 text-[0.95rem] leading-relaxed">
-                    <strong className="font-semibold">Book your demo first.</strong> Then start with one month at a very affordable price, so you see the cohort
-                    for real before you commit. Ask us for the demo timings and the price.
+                    <strong className="font-semibold">Book a campus visit first.</strong> Meet a mentor and discuss your starting level, available sessions, time
+                    commitment and fees before you enrol.
                   </p>
                 ) : null}
                 <a href="#enquire" className="btn btn-primary mt-6 w-full">
@@ -315,7 +314,7 @@ export default async function ProgramPage({ params }: Props) {
                 <StatusBadge availability={p.availability} />
                 <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">{p.fee ?? "Fee on enquiry"}</p>
                 {p.feeStatus === "indicative" ? <p className="mt-1 text-xs text-muted">Indicative, confirmed at enrolment</p> : null}
-                {monthFirst ? <p className="mt-3 text-sm font-semibold text-[#a9c1ff]">Book a demo, then start with one affordable month</p> : null}
+                {monthFirst ? <p className="mt-3 text-sm font-semibold text-[#a9c1ff]">Book a campus visit before you enrol</p> : null}
                 <ul className="mt-5 flex flex-col divide-y divide-white/10 text-sm">
                   {facts.map((f) => (
                     <li key={f.k} className="flex items-center justify-between gap-4 py-2.5">
@@ -353,8 +352,8 @@ export default async function ProgramPage({ params }: Props) {
             </h2>
             <p className="t-lead mt-6 text-ink-soft">
               {monthFirst
-                ? "Send a few details and we’ll reply with demo timings, the next batch’s dates, the first-month price and the confirmed fee, and tell you honestly if the cohort suits you."
-                : "Send a few details and we’ll reply with demo timings, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."}
+                ? "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."
+                : "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."}
             </p>
             <ContactActions className="mt-8" message={site.whatsappMessages.program(p.name)} subject={`${p.name} enquiry`} variant="ink" />
           </div>
