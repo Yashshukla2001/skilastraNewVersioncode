@@ -15,6 +15,9 @@ const positioned = (c?: string) => /(^|\s)(absolute|fixed|sticky)(\s|$)/.test(c 
  * phones); every other clip rests on its poster frame until it becomes one of the biggest.
  * Decoding many clips together was the main reason scrolling felt heavy. */
 const playing = new Map<HTMLVideoElement, number>(); // video → visible area in px²
+/** Videos the page has put in focus (e.g. the reel in the spotlight): they play before bigger ones. */
+const preferred = new Set<HTMLVideoElement>();
+const weight = (v: HTMLVideoElement, area: number) => (preferred.has(v) ? 1e12 : 0) + area;
 let queued = false;
 const budget = () => (typeof window !== "undefined" && window.matchMedia("(max-width: 767px), (pointer: coarse)").matches ? 1 : 2);
 
@@ -24,7 +27,7 @@ function rebalance() {
   const keep = new Set(
     [...playing.entries()]
       .filter(([, area]) => area > 0 && !hidden)
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => weight(b[0], b[1]) - weight(a[0], a[1]))
       .slice(0, budget())
       .map(([v]) => v),
   );
@@ -66,6 +69,7 @@ export function MediaFrame({
   eager,
   reveal = true,
   parallax = 0,
+  playFirst = false,
 }: {
   seed: string;
   hue?: number;
@@ -84,6 +88,8 @@ export function MediaFrame({
   reveal?: boolean;
   /** Scroll parallax travel in px (0 = off). */
   parallax?: number;
+  /** Play this clip before bigger ones on screen (it's the one in focus). */
+  playFirst?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -155,6 +161,17 @@ export function MediaFrame({
       schedule();
     };
   }, [video, reduce]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (playFirst) preferred.add(el);
+    else preferred.delete(el);
+    schedule();
+    return () => {
+      preferred.delete(el);
+    };
+  }, [playFirst, video]);
 
   const poster = src && !imgFailed ? imgUrl(src, 1200) : undefined;
 

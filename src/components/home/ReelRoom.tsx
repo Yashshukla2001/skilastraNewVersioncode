@@ -312,7 +312,7 @@ function Phone({ reel, active, still = false }: { reel: Reel; active: boolean; s
       <div className="relative aspect-[9/19] rounded-[13cqw] bg-[#05070f] p-[3cqw] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.9),inset_0_0_0_1.5px_rgba(255,255,255,0.14)]">
         <div className="relative h-full overflow-hidden rounded-[10.5cqw] bg-panel">
           {m.video || m.poster ? (
-            <MediaFrame seed={`reel-${reel.caption}`} src={m.poster} video={m.video} alt="" reveal={false} className="absolute inset-0" sizes="15rem" />
+            <MediaFrame seed={`reel-${reel.caption}`} src={m.poster} video={m.video} alt="" reveal={false} playFirst={active} className="absolute inset-0" sizes="15rem" />
           ) : null}
           <div className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-black/60 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
