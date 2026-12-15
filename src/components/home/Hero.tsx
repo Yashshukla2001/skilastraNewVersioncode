@@ -155,9 +155,9 @@ function HeroScene({ mode }: { mode: SceneMode }) {
         <a href={visitHref()} target="_blank" rel="noopener noreferrer" className="btn btn-primary !min-h-[3.3rem] !px-6">
           Book a Campus Visit
         </a>
-        <Link href={institutionHref} className="btn btn-ghost !min-h-[3.3rem]">
-          Discuss an Institution Partnership
-        </Link>
+        <a href={institutionHref} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !min-h-[3.3rem]">
+          Partner With Skilastra
+        </a>
       </motion.div>
       {/* The promise behind the button: try a demo first. */}
       <motion.p {...show(1.3)} className="mt-5 text-balance text-[0.95rem] text-ink-soft [@media(max-height:820px)]:mt-3">
@@ -203,7 +203,7 @@ function HeroScene({ mode }: { mode: SceneMode }) {
           </a>
         ) : null}
         <Link href="/programs" className="btn btn-ghost !min-h-[3.4rem] text-[1.05rem]">
-          See cohorts and fees
+          See missions and fees
         </Link>
       </div>
       {tel ? (

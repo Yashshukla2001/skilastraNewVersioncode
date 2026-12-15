@@ -13,15 +13,15 @@ type Tile = { caption: string; photo: PhotoKey; video?: VideoKey };
 
 /** 3 × 3 wall. Videos on alternate tiles keep it moving without loading nine clips. */
 const TILES: Tile[] = [
-  { caption: "a React app", photo: "reactEditor", video: "devScreen" },
-  { caption: "graphs in C++", photo: "codeText" },
-  { caption: "an AI chatbot", photo: "aiBrain", video: "engineer" },
+  { caption: "building in pairs", photo: "vPairLaptop", video: "pairLaptop" },
+  { caption: "code, line by line", photo: "javaMonitor" },
+  { caption: "an AI agent plan", photo: "vAiAgents", video: "aiAgents" },
   { caption: "pair debugging", photo: "pairCoding" },
-  { caption: "", photo: "codeChris", video: "codeScreen" },
-  { caption: "a sales dashboard", photo: "analyticsGraphs" },
-  { caption: "demo day", photo: "laptopsRoom", video: "presentation" },
-  { caption: "a CTF challenge", photo: "securityCode" },
-  { caption: "a Node.js API", photo: "macbookCode", video: "powerProgrammer" },
+  { caption: "", photo: "vBoard", video: "codeScreen" },
+  { caption: "the whole batch", photo: "batchGroup" },
+  { caption: "presenting the work", photo: "vPresenting", video: "presenting" },
+  { caption: "walking through the design", photo: "aiAgentsTalk" },
+  { caption: "writing the code", photo: "macbookCode", video: "powerProgrammer" },
 ];
 
 /**

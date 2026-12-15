@@ -58,7 +58,7 @@ export function ProgramTabs({ programs, limit = 8 }: { programs: Program[]; limi
       </div>
       <div className="mt-10 flex justify-center">
         <Link href={tab === "popular" ? "/programs" : `/programs?category=${tab}`} className="btn btn-ghost">
-          {tab === "popular" ? `View all ${programs.length} cohorts` : `All ${categoryMeta[tab].short} cohorts`} <ArrowRight className="size-4" aria-hidden />
+          {tab === "popular" ? `View all ${programs.length} missions` : `All ${categoryMeta[tab].short} missions`} <ArrowRight className="size-4" aria-hidden />
         </Link>
       </div>
     </div>

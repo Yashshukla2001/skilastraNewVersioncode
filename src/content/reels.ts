@@ -34,6 +34,12 @@ export interface Reel {
 }
 
 export const reels: Reel[] = [
+  { caption: "How an AI agent system fits together", topic: "AI agents", builder: null, video: "/media/reels/reel-ai-agents.mp4", poster: "/media/reels/reel-ai-agents.jpg", url: null, sample: false },
+  { caption: "Presenting to the batch", topic: "Presentation", builder: null, video: "/media/reels/reel-presenting.mp4", poster: "/media/reels/reel-presenting.jpg", url: null, sample: false },
+  { caption: "Working it out together", topic: "Pair work", builder: null, video: "/media/reels/reel-pair.mp4", poster: "/media/reels/reel-pair.jpg", url: null, sample: false },
+  { caption: "Yash Shukla with the batch", topic: "Mentor session", builder: null, video: "/media/reels/reel-yash.mp4", poster: "/media/reels/reel-yash.jpg", url: null, sample: false },
+  { caption: "Talking it through", topic: "Inside Skilastra", builder: null, video: "/media/reels/reel-talk.mp4", poster: "/media/reels/reel-talk.jpg", url: null, sample: false },
+  { caption: "Walking into Skilastra", topic: "The centre", builder: null, video: "/media/reels/reel-walk-in.mp4", poster: "/media/reels/reel-walk-in.jpg", url: null, sample: false },
   { caption: "Python dictionaries, on the big screen", topic: "Python", builder: null, video: "/media/reels/reel-board.mp4", poster: "/media/reels/reel-board.jpg", url: null, sample: false },
   { caption: "Explaining what I built to the mentor", topic: "Project review", builder: null, video: "/media/reels/reel-presents.mp4", poster: "/media/reels/reel-presents.jpg", url: null, sample: false },
   { caption: "The batch, mid-session", topic: "Inside Skilastra", builder: null, video: "/media/reels/reel-students.mp4", poster: "/media/reels/reel-students.jpg", url: null, sample: false },

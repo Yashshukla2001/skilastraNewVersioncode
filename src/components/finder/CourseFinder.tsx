@@ -121,7 +121,7 @@ export function CourseFinder({ programs }: { programs: FinderProgram[] }) {
         {/* Sheet header */}
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-b-2 border-[#161b2e] pb-4">
           <p className="font-display text-sm font-bold uppercase tracking-[0.22em] text-[#3d4560]">
-            {site.name} cohort finder <span className="text-[#59617e]">· answer sheet</span>
+            Find Your Mission
           </p>
           <fieldset className="flex items-center gap-3">
             <legend className="sr-only">Who is answering?</legend>
@@ -404,6 +404,7 @@ function Result({
     ["Duration", p.duration],
     ["Schedule", p.schedule],
     ["Fee", p.fee ? `${p.fee}${p.feeStatus === "indicative" ? " (indicative)" : ""}` : "Shared on enquiry"],
+    ["Who it suits", p.suits],
   ].filter((f): f is [string, string] => Boolean(f[1]));
 
   return (
@@ -417,6 +418,7 @@ function Result({
         >
           {p.name}
         </h2>
+        <p className="mt-2 text-lg font-semibold text-ink-soft">{p.short}</p>
         <span aria-hidden className="absolute -top-2 right-0 hidden sm:block">
           <motion.span
             aria-hidden

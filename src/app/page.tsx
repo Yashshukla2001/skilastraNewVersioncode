@@ -86,11 +86,11 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/institutions#plan" className="btn btn-primary">
-                Discuss an Institution Partnership
-              </Link>
+              <a href="https://forms.gle/XAKNgYLUhp9wDLzv5" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                Partner With Skilastra
+              </a>
               <Link href="/institutions" className="btn btn-ghost">
-                For institutions
+                Explore school and college partnerships
               </Link>
             </div>
             <Link href="/talks" className="sticky-note hand mt-10 inline-block -rotate-2 px-6 py-4 text-[1.4rem] leading-snug text-[#2b2a1f] transition-transform hover:rotate-0">

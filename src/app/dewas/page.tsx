@@ -87,7 +87,7 @@ export default function DewasPage() {
               : {}),
           hasOfferCatalog: {
             "@type": "OfferCatalog",
-            name: `Cohorts in ${site.location.city}`,
+            name: `Skilastra Missions in ${site.location.city}`,
             itemListElement: programs.map((p) => ({
               "@type": "Offer",
               itemOffered: { "@type": "Course", "@id": `${absoluteUrl(`/programs/${p.slug}`)}#course`, name: p.name, url: absoluteUrl(`/programs/${p.slug}`) },
@@ -102,14 +102,14 @@ export default function DewasPage() {
         title={`${site.location.city}.\nWhere Skilastra begins.`}
         note="First Floor, Sendhav Building, opposite Pioneer Public School"
         crumbs={[{ href: "/dewas", label: `${site.location.city} centre` }]}
-        intro={`${programs.length} hands-on cohorts, from your first line of code to AI agents and growth marketing, plus hackathons and startup builds, all in person at Skilastra’s first centre, here in ${site.location.city}.`}
+        intro={`${programs.length} hands-on missions, from your first line of code to AI agents and growth marketing, plus hackathons and startup builds, all in person at Skilastra’s first centre, here in ${site.location.city}.`}
         actions={
           <>
             <a href="#visit" className="btn btn-primary">
               Plan a visit
             </a>
             <Link href="/programs" className="btn btn-ghost">
-              See all cohorts
+              See all missions
             </Link>
           </>
         }
@@ -149,7 +149,7 @@ export default function DewasPage() {
       {/* Straight after "Why learn in person?" the two share one gap; after the tour's band it needs its own. */}
       <section className={hasCentreTour() ? "section" : "section !pt-0"} aria-labelledby="courses-title">
         <div className="shell">
-          <SectionHead title={`Cohorts in ${site.location.city}`} id="courses-title">
+          <SectionHead title={`Skilastra Missions in ${site.location.city}`} id="courses-title">
             Coding, AI, data and digital marketing classes, every one of them in person at the {site.location.city} centre.
           </SectionHead>
           <div className="mt-10">
@@ -171,7 +171,7 @@ export default function DewasPage() {
               return (
                 <li key={b} className="flex items-center justify-between gap-4 border-b border-line py-4">
                   <span className="text-lg font-semibold">{b}</span>
-                  <span className="text-sm text-muted">{n} cohorts</span>
+                  <span className="text-sm text-muted">{n} {n === 1 ? "mission" : "missions"}</span>
                 </li>
               );
             })}

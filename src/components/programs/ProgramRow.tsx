@@ -12,7 +12,7 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
   const facts: [string, string | null, string][] = [
     ["Level", p.level, ""],
     ["Skill area", p.pathways.slice(0, 2).map(pathwayTitle).join(", "), ""],
-    ["Designed for", p.audiences.map((a) => audienceLabel[a]).join(", "), ""],
+    ["Who it suits", p.suits, ""],
     ["Format", formatLabel[p.format], ""],
     ["Starts", formatDate(p.startDate), "To be announced"],
     ["Duration", p.duration, "To be announced"],
@@ -48,10 +48,10 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
         </dl>
         <div className="relative z-10 mt-auto flex flex-wrap gap-3">
           <Link href={`/programs/${p.slug}`} className="btn btn-ghost !min-h-10 !px-4 text-sm">
-            View program
+            View mission
           </Link>
           <Link href={`/programs/${p.slug}#enquire`} className="btn btn-primary !min-h-10 !px-4 text-sm">
-            {p.availability === "open" ? "Apply now" : "Ask about the next cohort"}
+            {p.availability === "open" ? "Apply now" : "Ask about the next batch"}
           </Link>
         </div>
       </div>

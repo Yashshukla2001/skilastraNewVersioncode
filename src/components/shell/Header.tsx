@@ -7,7 +7,7 @@ import { ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav } from "@/content/navigation";
 import { site } from "@/content/site";
-import { visiblePrograms, categoryMeta, categoryOrder } from "@/lib/programs";
+import { visiblePrograms, categoryMeta, categoryOrder, missionLabel } from "@/lib/programs";
 import { fullAddress, telUrl, visitHref, whatsappUrl } from "@/lib/contact";
 import { lockScroll } from "@/components/fx/SmoothScroll";
 import { WhatsAppIcon } from "@/components/icons";
@@ -169,7 +169,7 @@ export function Header() {
                                                   href={`/programs/${p.slug}`}
                                                   className="-mx-2 flex items-baseline justify-between gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-white/[0.07] focus-visible:bg-white/[0.07]"
                                                 >
-                                                  <span className="font-medium text-chalk">{p.name}</span>
+                                                  <span className="font-medium text-chalk">{missionLabel(p)}</span>
                                                   {p.fee ? <span className="shrink-0 text-sm tabular-nums text-muted">{p.fee}</span> : null}
                                                 </Link>
                                               </li>
@@ -183,7 +183,7 @@ export function Header() {
                                     </p>
                                     <div className="flex gap-2">
                                       <Link href="/programs" className="btn btn-ink !min-h-10 text-sm">
-                                        Compare all {programs.length} cohorts
+                                        Compare all {programs.length} missions
                                       </Link>
                                       <Link href="/cohort-finder" className="btn btn-ghost !min-h-10 text-sm">
                                         Help me choose

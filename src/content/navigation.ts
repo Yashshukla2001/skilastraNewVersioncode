@@ -9,8 +9,8 @@ interface NavItem {
 
 export const mainNav: NavItem[] = [
   { href: "/", label: "Home", drawerOnly: true },
-  { href: "/programs", label: "Cohorts", menu: true },
-  { href: "/cohort-finder", label: "Cohort finder", drawerOnly: true },
+  { href: "/programs", label: "Skilastra Missions", menu: true },
+  { href: "/cohort-finder", label: "Find Your Mission", drawerOnly: true },
   { href: "/dewas", label: "Dewas centre" },
   { href: "/community", label: "404 Club" },
   { href: "/talks", label: "Talks", drawerOnly: true },
@@ -30,7 +30,7 @@ export const mainNav: NavItem[] = [
 export const footerNav = {
   /** Shown after the featured cohorts in the "Cohorts" column. */
   cohorts: [
-    { href: "/cohort-finder", label: "Cohort finder" },
+    { href: "/cohort-finder", label: "Find Your Mission" },
     { href: "/resources/dsa-sheet", label: "Free DSA sheet" },
   ],
   learn: [
@@ -53,7 +53,7 @@ export const footerNav = {
     { href: "/talks", label: "Career & AI talks" },
     { href: "/institutions", label: "Institution partnerships" },
     { href: "/institutions#engagements", label: "Workshops & sessions" },
-    { href: "/institutions#plan", label: "Discuss an Institution Partnership" },
+    { href: "https://forms.gle/XAKNgYLUhp9wDLzv5", label: "Partner With Skilastra" },
   ],
   legal: [
     { href: "/privacy", label: "Privacy policy" },

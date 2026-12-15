@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import type { Program } from "@/content/types";
-import { categoryMeta, categoryOrder } from "@/lib/programs";
+import { categoryMeta, categoryOrder, missionLabel } from "@/lib/programs";
+import { paymentPlans } from "@/content/programs";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Red-pen tick used in the margin for our recommended starting points. */
@@ -38,9 +39,9 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
           <div className="paper-body pb-16 pt-16">
             <div className="relative">
               <h2 id="fees-title" className="font-display text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[var(--rule)] [font-stretch:80%] md:leading-[calc(var(--rule)*2)]">
-                Cohorts and fees
+                Choose your mission
               </h2>
-              <p className="hand on-rule text-[1.35rem] text-[#2340c7]">We confirm the final fee before you pay, and tell you if instalments are available.</p>
+              <p className="hand on-rule text-[1.35rem] text-[#2340c7]">{paymentPlans.line}</p>
               <p className="hand on-rule text-[1.35rem] text-[#2340c7]">
                 Discuss your learning goal, starting level, timetable and fees with the team.{" "}
                 <a href="#first-month" className="underline decoration-2 underline-offset-4 hover:text-[#d9302c]">
@@ -81,7 +82,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
                           <span className="flex min-w-0 items-end">
                             <span className="min-w-0">
                               <span className="bg-[linear-gradient(transparent_58%,rgba(255,227,110,0.95)_58%)] bg-[length:0%_100%] bg-no-repeat font-medium transition-[background-size] duration-300 box-decoration-clone group-hover:bg-[length:100%_100%]">
-                                {x.name}
+                                {missionLabel(x)}
                               </span>
                               {x.featured ? <span className="sr-only"> (recommended)</span> : null}
                             </span>
@@ -99,7 +100,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
 
             <div className="mt-8 flex min-h-16 flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/programs" className="btn btn-primary">
-                Compare all {programs.length} cohorts
+                Compare all {programs.length} missions
               </Link>
               <Link href="/resources/dsa-sheet" className="font-semibold text-[#2340c7] underline decoration-2 underline-offset-4 lg:hidden">
                 Free DSA practice sheet

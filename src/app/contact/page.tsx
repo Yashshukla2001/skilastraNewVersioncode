@@ -10,7 +10,7 @@ import { mailUrl, telUrl, whatsappUrl } from "@/lib/contact";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { AddressNote } from "@/components/shell/AddressNote";
 import { photos, videos } from "@/content/stock";
-import { visiblePrograms } from "@/lib/programs";
+import { missionLabel, visiblePrograms } from "@/lib/programs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -102,20 +102,20 @@ export default async function ContactPage({ searchParams }: Props) {
             </h2>
             <p className="t-lead mt-6 text-ink-soft">Pick what it’s about so the right person replies.</p>
 
-            <h3 className="mt-12 text-sm font-semibold text-ink-soft">Asking about a cohort?</h3>
+            <h3 className="mt-12 text-sm font-semibold text-ink-soft">Which mission interests you?</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {programs.map((p) => (
                 <li key={p.slug}>
                   <Link href={`/programs/${p.slug}#enquire`} className="chip !py-1.5 hover:border-white/40">
-                    {p.name}
+                    {missionLabel(p)}
                   </Link>
                 </li>
               ))}
             </ul>
             <h3 className="mt-8 text-sm font-semibold text-ink-soft">Representing an institution?</h3>
-            <Link href="/institutions#plan" className="btn btn-ink mt-3">
-              <Building2 className="size-4" aria-hidden /> Plan a campus session
-            </Link>
+            <a href="https://forms.gle/XAKNgYLUhp9wDLzv5" target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-3">
+              <Building2 className="size-4" aria-hidden /> Partner With Skilastra
+            </a>
 
             {site.social.length ? (
               <>

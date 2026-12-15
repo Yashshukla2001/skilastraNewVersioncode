@@ -22,7 +22,7 @@ type Move = { scale: [number, number]; x?: [string, string] };
  * it holds (shots touch end to end, so every cut dips through black) and how the camera moves.
  */
 const SHOTS: { photo: PhotoKey; video?: VideoKey; from: number; to: number; move: Move }[] = [
-  { photo: "sticky", from: 0.02, to: 0.28, move: { scale: [1.03, 1.15] } },
+  { photo: "vPresentsBatch", from: 0.02, to: 0.28, move: { scale: [1.03, 1.15] } },
   { photo: "projectorRoom", video: "presentation", from: 0.28, to: 0.52, move: { scale: [1.1, 1.15], x: ["-3%", "3%"] } },
   { photo: "whiteboard", from: 0.52, to: 0.76, move: { scale: [1.16, 1.04] } },
 ];

@@ -38,8 +38,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        video="engineer"
-        photo="reactEditor"
+        video="listening"
+        photo="batchGroup"
         size="mega"
         title={"Build capability.\nOpen access."}
         note="Dewas is our starting point. India is our ambition."
@@ -177,7 +177,7 @@ export default function AboutPage() {
               Book a Campus Visit
             </a>
             <Link href="/programs" className="btn btn-ghost">
-              See cohorts and fees
+              See missions and fees
             </Link>
           </>
         }

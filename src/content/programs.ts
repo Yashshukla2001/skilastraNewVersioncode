@@ -19,10 +19,25 @@ import { atCentres } from "@/lib/where";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
+/**
+ * PAYMENT PLANS (same for every mission)
+ * Monthly and yearly rates are confirmed. 3- and 6-month prepaid rates are still suggestions,
+ * so the site only says "ask about prepaid options" for those.
+ */
+export const MONTHLY_FEE = 2500;
+export const paymentPlans = {
+  monthly: { label: "Monthly", months: 1, perMonth: MONTHLY_FEE, upfront: MONTHLY_FEE },
+  yearly: { label: "12 months upfront", months: 12, perMonth: 1800, upfront: 21600, saves: 8400 },
+  line: `Pay monthly at ${inr(MONTHLY_FEE)} or prepay ₹21,600 for 12 months (₹1,800 per month). Save ₹8,400 over a year.`,
+  short: `Pay ${inr(MONTHLY_FEE)} a month. Ask about prepaid options for your chosen mission.`,
+};
+
 interface Draft {
   slug: string;
   name: string;
   short: string;
+  /** Who the mission suits, e.g. "First-time coders". */
+  suits: string;
   tagline: string;
   overview: string;
   category: ProgramCategory;
@@ -33,7 +48,6 @@ interface Draft {
   hours: number;
   schedule: string;
   batches: string[];
-  fee: number;
   seats?: number;
   prerequisites: string[];
   outcomes: string[];
@@ -73,12 +87,12 @@ const COMMON_FAQS: FAQ[] = [
     a: "Notes and practice material are shared for every session, and mentors help you catch up. The exact catch-up options for your batch are explained when you enrol.",
   },
   {
-    q: "Can I pay the fee in instalments?",
-    a: "Payment options, including instalments where available, are confirmed by the team when you enrol.",
+    q: "What are the payment options?",
+    a: "Pay monthly at ₹2,500, or prepay ₹21,600 for 12 months (₹1,800 per month) and save ₹8,400 over a year. Ask the team about prepaid options for your chosen mission.",
   },
   {
-    q: "Is there a refund policy?",
-    a: "Yes — the refund policy for your batch is shared with you in writing before you pay.",
+    q: "Is ₹2,500 the full fee?",
+    a: "₹2,500 covers one month. Your total depends on how long you study and which payment plan you choose.",
   },
   {
     q: "Do you help with placements?",
@@ -127,6 +141,7 @@ function program(d: Draft): Program {
     slug: d.slug,
     name: d.name,
     short: d.short,
+    suits: d.suits,
     tagline: d.tagline,
     overview: d.overview,
     category: d.category,
@@ -141,10 +156,10 @@ function program(d: Draft): Program {
     applyBy: null,
     duration: d.duration,
     schedule: d.schedule,
-    fee: inr(d.fee),
-    feeAmount: d.fee,
-    feeStatus: "indicative",
-    feeNote: "Indicative fee. The final fee and payment options are confirmed when you enrol.",
+    fee: `${inr(MONTHLY_FEE)} per month`,
+    feeAmount: MONTHLY_FEE,
+    feeStatus: "confirmed",
+    feeNote: paymentPlans.short,
     seats: d.seats ?? 30,
     hours: d.hours,
     batches: d.batches,
@@ -175,9 +190,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ PROGRAMMING */
   program({
     slug: "c-programming",
-    name: "C Programming",
-    short: "Programming foundations",
-    tagline: "Your first language if you want to understand how a computer actually runs code.",
+    name: "My First Program",
+    short: "C Programming",
+    suits: "First-time coders",
+    tagline: "Start with a guessing game. Then build a library system that remembers who borrowed what.",
     overview:
       "The best first language for understanding what a computer actually does. You'll write C from your first printf to pointers, structures and file handling, solving problems every class and finishing with a complete console application you built yourself.",
     category: "programming",
@@ -188,7 +204,6 @@ export const programs: Program[] = [
     hours: 60,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 4999,
     prerequisites: ["No coding experience needed", "Basic computer use"],
     outcomes: [
       "Write, compile and debug C programs confidently",
@@ -216,9 +231,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "cpp",
-    name: "C++ with OOP",
-    short: "OOP & STL",
-    tagline: "Classes, OOP and the STL. Most students learn DSA in C++ after this.",
+    name: "C++ Before DSA",
+    short: "C++ with OOP & STL",
+    suits: "New to C++",
+    tagline: "Build an inventory tracker and learn when to use a vector, a map or a queue.",
     overview:
       "Go from C-style code to modern, object-oriented C++. You'll learn classes, inheritance, templates and the Standard Template Library (the toolkit DSA interviews expect), while building projects that use them properly.",
     category: "programming",
@@ -229,7 +245,6 @@ export const programs: Program[] = [
     hours: 80,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 6999,
     prerequisites: ["No prior C++ needed", "Basic C helps but isn't required"],
     outcomes: [
       "Write clean object-oriented C++",
@@ -256,9 +271,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "python",
-    name: "Python Programming",
-    short: "Python from zero",
-    tagline: "The easiest first language, and the one data science and AI are built on.",
+    name: "Python in Practice",
+    short: "Python Programming & Automation",
+    suits: "First-time coders",
+    tagline: "Write a script that renames and sorts a whole folder of files in one go.",
     overview:
       "Learn Python by building things: scripts that automate boring tasks, programs that read files and APIs, and small apps. It's the foundation for data analytics, data science and AI, and a great first language for complete beginners.",
     category: "programming",
@@ -269,7 +285,6 @@ export const programs: Program[] = [
     hours: 72,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 6999,
     prerequisites: ["No coding experience needed"],
     outcomes: [
       "Write Python programs from scratch",
@@ -298,9 +313,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "java",
-    name: "Java Programming",
-    short: "Core Java & OOP",
-    tagline: "Core Java and OOP, the language a lot of campus placements still test.",
+    name: "My First Java App",
+    short: "Java Programming & MySQL",
+    suits: "New to Java",
+    tagline: "Build a booking system that still knows what’s booked when you reopen it.",
     overview:
       "A complete core Java program covering object-oriented design, collections, exceptions, multithreading and JDBC. Java remains a top choice for campus placements and enterprise software, and a strong base for DSA in Java.",
     category: "programming",
@@ -311,7 +327,6 @@ export const programs: Program[] = [
     hours: 90,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 8999,
     prerequisites: ["No prior Java needed"],
     outcomes: [
       "Write object-oriented Java confidently",
@@ -341,9 +356,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ WEB */
   program({
     slug: "web-development",
-    name: "Web Development Foundations",
-    short: "HTML, CSS & JavaScript",
-    tagline: "HTML, CSS and JavaScript, ending with your own website live on the internet.",
+    name: "My First Website",
+    short: "Web Development Foundations",
+    suits: "First-time coders",
+    tagline: "Put your portfolio online with a working app that pulls in live weather or movie data.",
     overview:
       "Learn the three languages of the web and ship real, responsive websites. By the end you'll have a live portfolio site and several projects online — and a strong base for the full-stack MERN program.",
     category: "web",
@@ -354,7 +370,6 @@ export const programs: Program[] = [
     hours: 80,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 9999,
     prerequisites: ["No coding experience needed"],
     outcomes: [
       "Build responsive websites with HTML and CSS",
@@ -381,9 +396,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "mern-genai",
-    name: "Full Stack MERN + GenAI",
-    short: "Full-stack + AI",
-    tagline: "MongoDB, Express, React and Node.js, plus AI features in your own apps.",
+    name: "Full Stack Product Studio",
+    short: "MERN Stack & Generative AI",
+    suits: "Basic computer skills",
+    tagline: "Build a booking marketplace with maps and reviews, then take a team product from idea to demo.",
     overview:
       "The complete full-stack program: MongoDB, Express, React and Node.js, extended with generative AI. You build and deploy working applications in class rather than following recorded videos, and finish with AI-powered features inside your own projects.",
     category: "web",
@@ -394,7 +410,6 @@ export const programs: Program[] = [
     hours: 300,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 34999,
     prerequisites: ["Comfort using a computer", "Basic programming exposure helps but isn't assumed"],
     outcomes: [
       "Build and deploy full-stack MERN applications",
@@ -431,9 +446,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ DSA */
   program({
     slug: "dsa",
-    name: "DSA with C++, Java or JS",
-    short: "Problem solving",
-    tagline: "Arrays to graphs and DP, solved in class until the patterns stick.",
+    name: "The Coding Round",
+    short: "DSA in C++, Java or JavaScript",
+    suits: "Know one of these languages",
+    tagline: "Practise 250+ problems and explain your approach under time pressure in mock interviews.",
     overview:
       "An in-person problem-solving program covering the data structures and algorithm patterns used in technical interviews and real engineering. Every session is mostly solving and explaining problems — with 250+ curated problems across the cohort.",
     category: "dsa",
@@ -444,7 +460,6 @@ export const programs: Program[] = [
     hours: 160,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 14999,
     prerequisites: ["Working knowledge of C++, Java or JavaScript (our language cohorts cover this)"],
     outcomes: [
       "Analyse time and space complexity",
@@ -479,9 +494,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ DATA */
   program({
     slug: "data-analytics",
-    name: "Data Analytics with AI",
-    short: "Excel, SQL, Power BI, Python & AI",
-    tagline: "Excel, SQL, Power BI and Python, practised on business data.",
+    name: "The Analyst’s Desk",
+    short: "Data Analytics with AI",
+    suits: "Basic maths, no coding needed",
+    tagline: "Find where sales dropped, show it on a dashboard and recommend what the business should do next.",
     overview:
       "Analytics with the tools companies actually ask for: Excel, SQL, Power BI and Python. You'll work on real-style business datasets, build dashboards and finish with a portfolio of case studies.",
     category: "data",
@@ -492,7 +508,6 @@ export const programs: Program[] = [
     hours: 160,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 19999,
     prerequisites: ["No coding experience needed", "Comfort with basic maths"],
     outcomes: [
       "Clean and analyse data in Excel and Python",
@@ -523,9 +538,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "data-science",
-    name: "Data Science with GenAI",
-    short: "Stats, ML, Python & GenAI",
-    tagline: "Python, statistics and machine learning, with generative AI at the end.",
+    name: "Prediction Lab",
+    short: "Data Science with GenAI",
+    suits: "Basic Python and school maths",
+    tagline: "Train a prediction model, measure how often it’s wrong and turn it into a web app people can try.",
     overview:
       "Python, statistics, data wrangling and machine learning in one program. You'll explore real datasets, build and evaluate predictive models, and learn to communicate results — finishing with an end-to-end data science capstone.",
     category: "data",
@@ -536,7 +552,6 @@ export const programs: Program[] = [
     hours: 260,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 34999,
     prerequisites: ["Basic Python (or take our Python cohort first)", "School-level maths"],
     outcomes: [
       "Wrangle and explore data with Pandas",
@@ -568,9 +583,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ AI */
   program({
     slug: "ai-ml",
-    name: "AI & Machine Learning",
-    short: "ML, deep learning & NLP",
-    tagline: "Machine learning, deep learning, vision and NLP. You build the models yourself.",
+    name: "Machine Learning Lab",
+    short: "AI & Machine Learning",
+    suits: "Basic Python and school maths",
+    tagline: "Train a model to recognise images and another to read the sentiment in customer reviews.",
     overview:
       "An AI cohort that goes from classic machine learning to deep learning, computer vision and natural language processing. You'll build and deploy real models and leave understanding not just how to use AI tools, but how they work.",
     category: "ai",
@@ -581,7 +597,6 @@ export const programs: Program[] = [
     hours: 220,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 29999,
     prerequisites: ["Basic Python", "School-level maths (we revise what's needed)"],
     outcomes: [
       "Build ML models for classification and regression",
@@ -612,9 +627,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "generative-ai",
-    name: "Generative AI & AI Agents",
-    short: "LLMs, RAG & agents",
-    tagline: "Chatbots, RAG apps and AI agents built with LLM APIs.",
+    name: "Build Your Own AI",
+    short: "Generative AI & Agentic AI",
+    suits: "Basic Python or JavaScript",
+    tagline: "Build an assistant that answers from your PDFs and points to the source. Then give an agent tools to act.",
     overview:
       "Learn prompting, embeddings, retrieval-augmented generation and agents, and ship working AI applications — from a chatbot over your own documents to an agent that uses tools and APIs.",
     category: "ai",
@@ -625,7 +641,6 @@ export const programs: Program[] = [
     hours: 120,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 17999,
     prerequisites: ["Basic Python or JavaScript"],
     outcomes: [
       "Design reliable prompts and evaluate outputs",
@@ -648,14 +663,15 @@ export const programs: Program[] = [
     ],
     faqs: [{ q: "Do I need to know machine learning first?", a: "No. This program is about building with existing models. Basic Python or JavaScript is enough." }],
     photo: "aiChip",
-    video: "devScreen",
+    video: "aiAgents",
   }),
 
   program({
     slug: "ai-automation",
-    name: "AI Automation & No-Code Agents",
-    short: "n8n, Make & AI agents",
-    tagline: "n8n, Make and Zapier workflows with AI steps, ending with an internship project.",
+    name: "Automate Your Work",
+    short: "No-Code AI Automation",
+    suits: "No coding needed",
+    tagline: "Turn a form submission into a saved lead and an instant WhatsApp follow-up. Build the whole flow without code.",
     overview:
       "Learn to automate the repetitive work businesses actually do: lead capture, follow-ups, reports, support replies and content. You'll connect apps with n8n, Make and Zapier, add AI with LLM APIs, build WhatsApp and web chatbots, and finish with a practical internship-style project automating a real workflow.",
     category: "ai",
@@ -666,7 +682,6 @@ export const programs: Program[] = [
     hours: 110,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 14999,
     prerequisites: ["Comfortable using a computer and the internet", "No coding experience needed — basic JavaScript is taught"],
     outcomes: [
       "Map a manual business process and design an automation for it",
@@ -694,7 +709,7 @@ export const programs: Program[] = [
       { q: "What is the practical internship part?", a: "The final module is an internship-style project: you automate a real or realistic business workflow, document it and present it. It's a learning project, not a job offer, and any stipend or company placement would only apply if stated in writing." },
     ],
     photo: "aiSphere",
-    video: "engineer",
+    video: "aiAgents",
     featured: false,
     extras: ["Practical internship project", "Workflow templates you keep"],
   }),
@@ -702,9 +717,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ CAREER */
   program({
     slug: "digital-marketing",
-    name: "Digital Marketing & Growth",
-    short: "SEO, social & ads",
-    tagline: "SEO, social media, ads and analytics, run on practice brands.",
+    name: "The Growth Lab",
+    short: "Digital Marketing & Growth",
+    suits: "No experience needed",
+    tagline: "Plan a month of content, run a campaign and show which decisions paid off.",
     overview:
       "A practical digital marketing program covering SEO, content, social media, performance ads and analytics, with AI tools throughout. You'll run campaigns for practice brands and leave with a portfolio of measurable work.",
     category: "career",
@@ -715,7 +731,6 @@ export const programs: Program[] = [
     hours: 120,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 14999,
     prerequisites: ["No prior experience needed"],
     outcomes: [
       "Plan a digital marketing strategy",
@@ -738,15 +753,16 @@ export const programs: Program[] = [
     ],
     faqs: [{ q: "Will I run real ads?", a: "You'll set up and run campaigns for practice brands with small budgets, guided by mentors, so you learn on real platforms." }],
     photo: "marketingBoard",
-    video: "coffeeDev",
+    video: "presenting",
   }),
 
   /* ------------------------------------------------------------------ PROJECTS / INNOVATION */
   program({
     slug: "buildx",
     name: "BuildX",
-    short: "Team project builds",
-    tagline: "Eight weeks in a small team, taking one idea from an empty repo to a demo.",
+    short: "Build and Launch a Team Product",
+    suits: "Can already code",
+    tagline: "Bring an idea or join a team. Spend eight weekends building a working product you can demo and share.",
     overview:
       "BuildX is centred on building: small teams take an idea from a blank repository to a working demo in eight weeks, with mentor check-ins at every stage. It's for people who already know some programming and learn best by making something real.",
     category: "projects",
@@ -757,7 +773,6 @@ export const programs: Program[] = [
     hours: 80,
     schedule: "Weekends · 5 hrs/day",
     batches: ["Weekend"],
-    fee: 9999,
     seats: 24,
     prerequisites: ["Some programming experience", "Willingness to work in a team"],
     outcomes: [
@@ -780,13 +795,14 @@ export const programs: Program[] = [
     ],
     faqs: [{ q: "Can I join without a team?", a: "Yes — teams are formed in week one, matched by skills and interests." }],
     photo: "pairCoding",
-    video: "bigScreen",
+    video: "presentsBatch",
   }),
   program({
     slug: "spark-innovator",
-    name: "Spark Innovator",
-    short: "Ideas to prototypes",
-    tagline: "For school students: find a problem, prototype a fix with no-code and AI tools, pitch it.",
+    name: "Spark Innovators",
+    short: "AI & Coding for School Students",
+    suits: "Class 6 and above",
+    tagline: "Pick a problem from school or home. Build a prototype and pitch it to your parents and mentors.",
     overview:
       "Spark Innovator introduces innovation and entrepreneurial thinking through technology: finding problems worth solving, sketching solutions, building quick prototypes with no-code and AI tools, and pitching them. Designed for school students and early learners.",
     category: "projects",
@@ -797,7 +813,6 @@ export const programs: Program[] = [
     hours: 32,
     schedule: "Weekends · 4 hrs/day",
     batches: ["Weekend"],
-    fee: 3999,
     seats: 25,
     prerequisites: ["No coding required", "Suitable for Class 6 and above"],
     outcomes: [
@@ -819,14 +834,15 @@ export const programs: Program[] = [
     ],
     faqs: [{ q: "What age is this for?", a: "It's designed for school students from Class 6 upwards and for anyone new to technology." }],
     photo: "stickyNotes",
-    video: "coffeeDev",
+    video: "presenting",
   }),
   /* ------------------------------------------------------------------ CAREER TRACKS & BOOTCAMPS */
   program({
     slug: "launchpad",
-    name: "Launchpad: Full Stack + DSA",
-    short: "Complete placement track",
-    tagline: "Full stack MERN, DSA and aptitude together, for students preparing for software jobs.",
+    name: "From Code to Career",
+    short: "Full Stack Development & DSA",
+    suits: "Beginners with 15 hours a week for practice",
+    tagline: "Walk into interview practice with a marketplace to demo, an AI interviewer you built and 300+ documented solutions.",
     overview:
       "Skilastra’s most complete track for students preparing for software roles. It combines the Full Stack MERN + GenAI program, DSA in C++ or Java, and an aptitude & interview module, plus core CS subjects, resume reviews and mock interviews — so you build a portfolio and prepare for interviews at the same time.",
     category: "tracks",
@@ -837,7 +853,6 @@ export const programs: Program[] = [
     hours: 480,
     schedule: "Mon–Fri · 3 hrs/day (dev + DSA on alternate days)",
     batches: WEEKDAY,
-    fee: 49999,
     prerequisites: ["No coding experience needed", "Commitment of ~15 hours a week outside class"],
     outcomes: [
       "Build and deploy full-stack MERN + AI applications",
@@ -873,9 +888,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "java-dsa",
-    name: "Java + DSA",
-    short: "Java & problem solving",
-    tagline: "Java from scratch, then DSA in Java, then interview practice.",
+    name: "Java Interview Track",
+    short: "Java & DSA",
+    suits: "Start from zero",
+    tagline: "Learn Java from your first line of code, then use it to solve and document 250+ problems.",
     overview:
       "A focused placement track for students who want Java as their interview language: core Java and OOP first, then a complete DSA curriculum in Java with daily problem solving, finishing with interview practice.",
     category: "tracks",
@@ -886,7 +902,6 @@ export const programs: Program[] = [
     hours: 230,
     schedule: "Mon–Fri · 2 hrs/day",
     batches: ALL_BATCHES,
-    fee: 19999,
     prerequisites: ["No coding experience needed"],
     outcomes: [
       "Write clean, object-oriented Java",
@@ -914,9 +929,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "immersive-bootcamp",
-    name: "100-Day Immersive Bootcamp",
-    short: "Full-time, in-house in Dewas",
-    tagline: "100 days, full-time at the centre. Concepts in the morning, building all afternoon.",
+    name: "100 Days at Skilastra",
+    short: "Full-Time Software Development",
+    suits: "Full-time in Dewas · Selection required",
+    tagline: "Spend your days in the lab. Build eight or more portfolio projects and dedicate four weeks to one team product.",
     overview:
       "A full-time, in-house bootcamp at our Dewas centre for people who want to change gear fast. For 100 days you spend the whole day in the lab — concepts in the morning, building in the afternoon, reviews in the evening — shipping a new project every week or two and finishing with a team product and demo day.",
     category: "tracks",
@@ -927,7 +943,6 @@ export const programs: Program[] = [
     hours: 700,
     schedule: "Mon–Sat · 10 am–6 pm, in-house (full-time)",
     batches: ["Full-time weekday"],
-    fee: 59999,
     seats: 24,
     prerequisites: ["No coding experience needed", "Able to commit full-time for 100 days", "Short selection conversation with the team"],
     outcomes: [
@@ -958,9 +973,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ MORE WEB */
   program({
     slug: "java-full-stack",
-    name: "Java Full Stack",
-    short: "Spring Boot + React",
-    tagline: "Java, Spring Boot, SQL and React, the stack many large companies use.",
+    name: "Java Full Stack Studio",
+    short: "Java, Spring Boot & React",
+    suits: "New to Java",
+    tagline: "Build both sides of a booking platform, from the secure API to the dashboard staff use to manage bookings.",
     overview:
       "Full-stack development the way many large companies build it: core and advanced Java, SQL and Hibernate, Spring Boot REST APIs and microservices, and a React front end — finishing with a deployed enterprise-style application.",
     category: "web",
@@ -971,7 +987,6 @@ export const programs: Program[] = [
     hours: 340,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 39999,
     prerequisites: ["No prior Java needed"],
     outcomes: [
       "Build REST APIs with Spring Boot",
@@ -1000,9 +1015,10 @@ export const programs: Program[] = [
   }),
   program({
     slug: "python-full-stack",
-    name: "Python Full Stack",
-    short: "Django + React",
-    tagline: "Python and Django on the server, React in the browser.",
+    name: "Python Full Stack Studio",
+    short: "Python, Django & React",
+    suits: "First-time coders welcome",
+    tagline: "Connect a React storefront to a Django backend, then deploy an app with an AI feature of your own.",
     overview:
       "Python on the server, React in the browser. Learn Python properly, build back ends with Django and Django REST Framework, model data in PostgreSQL, and connect it all to a React front end — with AI features at the end.",
     category: "web",
@@ -1013,7 +1029,6 @@ export const programs: Program[] = [
     hours: 330,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 37999,
     prerequisites: ["No coding experience needed"],
     outcomes: [
       "Write clean, structured Python",
@@ -1044,9 +1059,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ SECURITY */
   program({
     slug: "cyber-security",
-    name: "Cyber Security & Ethical Hacking",
-    short: "Networks, ethical hacking & SOC",
-    tagline: "Networking, Linux, ethical hacking and web security, practised in a safe lab.",
+    name: "Cyber Defence Lab",
+    short: "Cybersecurity & Ethical Hacking",
+    suits: "Basic computer skills",
+    tagline: "Investigate a simulated incident in an authorised lab and write a report explaining what happened and what to fix.",
     overview:
       "A hands-on security program in a safe lab environment: networking fundamentals, Linux, ethical hacking and penetration-testing methodology, web application security, and the day-to-day work of a security operations (SOC) analyst. All practice happens on lab systems you're authorised to test.",
     category: "security",
@@ -1057,7 +1073,6 @@ export const programs: Program[] = [
     hours: 160,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 24999,
     prerequisites: ["Basic computer skills", "No coding experience needed"],
     outcomes: [
       "Understand how networks and the internet work",
@@ -1087,9 +1102,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ CAREER SKILLS */
   program({
     slug: "aptitude-interview-prep",
-    name: "Aptitude & Interview Prep",
-    short: "Quant, reasoning & interviews",
-    tagline: "Six weeks of aptitude, reasoning, mock tests and mock interviews.",
+    name: "Inside the Interview Room",
+    short: "Aptitude & Interview Preparation",
+    suits: "Placement season approaching",
+    tagline: "Run through timed aptitude tests, a group discussion and mock interviews with your revised résumé in hand.",
     overview:
       "A short, intensive program for placement season: quantitative aptitude, logical reasoning and verbal ability with timed mock tests, plus resume building, LinkedIn, group discussions and mock interviews.",
     category: "career",
@@ -1100,7 +1116,6 @@ export const programs: Program[] = [
     hours: 48,
     schedule: "Weekends · 4 hrs/day or weekday evenings",
     batches: ["Weekday evening", "Weekend"],
-    fee: 3999,
     prerequisites: ["None"],
     outcomes: [
       "Solve aptitude questions quickly and accurately",
@@ -1125,9 +1140,10 @@ export const programs: Program[] = [
   /* ------------------------------------------------------------------ SPECIALIST WEB */
   program({
     slug: "frontend-creative",
-    name: "Frontend & Creative Development",
-    short: "React, GSAP & motion",
-    tagline: "Animated, polished websites with React, GSAP and smooth scrolling.",
+    name: "Creative Frontend Studio",
+    short: "Frontend Development & Animation",
+    suits: "First-time coders welcome",
+    tagline: "Turn a Figma design into a live site with scroll animations. Build a storefront that responds to every interaction.",
     overview:
       "An advanced frontend cohort for people who want to build premium, animation-rich websites and interfaces. You'll get properly good at modern CSS and JavaScript, then React and Redux, and go deep on motion with GSAP, ScrollTrigger, smooth scrolling and Framer Motion — turning Figma designs into award-style sites.",
     category: "web",
@@ -1138,7 +1154,6 @@ export const programs: Program[] = [
     hours: 170,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 17999,
     prerequisites: ["No coding experience needed"],
     outcomes: [
       "Turn any Figma design into a responsive website",
@@ -1161,15 +1176,16 @@ export const programs: Program[] = [
       { title: "Portfolio site", summary: "Your own showcase, deployed and shareable." },
     ],
     faqs: [{ q: "Is this only for designers?", a: "No — it's a coding cohort. It suits anyone who wants to build polished, interactive front ends, and pairs well with the Backend Development cohort for full stack." }],
-    photo: "laptopColour",
+    photo: "classroomLaptop",
     video: "handsCoding",
     extras: ["Figma design files for every project", "Portfolio review"],
   }),
   program({
     slug: "backend-node",
-    name: "Backend Development with Node.js",
-    short: "Node, Express & APIs",
-    tagline: "How servers work, and how to build fast, secure APIs with Node.js and Express.",
+    name: "Behind the App",
+    short: "Backend Development with Node.js",
+    suits: "Basic JavaScript",
+    tagline: "Build the server behind logins, posts and live chat, then test and deploy your own API.",
     overview:
       "A deep backend cohort: how the internet actually works, how Node.js runs your code, and how to build secure, fast APIs and servers with Express and MongoDB. You'll cover authentication, file uploads, real-time WebSockets, caching with Redis, security and deployment — finishing with a production-style back end.",
     category: "web",
@@ -1180,7 +1196,6 @@ export const programs: Program[] = [
     hours: 170,
     schedule: "Mon–Fri · 2 hrs/day or weekends",
     batches: ALL_BATCHES,
-    fee: 17999,
     prerequisites: ["Basic JavaScript (variables, functions, arrays)"],
     outcomes: [
       "Explain how the internet, HTTP and servers work",
@@ -1204,15 +1219,16 @@ export const programs: Program[] = [
       { title: "Production REST API", summary: "Tested, secured, containerised and deployed." },
     ],
     faqs: [{ q: "Should I take frontend first?", a: "Basic JavaScript is enough to start. Pair it with Frontend & Creative Development — or take Full Stack MERN + GenAI, which covers both." }],
-    photo: "macbookProgramming",
+    photo: "hoodieHeadphones",
     video: "codeScreen",
     extras: ["API design reviews", "Postman collections for every project"],
   }),
   program({
     slug: "data-science-analytics",
-    name: "Data Science & Analytics with GenAI",
-    short: "Analytics + science + AI",
-    tagline: "The full data track: Excel and SQL first, then machine learning and GenAI.",
+    name: "The Data Track",
+    short: "Data Science, Analytics & GenAI",
+    suits: "School maths, no coding needed",
+    tagline: "Start with a sales dashboard, move into prediction and finish with a live AI app. Includes analytics and data science.",
     overview:
       "A combined track for anyone who wants a career in data. Start with the analyst's toolkit — Excel, SQL, Power BI and Python — then go deep into statistics, machine learning and generative AI for data. You finish with an analytics portfolio and an end-to-end data science capstone.",
     category: "tracks",
@@ -1223,7 +1239,6 @@ export const programs: Program[] = [
     hours: 380,
     schedule: "Mon–Fri · 2.5 hrs/day",
     batches: WEEKDAY,
-    fee: 44999,
     prerequisites: ["No coding experience needed", "School-level maths"],
     outcomes: [
       "Clean, analyse and visualise data with Excel, SQL and Python",

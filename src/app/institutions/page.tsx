@@ -16,7 +16,7 @@ import { pageMeta } from "@/lib/seo";
 const ENGAGEMENT_PHOTOS = [
   photos.projectorRoom.url,
   photos.contestDesks.url,
-  photos.aiBrain.url,
+  photos.sessionListening.url,
   photos.computerLab.url,
   photos.whiteboard.url,
   photos.campusGroup.url,

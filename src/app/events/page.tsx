@@ -91,9 +91,9 @@ export default function EventsPage() {
         id="host-title"
         className="pt-[var(--section-y)]"
         actions={
-          <Link href="/institutions#plan" className="btn btn-primary">
-            Discuss an Institution Partnership
-          </Link>
+          <a href="https://forms.gle/XAKNgYLUhp9wDLzv5" target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Partner With Skilastra
+          </a>
         }
       >
         Colleges, schools and student clubs can bring a workshop, seminar or hackathon to their campus.

@@ -108,7 +108,7 @@ export default function TalksPage() {
 
       <VideoBand
         video="campusWalk"
-        photo="campusGroup"
+        photo="sessionListening2"
         id="talks-cta"
         className="pt-[var(--section-y)]"
         title="Give students a practical introduction to AI and tech careers."

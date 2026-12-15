@@ -69,7 +69,7 @@ export default function CommunityPage() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="relative overflow-hidden rounded-xl border border-white/10">
                 <div className="relative aspect-[16/10]">
-                  <MediaFrame seed="community-side-1" src={photos.handsIn.url} video={videos.classroomTeam.base} alt="" className="absolute inset-0" />
+                  <MediaFrame seed="community-side-1" src={photos.batchCheer.url} video={videos.classroomTeam.base} alt="" className="absolute inset-0" />
                 </div>
               </div>
               <div className="sticky-note -rotate-1 p-6 text-[#2b2a1f]">

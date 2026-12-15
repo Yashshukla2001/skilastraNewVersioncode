@@ -21,7 +21,7 @@ import {
   type EnquiryPayload,
   type FieldErrors,
 } from "@/lib/enquiry";
-import { categoryMeta, categoryOrder, visiblePrograms } from "@/lib/programs";
+import { categoryMeta, categoryOrder, missionLabel, visiblePrograms } from "@/lib/programs";
 import { readReferral, subscribeReferral } from "@/lib/referral";
 import { track } from "@/lib/track";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
@@ -475,8 +475,7 @@ export function EnquiryForm({
                             .filter((p) => p.category === c)
                             .map((p) => (
                               <option key={p.slug} value={p.slug}>
-                                {p.name}
-                                {p.fee ? ` — ${p.fee}` : ""}
+                                {missionLabel(p)}
                               </option>
                             ))}
                         </optgroup>

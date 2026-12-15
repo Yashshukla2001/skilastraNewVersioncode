@@ -43,6 +43,14 @@ export const centreTour = {
   intro: "This is where the cohorts happen: the room, the desks and the wall the projects end up on. Have a look, then come and see it in person.",
   stops: [
     {
+      name: "The room",
+      title: "Ready before the batch arrives",
+      caption: "The computer lab at our Dewas centre: rows of systems, a projector at the front and space for every student to work.",
+      photo: "/media/real/lab-empty-wide.jpg",
+      alt: "The empty Skilastra computer lab in Dewas, ready for the next batch",
+      video: "/media/real/video/lab-pan.mp4",
+    },
+    {
       name: "The lab",
       title: "Where the classes happen",
       caption: "Rows of computers, a projector at the front and room for every student to build at their own desk.",
@@ -73,6 +81,14 @@ export const centreTour = {
       photo: "/media/real/class-with-banner.jpg",
       alt: "A Skilastra session with the Skilastra banner beside the screen",
       video: "/media/real/video/student-presents.mp4",
+    },
+    {
+      name: "The board",
+      title: "Explain your thinking",
+      caption: "Students plan their work on the whiteboard and explain it to the batch, like this AI agent workflow.",
+      photo: "/media/real/ai-agents-pointing.jpg",
+      alt: "A student explaining an AI agent workflow on the whiteboard",
+      video: "/media/real/video/ai-agents-board.mp4",
     },
   ] as TourStop[],
   /** Optional walk-through film, with sound, shown after the stops. */

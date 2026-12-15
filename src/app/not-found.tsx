@@ -5,7 +5,7 @@ import { photos, videos } from "@/content/stock";
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[85svh] items-center overflow-hidden pt-12">
-      <MediaFrame seed="404" src={photos.codeChris.url} video={videos.codeScreen.base} alt="" eager className="absolute inset-0 -z-20" imgClassName="opacity-50" />
+      <MediaFrame seed="404" src={photos.labEmpty.url} video={videos.codeScreen.base} alt="" eager className="absolute inset-0 -z-20" imgClassName="opacity-50" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/85 to-deep/40" />
             <div className="shell">
         <p className="hand -rotate-2 text-2xl text-[#ffe36e]">this page doesn&apos;t exist (yet)</p>

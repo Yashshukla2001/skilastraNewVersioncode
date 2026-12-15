@@ -12,7 +12,7 @@ export const faqGroups: FAQGroup[] = [
     items: [
       {
         q: "What is Skilastra?",
-        a: "India's first tech, AI and career ecosystem, starting with our first centre in Dewas, Madhya Pradesh. You learn coding, web development, DSA, data, AI and digital marketing by building, with mentors in the room, and take ideas further through hackathons, startup builds and Skilastra Tank. Skilastra is powered by Exsora.",
+        a: "Tech skills. AI applications. Career preparation. A community to build with. Skilastra brings them together, starting in Dewas. Powered by Exsora.",
       },
       {
         q: "How do learning, projects and community connect?",
@@ -30,7 +30,7 @@ export const faqGroups: FAQGroup[] = [
   },
   {
     id: "programs",
-    title: "Cohorts, fees and timings",
+    title: "Skilastra Missions",
     items: [
       {
         q: "Where is the centre?",
@@ -41,8 +41,12 @@ export const faqGroups: FAQGroup[] = [
         a: "Most cohorts have weekday morning, weekday evening and weekend batches. Exact timings depend on the batch, so ask us for the current ones.",
       },
       {
-        q: "How much are the fees?",
-        a: "Every cohort page shows its fee. The fees are indicative for now; we confirm the final amount, and whether you can pay in instalments, before you pay anything.",
+        q: "What are the payment options?",
+        a: "Pay monthly at ₹2,500 or prepay ₹21,600 for 12 months (₹1,800 per month). Save ₹8,400 over a year.",
+      },
+      {
+        q: "Is ₹2,500 the full fee?",
+        a: "₹2,500 covers one month. Your total depends on how long you study and which payment plan you choose.",
       },
       {
         q: "Can I visit before I join?",

@@ -105,7 +105,7 @@ function Reels({ mode }: { mode: SceneMode }) {
           </a>
         ) : null}
         <Link href="/programs" className={cn("btn", ig ? "btn-ghost" : "btn-primary")}>
-          Join a cohort
+          Choose your mission
         </Link>
         {!ig && wa ? (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">

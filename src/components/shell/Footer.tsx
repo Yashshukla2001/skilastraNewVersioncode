@@ -74,13 +74,13 @@ export function Footer() {
         </div>
 
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-8">
-          <FooterCol title="Cohorts">
+          <FooterCol title="Missions">
             {featured.map((p) => (
               <FooterLink key={p.slug} href={`/programs/${p.slug}`}>
                 {p.name}
               </FooterLink>
             ))}
-            <FooterLink href="/programs">All {programs.length} cohorts</FooterLink>
+            <FooterLink href="/programs">All {programs.length} missions</FooterLink>
             {footerNav.cohorts.map((l) => (
               <FooterLink key={l.href} href={l.href}>
                 {l.label}

@@ -6,6 +6,9 @@ import { atCentres, centresOpen } from "@/lib/where";
 import { whatsappUrl } from "@/lib/contact";
 import type { Audience, Availability, DeliveryFormat, Program, ProgramCategory } from "@/content/types";
 
+/** "My First Program | C Programming": the mission name with its subject line, for lists. */
+export const missionLabel = (p: Pick<Program, "name" | "short">) => (p.short && p.short !== p.name ? `${p.name} | ${p.short}` : p.name);
+
 export const availabilityMeta: Record<Availability, { label: string; tone: "live" | "soon" | "neutral" | "muted"; order: number }> = {
   open: { label: "Applications open", tone: "live", order: 0 },
   upcoming: { label: "Upcoming cohort", tone: "soon", order: 1 },

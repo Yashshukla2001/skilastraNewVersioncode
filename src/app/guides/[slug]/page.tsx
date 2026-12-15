@@ -107,7 +107,7 @@ export default async function GuidePage({ params }: Props) {
             <h2 id="guide-cohorts" className="t-h2">
               Learn it in person in {site.location.city}
             </h2>
-            <p className="t-lead mt-3 max-w-2xl text-ink-soft">Cohorts that go with this guide, each built around projects, with a mentor in the room.</p>
+            <p className="t-lead mt-3 max-w-2xl text-ink-soft">Missions that go with this guide, each built around projects, with a mentor in the room.</p>
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {related.slice(0, 3).map((p) => (
                 <li key={p.slug}>

@@ -10,7 +10,8 @@ import { Enquiry } from "@/components/enquiry/Enquiry";
 import { ContactActions } from "@/components/shell/ContactActions";
 import { site } from "@/content/site";
 import { eventTypeLabel } from "@/content/events";
-import { categoryMeta, sortPrograms, visiblePrograms } from "@/lib/programs";
+import { categoryMeta, missionLabel, sortPrograms, visiblePrograms } from "@/lib/programs";
+import { paymentPlans } from "@/content/programs";
 import { splitEvents } from "@/lib/collections";
 import { JsonLd } from "@/components/shell/JsonLd";
 import { fitDescription } from "@/lib/search";
@@ -21,9 +22,10 @@ import { atCentres } from "@/lib/where";
 export const revalidate = 3600; // keeps upcoming/past event labels current
 
 export const metadata = pageMeta({
-  title: `Coding & AI classes in ${site.location.city}: cohorts and fees`,
+  title: `Skilastra Missions | Coding, AI & Career Cohorts in ${site.location.city}`,
+  absolute: true,
   description: fitDescription(
-    `Compare every cohort at ${site.name}, ${site.location.city}: C, C++, Python, Java, web and full stack, DSA, data, AI and ML, generative AI, cyber security and digital marketing. Curricula, durations and fees.`,
+    `Compare 25 in-person cohorts in ${site.location.city} by skill, project and duration. Explore Python, AI, web development and interview preparation at ₹2,500 per month.`,
   ),
   path: "/programs",
 });
@@ -32,9 +34,6 @@ export default function ProgramsPage() {
   const programs = visiblePrograms();
   const featured = programs.filter((p) => p.featured);
   const { upcoming } = splitEvents();
-  const fees = programs.map((p) => p.feeAmount).filter((n): n is number => typeof n === "number");
-  const fromFee = fees.length ? Math.min(...fees) : null;
-  const anyIndicative = programs.some((p) => p.feeStatus === "indicative");
   const glance = sortPrograms(programs, "relevance");
 
   return (
@@ -44,21 +43,21 @@ export default function ProgramsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: `Cohorts at ${site.name}, ${site.location.city}`,
-          itemListElement: glance.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/programs/${p.slug}`), name: p.name })),
+          name: `Skilastra Missions in ${site.location.city}`,
+          itemListElement: glance.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/programs/${p.slug}`), name: missionLabel(p) })),
         }}
       />
       <PageHero
         video="codeScreen"
-        photo="codeChris"
-        title={"Cohorts and fees"}
+        photo="batchCheer"
+        title={"Choose your mission"}
         size="mega"
-        note="every fee confirmed with you before you pay"
-        crumbs={[{ href: "/programs", label: "Cohorts" }]}
+        note="Build your first website. Automate your work. Get ready for interviews."
+        crumbs={[{ href: "/programs", label: "Skilastra Missions" }]}
         intro={
           <>
-            {programs.length} cohorts, all taught in person at {atCentres()}, each with a project in every module. Fees start at{" "}
-            {fromFee ? `₹${fromFee.toLocaleString("en-IN")}` : "a few thousand rupees"}. Discuss your learning goal, starting level, timetable and fees with the team.
+            {programs.length} missions, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
+            starting level and timetable with the team.
           </>
         }
         aside={
@@ -67,17 +66,17 @@ export default function ProgramsPage() {
             <p className="hand text-[1.7rem] leading-tight text-[#2340c7]">not sure where to start?</p>
             <ul className="hand mt-3 flex flex-col gap-1.5 text-[1.3rem] leading-snug">
               <li>
-                new to coding → <Link href="/programs/python" className="underline decoration-2 underline-offset-4">Python</Link> or{" "}
-                <Link href="/programs/c-programming" className="underline decoration-2 underline-offset-4">C</Link>
+                new to coding → <Link href="/programs/python" className="underline decoration-2 underline-offset-4">Python in Practice</Link> or{" "}
+                <Link href="/programs/c-programming" className="underline decoration-2 underline-offset-4">My First Program</Link>
               </li>
               <li>
-                want to build websites → <Link href="/programs/mern-genai" className="underline decoration-2 underline-offset-4">MERN</Link>
+                want to build websites → <Link href="/programs/mern-genai" className="underline decoration-2 underline-offset-4">Full Stack Product Studio</Link>
               </li>
               <li>
-                like numbers → <Link href="/programs/data-analytics" className="underline decoration-2 underline-offset-4">Data Analytics</Link>
+                like numbers → <Link href="/programs/data-analytics" className="underline decoration-2 underline-offset-4">The Analyst’s Desk</Link>
               </li>
               <li>
-                placements soon → <Link href="/programs/dsa" className="underline decoration-2 underline-offset-4">DSA</Link>
+                placements soon → <Link href="/programs/dsa" className="underline decoration-2 underline-offset-4">The Coding Round</Link>
               </li>
             </ul>
             <Link href="/cohort-finder" className="hand mt-4 block text-[1.35rem] leading-snug text-[#2340c7] underline decoration-2 underline-offset-4">
@@ -108,7 +107,7 @@ export default function ProgramsPage() {
       <section className="section bg-deep !pt-16" aria-labelledby="all-programs">
         <div className="shell">
           <h2 id="all-programs" className="t-h2 mb-10">
-            All {programs.length} cohorts
+            All {programs.length} missions
           </h2>
           <Suspense fallback={<p className="text-muted">Loading programs…</p>}>
             <ProgramDiscovery programs={programs} />
@@ -123,13 +122,13 @@ export default function ProgramsPage() {
       <section className="section !pt-0" aria-labelledby="glance-title">
         <div className="shell">
           <h2 id="glance-title" className="t-h2">
-            All cohorts at a glance
+            Compare missions
           </h2>
-          <div className="card mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Cohort comparison table, scroll sideways on small screens">
+          <div className="card mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Mission comparison table, scroll sideways on small screens">
             <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-sm font-semibold text-muted">
-                  <th scope="col" className="px-5 py-4 font-medium">Cohort</th>
+                  <th scope="col" className="px-5 py-4 font-medium">Mission</th>
                   <th scope="col" className="px-5 py-4 font-medium">Area</th>
                   <th scope="col" className="px-5 py-4 font-medium">Level</th>
                   <th scope="col" className="px-5 py-4 font-medium">Duration</th>
@@ -144,6 +143,7 @@ export default function ProgramsPage() {
                       <Link href={`/programs/${p.slug}`} className="link-u">
                         {p.name}
                       </Link>
+                      <span className="block text-xs font-normal text-muted">{p.short}</span>
                     </th>
                     <td className="px-5 py-3.5 text-ink-soft">{categoryMeta[p.category].short}</td>
                     <td className="px-5 py-3.5 text-ink-soft">{p.level}</td>
@@ -155,7 +155,7 @@ export default function ProgramsPage() {
               </tbody>
             </table>
           </div>
-          {anyIndicative ? <p className="mt-3 text-xs text-muted">Fees shown are indicative. The final fee and payment options are confirmed when you enrol.</p> : null}
+          <p className="mt-3 text-xs text-muted">{paymentPlans.line} Ask about prepaid options for your chosen mission.</p>
         </div>
       </section>
 
@@ -165,7 +165,7 @@ export default function ProgramsPage() {
             <h2 id="opps-title" className="t-h2">
               Workshops and events
             </h2>
-            <p className="t-lead mt-5 text-chalk/75">A workshop is an easy way to try us out before you join a full cohort.</p>
+            <p className="t-lead mt-5 text-chalk/75">A workshop is an easy way to try us out before you join a full mission.</p>
             <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
               <MediaFrame seed="programs-opps" src={photos.contestDesks.url} video={videos.college.base} alt={videos.college.title} className="absolute inset-0" />
             </div>
@@ -211,12 +211,12 @@ export default function ProgramsPage() {
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="enquire-title" className="t-display">
-              Not sure which cohort?
+              Not sure which mission to choose?
             </h2>
             <p className="t-lead mt-6 text-ink-soft">
-              Tell us where you are now and what you want to build. We&apos;ll suggest a cohort, or tell you honestly if none of them fits yet.
+              Tell us where you are now and what you want to build. We&apos;ll suggest a mission, or tell you honestly if none of them fits yet.
             </p>
-            <ContactActions className="mt-8" message={site.whatsappMessages.student} variant="ink" subject="Cohort enquiry" />
+            <ContactActions className="mt-8" message={site.whatsappMessages.student} variant="ink" subject="Mission enquiry" />
           </div>
           <div className="lg:col-span-7">
             <Enquiry kind="student" enquiryType="Cohort guidance" />

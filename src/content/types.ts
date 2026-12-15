@@ -71,8 +71,10 @@ export interface Program {
   level: Level;
   name: string;
   tagline: string;
-  /** 2–4 word descriptor used in compact lists, e.g. "Full-stack + AI". */
+  /** Subject line shown with the mission name, e.g. "C Programming". */
   short: string;
+  /** Who the mission suits, e.g. "First-time coders". */
+  suits: string;
   overview: string;
   pathways: string[]; // Pathway slugs
   audiences: Audience[];

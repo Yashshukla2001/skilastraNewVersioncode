@@ -85,15 +85,15 @@ export default function DsaSheetPage() {
         actions={
           <>
             <Link href="/programs/dsa" className="btn btn-primary">
-              See the DSA cohort
+              The Coding Round: DSA in C++, Java or JavaScript
             </Link>
             <Link href="/programs/launchpad" className="btn btn-ghost">
-              Full Stack + DSA track
+              From Code to Career: Full Stack Development & DSA
             </Link>
           </>
         }
       >
-        The in-person DSA cohort works through these patterns with explanations, timed contests and mock interviews.
+        The Coding Round, our in-person DSA mission, works through these patterns with explanations, timed contests and mock interviews.
       </VideoBand>
     </>
   );

@@ -42,7 +42,7 @@ export default function ExperiencesPage() {
               See upcoming events
             </Link>
             <Link href="/programs" className="btn btn-ghost">
-              See cohorts
+              See missions
             </Link>
           </>
         }
@@ -164,9 +164,9 @@ export default function ExperiencesPage() {
           <div>
             <p className="t-lead text-ink-soft">We run workshops, hackathons and short bootcamps at colleges and schools in and around Dewas.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/institutions#plan" className="btn btn-ink">
-                Discuss an Institution Partnership
-              </Link>
+              <a href="https://forms.gle/XAKNgYLUhp9wDLzv5" target="_blank" rel="noopener noreferrer" className="btn btn-ink">
+                Partner With Skilastra
+              </a>
               <Link href="/contact" className="btn btn-ghost">
                 Contact the team
               </Link>

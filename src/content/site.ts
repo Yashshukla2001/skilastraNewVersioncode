@@ -96,7 +96,10 @@ export const site = {
     hours: "Monday to Sunday, 12 PM to 9 PM" as string | null,
   },
 
-  social: [] as SocialLink[],
+  social: [
+    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/skilastra.in" },
+    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/skillastra/" },
+  ] as SocialLink[],
 
   /** Brand media. Replace the null values with files in /public/media. */
   media: {
@@ -117,7 +120,7 @@ export const site = {
     role: "Founder",
     image: "/media/team/founder.jpg",
     bio: "Yash Shukla founded Skilastra in Dewas to bring practical technology learning and career guidance to students." as string | null,
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/in/yash-shukla24" as string | null,
   },
 
   /**
@@ -130,7 +133,7 @@ export const site = {
     focus: "Leads marketing and team coordination",
     image: "/media/team/saloni.jpg",
     bio: "Saloni Satpute is the co-founder of Skilastra and leads marketing and team coordination." as string | null,
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/in/saloni-satpute26" as string | null,
   },
 
   /**
@@ -150,16 +153,16 @@ export const site = {
 
   whatsappMessages: {
     general: "Hi Skilastra, I'd like to know more about Skilastra.",
-    student: "Hi Skilastra, I want to know more about your offline cohorts in Dewas and the upcoming batches.",
+    student: "Hi Skilastra, I’d like to explore your in-person missions in Dewas.",
     online: "Hi Skilastra, I'm interested in online learning. Please let me know when it's available.",
     visit: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
     consultation: "Hi Skilastra, I'd like to book my free first career consultation. Please share a suitable time.",
     demo: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
-    firstMonth: "Hi Skilastra, I'd like to find a suitable starting point. What sessions are available, and what are the fees?",
+    firstMonth: "Hi Skilastra, which payment plans are available for the mission I want to join?",
     institution:
       "Hi Skilastra, we would like to discuss a workshop or technology session for our institution.",
     program: (name: string) =>
-      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre — the next batch dates, the fees and how to enrol.`,
+      `Hi Skilastra, I'd like to know more about the ${name} mission at your Dewas centre: the next batch dates, the payment plans and how to enrol.`,
     event: (name: string) => `Hi Skilastra, I'd like to know more about ${name}.`,
     tank: "Hi Skilastra, I have an idea I'd like to pitch at Skilastra Tank. How do my team and I register?",
     build: "Hi Skilastra, I'd like to know about your hackathons, competitions and project-building activities.",

@@ -5,13 +5,14 @@ import { durationWeeks } from "./programs";
 /** Just the cohort fields the finder needs, so the page doesn't ship every curriculum to the browser. */
 export type FinderProgram = Pick<
   Program,
-  "slug" | "name" | "short" | "tagline" | "category" | "level" | "audiences" | "duration" | "schedule" | "fee" | "feeAmount" | "feeStatus" | "prerequisites" | "featured" | "hours"
+  "slug" | "name" | "short" | "suits" | "tagline" | "category" | "level" | "audiences" | "duration" | "schedule" | "fee" | "feeAmount" | "feeStatus" | "prerequisites" | "featured" | "hours"
 >;
 
 export const toFinderProgram = (p: Program): FinderProgram => ({
   slug: p.slug,
   name: p.name,
   short: p.short,
+  suits: p.suits,
   tagline: p.tagline,
   category: p.category,
   level: p.level,
@@ -125,7 +126,6 @@ export function recommend(answers: Answers, programs: FinderProgram[], { forChil
       if (max != null) {
         if (p.feeAmount <= max) {
           score += 8;
-          if (p.fee) reasons.push(`Within your budget: ${p.fee}`);
         } else score += p.feeAmount <= max * 1.25 ? -2 : -15;
       } else if (answers.budget === "b60" && p.feeAmount > 40000) score += 6;
     }
