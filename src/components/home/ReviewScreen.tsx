@@ -112,7 +112,7 @@ function Player({
     else v.pause();
   }, [inView, paused, i]);
 
-  const words = r.quote.split(/\s+/);
+  const words = r.quote ? r.quote.split(/\s+/) : [];
   const w = Math.min(words.length - 1, Math.floor(progress * words.length));
   const start = Math.floor(w / CHUNK) * CHUNK;
   const cohort = r.cohort && cohortNames[r.cohort] ? { slug: r.cohort, name: cohortNames[r.cohort] } : undefined;
@@ -181,6 +181,7 @@ function Player({
               </AnimatePresence>
 
               {/* captions */}
+              {r.quote ? (
               <p aria-hidden className="absolute inset-x-4 bottom-6 text-center font-display text-[1.45rem] font-extrabold leading-tight text-white [font-stretch:85%] [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
                 {reduce
                   ? r.quote
@@ -190,7 +191,8 @@ function Player({
                       </span>
                     ))}
               </p>
-              <p className="sr-only">{`${r.name}: “${r.quote}”`}</p>
+              ) : null}
+              <p className="sr-only">{r.quote ? `${r.name}: “${r.quote}”` : `Video review by ${r.name}, ${r.context}`}</p>
             </div>
             {n > 1 ? (
               <div className="mt-4 flex justify-center gap-3">

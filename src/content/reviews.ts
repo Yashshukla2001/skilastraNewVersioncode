@@ -32,8 +32,8 @@ export interface Review {
   /** Class, year or job, e.g. "BTech 3rd year" or "Working in sales". */
   context: string;
   cohort?: string;
-  /** Their words, verbatim. Shown as captions. */
-  quote: string;
+  /** Their words, verbatim. Shown as captions. Leave out to show the video without captions. */
+  quote?: string;
   before?: string;
   after?: string;
   /** The review video (local MP4). */
@@ -45,4 +45,7 @@ export interface Review {
   consent: true;
 }
 
-export const reviews: Review[] = [];
+export const reviews: Review[] = [
+  { name: "Jaya Prajapati", context: "BCA 2nd year", video: "/media/reviews/review-1.mp4", poster: "/media/reviews/review-1.jpg", consent: true },
+  { name: "Naina Soni", context: "BCA 2nd year", video: "/media/reviews/review-2.mp4", poster: "/media/reviews/review-2.jpg", consent: true },
+];
