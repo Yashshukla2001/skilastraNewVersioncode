@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { BookOpen, Bookmark, Camera, Heart, MessageCircle, PenLine, Send, Upload, Video } from "lucide-react";
+import { BookOpen, Bookmark, Camera, Heart, MessageCircle, PenLine, Play, Send, Upload, Video, X } from "lucide-react";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { SocialIcon, WhatsAppIcon } from "@/components/icons";
 import { reels, reelSteps, type Reel } from "@/content/reels";
@@ -50,6 +51,7 @@ function Reels({ mode }: { mode: SceneMode }) {
   const n = list.length;
   const mid = Math.floor((n - 1) / 2);
   const [active, setActive] = useState(mid);
+  const [watching, setWatching] = useState<Reel | null>(null);
   const { scrollYProgress: p } = useScroll({ target: phone ? pinBox : ref, offset: ["start start", "end end"] });
   useImmersive(pinBox, phone);
   const fanRaw = useTransform(p, [0.04, 0.34], [0, 1]);
@@ -123,6 +125,8 @@ function Reels({ mode }: { mode: SceneMode }) {
     </div>
   );
 
+  const player = watching ? createPortal(<ReelPlayer reel={watching} onClose={() => setWatching(null)} />, document.body) : null;
+
   const srList = (
     <ul className="sr-only">
       {list.map((r) => (
@@ -149,12 +153,17 @@ function Reels({ mode }: { mode: SceneMode }) {
         ))}
       </motion.div>
       {/* What's playing */}
-      <div aria-live="polite" className="relative mx-auto mt-6 h-20 max-w-md text-center">
+      <div aria-live="polite" className="relative mx-auto mt-6 h-28 max-w-md text-center">
         <AnimatePresence mode="wait">
           <motion.div key={current.caption} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease }}>
             <span className="rounded-full bg-[#ff8fb3]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#ff8fb3]">{current.topic}</span>
             <p className="mt-2 font-display text-xl font-bold leading-tight [font-stretch:90%]">{current.caption}</p>
             <p className="mt-1 text-xs text-muted">{current.sample ? "Sample reel · stock footage" : current.builder ? `by ${current.builder}` : ""}</p>
+            {current.full ? (
+              <button type="button" onClick={() => setWatching(current)} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-[#0e1430] hover:bg-[#ffe36e]">
+                <Play className="size-3.5 fill-current" aria-hidden /> Watch with sound
+              </button>
+            ) : null}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -168,6 +177,7 @@ function Reels({ mode }: { mode: SceneMode }) {
         <Glow />
         <div className="shell relative">{intro}</div>
         {srList}
+        {player}
         <div ref={pinBox} className="relative mt-4 h-[260vh]">
           <div className="stage flex flex-col justify-center overflow-hidden">
             <motion.p
@@ -191,10 +201,16 @@ function Reels({ mode }: { mode: SceneMode }) {
         <Glow />
         <div className="shell relative">{intro}</div>
         {srList}
-        <div aria-hidden className="no-scrollbar relative mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] pb-6 lg:justify-center">
+        {player}
+        <div className="no-scrollbar relative mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] pb-6 lg:justify-center">
           {list.map((r, i) => (
             <div key={r.caption} className="w-[min(62vw,15rem)] shrink-0 snap-center lg:w-[12.5rem]">
               <Phone reel={r} active={i === 0} still={reduce} />
+              {r.full ? (
+                <button type="button" onClick={() => setWatching(r)} className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-[#0e1430] hover:bg-[#ffe36e]">
+                  <Play className="size-3.5 fill-current" aria-hidden /> Watch with sound
+                </button>
+              ) : null}
             </div>
           ))}
         </div>
@@ -222,11 +238,31 @@ function Reels({ mode }: { mode: SceneMode }) {
           </div>
           <div className="relative lg:col-span-7">
             {srList}
+        {player}
             {hand}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+/** The full reel, with sound and controls, over the page. Esc or the close button shuts it. */
+function ReelPlayer({ reel, onClose }: { reel: Reel; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+  return (
+    <div role="dialog" aria-modal="true" aria-label={reel.caption} className="fixed inset-0 z-[200] grid place-items-center bg-black/85 p-4 backdrop-blur-sm" onClick={onClose}>
+      <div className="relative h-[min(88svh,52rem)] aspect-[9/16] max-w-full" onClick={(e) => e.stopPropagation()}>
+        <video src={reel.full} poster={reel.poster} controls autoPlay playsInline className="h-full w-full rounded-2xl bg-black object-contain" />
+        <button type="button" onClick={onClose} aria-label="Close" autoFocus className="absolute -right-2 -top-2 grid size-10 place-items-center rounded-full bg-white text-[#0e1430] shadow-lg hover:bg-[#ffe36e]">
+          <X className="size-5" aria-hidden />
+        </button>
+      </div>
+    </div>
   );
 }
 

@@ -28,12 +28,20 @@ export interface Reel {
   /** Stock fallback for samples. */
   stockVideo?: VideoKey;
   stockPhoto?: PhotoKey;
+  /** Full reel with sound (local MP4), opened by "Watch with sound". */
+  full?: string;
   /** Link to the reel on Instagram. */
   url: string | null;
   sample: boolean;
 }
 
 export const reels: Reel[] = [
+  // Only the first five are shown on the homepage.
+  { caption: "A tech career, without leaving Dewas", topic: "Student story", builder: "Ishika", video: "/media/reels/reel-ishika.mp4", poster: "/media/reels/reel-ishika.jpg", full: "/media/reels/reel-ishika-full.mp4", url: null, sample: false },
+  { caption: "Python and AI, offline in Dewas", topic: "Student story", builder: "Kashish", video: "/media/reels/reel-kashish.mp4", poster: "/media/reels/reel-kashish.jpg", full: "/media/reels/reel-kashish-full.mp4", url: null, sample: false },
+  { caption: "Why I'm grateful I came to Skilastra", topic: "Student story", builder: "Adavit", video: "/media/reels/reel-adavit.mp4", poster: "/media/reels/reel-adavit.jpg", full: "/media/reels/reel-adavit-full.mp4", url: null, sample: false },
+  { caption: "Where is your money actually going?", topic: "Student story", builder: "Tanisha", video: "/media/reels/reel-tanisha.mp4", poster: "/media/reels/reel-tanisha.jpg", full: "/media/reels/reel-tanisha-full.mp4", url: null, sample: false },
+  { caption: "An AI workshop for a school", topic: "Workshop", builder: null, video: "/media/reels/reel-ai-workshop.mp4", poster: "/media/reels/reel-ai-workshop.jpg", full: "/media/reels/reel-ai-workshop-full.mp4", url: null, sample: false },
   { caption: "How an AI agent system fits together", topic: "AI agents", builder: null, video: "/media/reels/reel-ai-agents.mp4", poster: "/media/reels/reel-ai-agents.jpg", url: null, sample: false },
   { caption: "Presenting to the batch", topic: "Presentation", builder: null, video: "/media/reels/reel-presenting.mp4", poster: "/media/reels/reel-presenting.jpg", url: null, sample: false },
   { caption: "Working it out together", topic: "Pair work", builder: null, video: "/media/reels/reel-pair.mp4", poster: "/media/reels/reel-pair.jpg", url: null, sample: false },
