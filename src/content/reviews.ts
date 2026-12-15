@@ -48,4 +48,7 @@ export interface Review {
 export const reviews: Review[] = [
   { name: "Jaya Prajapati", context: "BCA 2nd year", video: "/media/reviews/review-1.mp4", poster: "/media/reviews/review-1.jpg", consent: true },
   { name: "Naina Soni", context: "BCA 2nd year", video: "/media/reviews/review-2.mp4", poster: "/media/reviews/review-2.jpg", consent: true },
+  { name: "Ruchi Sisodiya", context: "BCA 3rd year", video: "/media/reviews/review-3.mp4", poster: "/media/reviews/review-3.jpg", consent: true },
+  { name: "Pranal Patel", context: "BTech 3rd year", video: "/media/reviews/review-4.mp4", poster: "/media/reviews/review-4.jpg", consent: true },
+  { name: "Priyank Kumawat", context: "BCA 1st year", video: "/media/reviews/review-5.mp4", poster: "/media/reviews/review-5.jpg", consent: true },
 ];
