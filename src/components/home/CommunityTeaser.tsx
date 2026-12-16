@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { clubJoinUrl } from "@/lib/contact";
 import { useRef } from "react";
@@ -45,7 +46,8 @@ export function CommunityTeaser() {
           ))}
         </div>
 
-        <motion.div style={reduce ? { rotate: -8 } : { scale: stamp, opacity: stampO, rotate: -8 }} className="mx-auto inline-block">
+        <Image src={community.logo} alt={`${community.name} logo`} width={144} height={144} className="mx-auto mb-8 size-28 rounded-2xl ring-1 ring-white/15 md:size-36" />
+        <motion.div style={reduce ? { rotate: -8 } : { scale: stamp, opacity: stampO, rotate: -8 }} className="mx-auto block w-fit">
           <span className="stamp text-[clamp(1.2rem,2vw,1.7rem)] text-[#ff6b5e]">{community.status.toUpperCase()}</span>
         </motion.div>
         <h2 id="ct-title" className="t-display mx-auto mt-6 max-w-[18ch]">

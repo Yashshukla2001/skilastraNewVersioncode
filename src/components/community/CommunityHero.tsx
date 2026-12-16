@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect } from "react";
 import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import { MediaFrame } from "@/components/media/MediaFrame";
@@ -74,6 +75,9 @@ export function CommunityHero() {
 
       <div className="shell relative">
         <div className="max-w-3xl">
+          <motion.div {...rise(0)}>
+            <Image src={community.logo} alt={`${community.name} logo`} width={176} height={176} priority className="mb-6 size-32 rounded-2xl ring-1 ring-white/15 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] md:size-44" />
+          </motion.div>
           <motion.p {...rise(0)} className="hand text-[clamp(1.4rem,2.2vw,1.9rem)] text-[#a9c1ff]">
             by {community.by} and {site.name}
           </motion.p>

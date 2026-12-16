@@ -32,6 +32,7 @@ export default function CommunityPage() {
           "@type": "Organization",
           name: community.name,
           url: absoluteUrl("/community"),
+          logo: absoluteUrl(community.logo),
           description: community.intro,
           founder: { "@type": "Person", name: community.by },
           parentOrganization: { "@type": "EducationalOrganization", name: site.name, url: site.url },

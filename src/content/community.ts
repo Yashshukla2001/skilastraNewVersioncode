@@ -11,6 +11,8 @@ import type { PhotoKey, VideoKey } from "./stock";
 
 export const community = {
   name: "404 Club",
+  /** The club logo (square, dark background). */
+  logo: "/media/club/404-club-logo.jpg",
   /** Shown as the page title. */
   headline: "Dewas’s First Tech & AI Community",
   status: "Now open",
