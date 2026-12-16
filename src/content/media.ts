@@ -66,9 +66,10 @@ const act = (id: string, title: string, caption: string, alt: string, file: stri
 
 /** The events page gallery: Skilastra's own activity sessions. */
 export const activity: MediaItem[] = [
+  act("a3", "Acting it out", "Teams bring their scenario to life in front of the batch.", "Students acting out a scene in front of the class", "activity-high-five", true, 0.1),
+  act("a13", "His turn at the front", "A student speaks to the whole batch.", "A student speaking to the batch in the Skilastra lab", "activity-sharing", true, 0.62),
   act("a1", "Talking to the room", "A mentor opens the activity session with the batch.", "A mentor speaking to students seated at the lab computers", "activity-mentor-talk", true, 0.55),
   act("a2", "Team photo", "One of the teams after their round.", "A team of students standing together in the Skilastra lab", "activity-team-photo", false, 0.6),
-  act("a3", "Acting it out", "Teams bring their scenario to life in front of the batch.", "Students acting out a scene in front of the class", "activity-high-five", true, 0.1),
   act("a4", "Her turn to speak", "Every student takes the floor at least once.", "A student speaking to the batch", "activity-speaking-up", true, 0.62),
   act("a5", "All smiles", "Between rounds.", "Three students smiling in the lab", "activity-all-smiles", false, 0.08),
   act("a6", "At the lectern", "Presenting to the whole room.", "A student speaking from the lectern", "activity-at-the-lectern", true, 0.52),
