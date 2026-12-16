@@ -12,6 +12,7 @@ import { site } from "@/content/site";
 import { eventTypeLabel } from "@/content/events";
 import { categoryMeta, missionLabel, sortPrograms, visiblePrograms } from "@/lib/programs";
 import { paymentPlans } from "@/content/programs";
+import { PlanList, Was } from "@/components/ui/Price";
 import { splitEvents } from "@/lib/collections";
 import { JsonLd } from "@/components/shell/JsonLd";
 import { fitDescription } from "@/lib/search";
@@ -22,10 +23,10 @@ import { atCentres } from "@/lib/where";
 export const revalidate = 3600; // keeps upcoming/past event labels current
 
 export const metadata = pageMeta({
-  title: `Skilastra Missions | Coding, AI & Career Cohorts in ${site.location.city}`,
+  title: `Skilastra Cohorts | Coding, AI & Career Courses in ${site.location.city}`,
   absolute: true,
   description: fitDescription(
-    `Compare 25 in-person cohorts in ${site.location.city} by skill, project and duration. Explore Python, AI, web development and interview preparation at ₹2,500 per month.`,
+    `Compare 25 in-person cohorts in ${site.location.city} by skill, project and duration. Explore Python, AI, web development and interview preparation at ₹2,500 per month, down from ₹5,000.`,
   ),
   path: "/programs",
 });
@@ -43,20 +44,20 @@ export default function ProgramsPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "ItemList",
-          name: `Skilastra Missions in ${site.location.city}`,
+          name: `Skilastra Cohorts in ${site.location.city}`,
           itemListElement: glance.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/programs/${p.slug}`), name: missionLabel(p) })),
         }}
       />
       <PageHero
         video="codeScreen"
         photo="batchCheer"
-        title={"Choose your mission"}
+        title={"Choose your cohort"}
         size="mega"
         note="Build your first website. Automate your work. Get ready for interviews."
-        crumbs={[{ href: "/programs", label: "Skilastra Missions" }]}
+        crumbs={[{ href: "/programs", label: "Skilastra Cohorts" }]}
         intro={
           <>
-            {programs.length} missions, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
+            {programs.length} cohorts, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
             starting level and timetable with the team.
           </>
         }
@@ -107,7 +108,7 @@ export default function ProgramsPage() {
       <section className="section bg-deep !pt-16" aria-labelledby="all-programs">
         <div className="shell">
           <h2 id="all-programs" className="t-h2 mb-10">
-            All {programs.length} missions
+            All {programs.length} cohorts
           </h2>
           <Suspense fallback={<p className="text-muted">Loading programs…</p>}>
             <ProgramDiscovery programs={programs} />
@@ -122,13 +123,13 @@ export default function ProgramsPage() {
       <section className="section !pt-0" aria-labelledby="glance-title">
         <div className="shell">
           <h2 id="glance-title" className="t-h2">
-            Compare missions
+            Compare cohorts
           </h2>
-          <div className="card mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Mission comparison table, scroll sideways on small screens">
+          <div className="card mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Cohort comparison table, scroll sideways on small screens">
             <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-white/10 text-sm font-semibold text-muted">
-                  <th scope="col" className="px-5 py-4 font-medium">Mission</th>
+                  <th scope="col" className="px-5 py-4 font-medium">Cohort</th>
                   <th scope="col" className="px-5 py-4 font-medium">Area</th>
                   <th scope="col" className="px-5 py-4 font-medium">Level</th>
                   <th scope="col" className="px-5 py-4 font-medium">Duration</th>
@@ -149,13 +150,13 @@ export default function ProgramsPage() {
                     <td className="px-5 py-3.5 text-ink-soft">{p.level}</td>
                     <td className="px-5 py-3.5 text-ink-soft">{p.duration ?? "—"}</td>
                     <td className="px-5 py-3.5 text-ink-soft">{p.hours ? `${p.hours}+` : "—"}</td>
-                    <td className="px-5 py-3.5 text-right font-display text-base font-bold">{p.fee ?? "On enquiry"}</td>
+                    <td className="px-5 py-3.5 text-right font-display text-base font-bold">{p.feeWas ? <Was className="mr-2 text-sm font-normal">{p.feeWas}</Was> : null}{p.fee ?? "On enquiry"}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-xs text-muted">{paymentPlans.line} Ask about prepaid options for your chosen mission.</p>
+          <PlanList className="mt-6 max-w-2xl text-chalk" />
         </div>
       </section>
 
@@ -165,7 +166,7 @@ export default function ProgramsPage() {
             <h2 id="opps-title" className="t-h2">
               Workshops and events
             </h2>
-            <p className="t-lead mt-5 text-chalk/75">A workshop is an easy way to try us out before you join a full mission.</p>
+            <p className="t-lead mt-5 text-chalk/75">A workshop is an easy way to try us out before you join a full cohort.</p>
             <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-3xl border border-white/10">
               <MediaFrame seed="programs-opps" src={photos.contestDesks.url} video={videos.college.base} alt={videos.college.title} className="absolute inset-0" />
             </div>
@@ -188,7 +189,6 @@ export default function ProgramsPage() {
                       <span>
                         <span className="block text-sm text-muted">
                           {eventTypeLabel[e.type]}
-                          {e.sample ? " (sample entry)" : ""}
                         </span>
                         <span className="t-h3 block transition-colors group-hover:text-accent">{e.title}</span>
                       </span>
@@ -211,12 +211,12 @@ export default function ProgramsPage() {
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 id="enquire-title" className="t-display">
-              Not sure which mission to choose?
+              Not sure which cohort to choose?
             </h2>
             <p className="t-lead mt-6 text-ink-soft">
-              Tell us where you are now and what you want to build. We&apos;ll suggest a mission, or tell you honestly if none of them fits yet.
+              Tell us where you are now and what you want to build. We&apos;ll suggest a cohort, or tell you honestly if none of them fits yet.
             </p>
-            <ContactActions className="mt-8" message={site.whatsappMessages.student} variant="ink" subject="Mission enquiry" />
+            <ContactActions className="mt-8" message={site.whatsappMessages.student} variant="ink" subject="Cohort enquiry" />
           </div>
           <div className="lg:col-span-7">
             <Enquiry kind="student" enquiryType="Cohort guidance" />

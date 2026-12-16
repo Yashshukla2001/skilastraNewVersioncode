@@ -9,8 +9,8 @@ interface NavItem {
 
 export const mainNav: NavItem[] = [
   { href: "/", label: "Home", drawerOnly: true },
-  { href: "/programs", label: "Skilastra Missions", menu: true },
-  { href: "/cohort-finder", label: "Find Your Mission", drawerOnly: true },
+  { href: "/programs", label: "Skilastra Cohorts", menu: true },
+  { href: "/cohort-finder", label: "Find Your Cohort", drawerOnly: true },
   { href: "/dewas", label: "Dewas centre" },
   { href: "/community", label: "404 Club" },
   { href: "/talks", label: "Talks", drawerOnly: true },
@@ -30,7 +30,7 @@ export const mainNav: NavItem[] = [
 export const footerNav = {
   /** Shown after the featured cohorts in the "Cohorts" column. */
   cohorts: [
-    { href: "/cohort-finder", label: "Find Your Mission" },
+    { href: "/cohort-finder", label: "Find Your Cohort" },
     { href: "/resources/dsa-sheet", label: "Free DSA sheet" },
   ],
   learn: [

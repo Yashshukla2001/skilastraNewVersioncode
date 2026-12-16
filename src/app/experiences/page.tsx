@@ -42,7 +42,7 @@ export default function ExperiencesPage() {
               See upcoming events
             </Link>
             <Link href="/programs" className="btn btn-ghost">
-              See missions
+              See cohorts
             </Link>
           </>
         }
@@ -145,7 +145,6 @@ export default function ExperiencesPage() {
                     <span className="text-muted">{formatDate(e.start)}</span>
                     <span className="t-h3 transition-colors group-hover:text-accent">
                       {e.title}
-                      {e.sample ? <span className="ml-2 align-middle text-sm font-normal text-muted">(sample entry)</span> : null}
                     </span>
                     <span className="text-sm text-muted">View recap</span>
                   </Link>

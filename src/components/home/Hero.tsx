@@ -203,7 +203,7 @@ function HeroScene({ mode }: { mode: SceneMode }) {
           </a>
         ) : null}
         <Link href="/programs" className="btn btn-ghost !min-h-[3.4rem] text-[1.05rem]">
-          See missions and fees
+          See cohorts and fees
         </Link>
       </div>
       {tel ? (

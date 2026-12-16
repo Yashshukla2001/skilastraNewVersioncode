@@ -71,9 +71,9 @@ export interface Program {
   level: Level;
   name: string;
   tagline: string;
-  /** Subject line shown with the mission name, e.g. "C Programming". */
+  /** Subject line shown with the cohort name, e.g. "C Programming". */
   short: string;
-  /** Who the mission suits, e.g. "First-time coders". */
+  /** Who the cohort suits, e.g. "First-time coders". */
   suits: string;
   overview: string;
   pathways: string[]; // Pathway slugs
@@ -85,6 +85,8 @@ export interface Program {
   venue: string | null;
   /** ISO date (YYYY-MM-DD). null = to be announced. */
   startDate: string | null;
+  /** True when the current batch has already begun on `startDate` (students can still join). */
+  batchStarted: boolean;
   /** Application deadline, ISO date. null = none published. */
   applyBy: string | null;
   duration: string | null;
@@ -93,6 +95,8 @@ export interface Program {
   fee: string | null;
   /** Numeric fee in INR, used for sorting and structured data. */
   feeAmount: number | null;
+  /** Regular price before the offer, shown struck through (e.g. "₹5,000"). */
+  feeWas: string | null;
   /** "indicative" fees are shown with a small note until the team confirms them. */
   feeStatus: "confirmed" | "indicative";
   /** Total guided contact hours. */

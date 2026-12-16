@@ -115,7 +115,7 @@ export default function OnlinePage() {
               Open the free DSA sheet
             </Link>
             <Link href="/programs" className="btn btn-ghost">
-              See in-person missions
+              See in-person cohorts
             </Link>
           </>
         }

@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
-import { SampleTag } from "@/components/ui/StatusBadge";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { Enquiry } from "@/components/enquiry/Enquiry";
 import { ContactActions } from "@/components/shell/ContactActions";
@@ -47,7 +46,6 @@ export default async function EventPage({ params }: Props) {
         intro={e.summary}
         actions={
           <>
-            {e.sample ? <SampleTag className="!px-3 !py-1.5 !text-sm">Sample entry — not a real event</SampleTag> : null}
             {status !== "past" && e.registrationUrl ? (
               <a href={e.registrationUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Register <ExternalLink className="size-4" aria-hidden />

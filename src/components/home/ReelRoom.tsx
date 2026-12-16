@@ -107,7 +107,7 @@ function Reels({ mode }: { mode: SceneMode }) {
           </a>
         ) : null}
         <Link href="/programs" className={cn("btn", ig ? "btn-ghost" : "btn-primary")}>
-          Choose your mission
+          Choose your cohort
         </Link>
         {!ig && wa ? (
           <a href={wa} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
@@ -132,7 +132,6 @@ function Reels({ mode }: { mode: SceneMode }) {
       {list.map((r) => (
         <li key={r.caption}>
           Reel: {r.caption} ({r.topic}){r.builder ? `, by ${r.builder}` : ""}
-          {r.sample ? ". Sample reel using stock footage." : ""}
         </li>
       ))}
     </ul>
@@ -158,7 +157,7 @@ function Reels({ mode }: { mode: SceneMode }) {
           <motion.div key={current.caption} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease }}>
             <span className="rounded-full bg-[#ff8fb3]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#ff8fb3]">{current.topic}</span>
             <p className="mt-2 font-display text-xl font-bold leading-tight [font-stretch:90%]">{current.caption}</p>
-            <p className="mt-1 text-xs text-muted">{current.sample ? "Sample reel · stock footage" : current.builder ? `by ${current.builder}` : ""}</p>
+            <p className="mt-1 text-xs text-muted">{current.builder ? `by ${current.builder}` : ""}</p>
             {current.full ? (
               <button type="button" onClick={() => setWatching(current)} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-[#0e1430] hover:bg-[#ffe36e]">
                 <Play className="size-3.5 fill-current" aria-hidden /> Watch with sound
@@ -332,9 +331,6 @@ function Phone({ reel, active, still = false }: { reel: Reel; active: boolean; s
             <span className="font-display text-[7cqw] font-bold">Reels</span>
             <Camera className="size-[7cqw]" />
           </span>
-          {reel.sample ? (
-            <span className="absolute right-[5cqw] top-[26cqw] rounded bg-black/50 px-[2cqw] py-[0.6cqw] text-[4cqw] text-white/80">Sample · stock</span>
-          ) : null}
           {/* right rail */}
           <span className="absolute bottom-[34cqw] right-[4cqw] flex flex-col items-center gap-[6cqw] text-white">
             <Heart className={cn("size-[9cqw]", active && "fill-[#ff3b6b] text-[#ff3b6b]")} />

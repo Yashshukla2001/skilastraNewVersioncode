@@ -2,12 +2,8 @@ import type { MediaCategory, MediaItem } from "./types";
 import { photos, videos, type PhotoKey, type VideoKey } from "./stock";
 
 /**
- * MEDIA LIBRARY — drives the home mosaic and the /experiences gallery.
- *
- * Every item below is licence-free STOCK media (placeholder: true) and is shown with an
- * "Illustrative" label + credit, so nothing is presented as a real Skilastra event.
- * To add Skilastra's own media: put the file in /public/media/events, set `src` (and `video`),
- * write real alt text and set placeholder: false, credit: null.
+ * MEDIA LIBRARY: drives the home mosaic, the /experiences gallery and the /events gallery.
+ * Everything here is Skilastra's own photo or video from the Dewas centre.
  */
 export const mediaCategories: { id: MediaCategory; label: string }[] = [
   { id: "sessions", label: "Offline sessions" },
@@ -49,6 +45,40 @@ const stock = (id: string, category: MediaCategory, title: string, caption: stri
     hue,
   };
 };
+
+/** A photo or clip from a Skilastra activity session (files in /public/media/events). */
+const act = (id: string, title: string, caption: string, alt: string, file: string, clip = false, hue = 0.58): MediaItem => ({
+  id,
+  kind: clip ? "video" : "image",
+  category: "community",
+  title,
+  caption,
+  src: `/media/events/${file}.jpg`,
+  video: clip ? `/media/events/${file}.mp4` : null,
+  alt,
+  date: null,
+  location: "Skilastra, Dewas",
+  placeholder: false,
+  credit: null,
+  videoCredit: null,
+  hue,
+});
+
+/** The events page gallery: Skilastra's own activity sessions. */
+export const activity: MediaItem[] = [
+  act("a1", "Talking to the room", "A mentor opens the activity session with the batch.", "A mentor speaking to students seated at the lab computers", "activity-mentor-talk", true, 0.55),
+  act("a2", "Team photo", "One of the teams after their round.", "A team of students standing together in the Skilastra lab", "activity-team-photo", false, 0.6),
+  act("a3", "Acting it out", "Teams bring their scenario to life in front of the batch.", "Students acting out a scene in front of the class", "activity-high-five", true, 0.1),
+  act("a4", "Her turn to speak", "Every student takes the floor at least once.", "A student speaking to the batch", "activity-speaking-up", true, 0.62),
+  act("a5", "All smiles", "Between rounds.", "Three students smiling in the lab", "activity-all-smiles", false, 0.08),
+  act("a6", "At the lectern", "Presenting to the whole room.", "A student speaking from the lectern", "activity-at-the-lectern", true, 0.52),
+  act("a7", "Team huddle", "Working out the plan before going up.", "A team of students talking it over", "activity-team-huddle", true, 0.12),
+  act("a8", "Standing up", "First time in front of the batch.", "A student standing in front of the class, smiling", "activity-standing-up", false, 0.58),
+  act("a9", "One on one", "Two students talk it through in front of the room.", "Two students in conversation in front of the class", "activity-one-on-one", true, 0.6),
+  act("a10", "Making her point", "Clear, short and to the point.", "A student explaining her point to the batch", "activity-her-turn", true, 0.1),
+  act("a11", "Face to face", "The round gets going.", "Two students facing each other while the team watches", "activity-face-off", true, 0.55),
+  act("a12", "Front row", "Watching the next team go up.", "Students watching from their seats in the lab", "activity-front-row", false, 0.6),
+];
 
 export const media: MediaItem[] = [
   ours("m1", "sessions", "A class in session", "Laptops open, everyone writing code.", "computerLab", "classroomTeam"),

@@ -48,11 +48,11 @@ export default function ParentsPage() {
     },
     {
       q: "What are the timings?",
-      a: "Weekday morning, weekday evening and weekend batches for most missions. We confirm the exact times for the next batch on a call or WhatsApp.",
+      a: "Weekday morning, weekday evening and weekend batches for most cohorts. We confirm the exact times for the next batch on a call or WhatsApp.",
     },
     {
       q: "What are the payment options?",
-      a: `${paymentPlans.line} ₹2,500 covers one month: the total depends on how long your child studies and which payment plan you choose.`,
+      a: `${paymentPlans.line} The total depends on how long your child studies and which payment plan you choose.`,
     },
     {
       q: "Is a job guaranteed?",
@@ -153,20 +153,20 @@ export default function ParentsPage() {
       <section aria-labelledby="which-title" className="section !pt-0">
         <div className="shell">
           <h2 id="which-title" className="t-h2 max-w-3xl">
-            Which mission suits your child?
+            Which cohort suits your child?
           </h2>
           <div className="mt-10 grid gap-8 lg:grid-cols-12 [&>*]:min-w-0">
             <ScrollSettle tilt={-3} rise={60} className="lg:col-span-4">
               <CourseCard
                 title="In school (Class 6 to 12)"
-                list={forSchool.map((p) => ({ slug: p.slug, name: missionLabel(p), meta: [p.duration, p.fee].filter(Boolean).join(" · ") }))}
+                list={forSchool.map((p) => ({ slug: p.slug, name: missionLabel(p), meta: [p.duration, p.fee && p.feeWas ? `${p.fee} (was ${p.feeWas})` : p.fee].filter(Boolean).join(" · ") }))}
               />
             </ScrollSettle>
             <ScrollSettle tilt={3} rise={100} className="lg:col-span-4">
               <CourseCard
                 title="In college, or finished studies"
-                list={forCollege.map((p) => ({ slug: p.slug, name: missionLabel(p), meta: [p.duration, p.fee].filter(Boolean).join(" · ") }))}
-                more={{ href: "/programs", label: `Explore all ${programs.length} missions` }}
+                list={forCollege.map((p) => ({ slug: p.slug, name: missionLabel(p), meta: [p.duration, p.fee && p.feeWas ? `${p.fee} (was ${p.feeWas})` : p.fee].filter(Boolean).join(" · ") }))}
+                more={{ href: "/programs", label: `Explore all ${programs.length} cohorts` }}
               />
             </ScrollSettle>
             <Link
@@ -189,7 +189,7 @@ export default function ParentsPage() {
               </span>
               <span className="mt-6 block font-display text-[1.9rem] font-bold leading-tight [font-stretch:88%]">Find out in a minute</span>
               <span className="mt-2 block text-chalk/80">Answer five quick questions for your child and get a suggestion, with the reasons.</span>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline">Find Your Mission</span>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline">Find Your Cohort</span>
             </Link>
           </div>
         </div>

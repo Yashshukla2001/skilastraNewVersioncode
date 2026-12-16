@@ -93,7 +93,7 @@ export default function DsaSheetPage() {
           </>
         }
       >
-        The Coding Round, our in-person DSA mission, works through these patterns with explanations, timed contests and mock interviews.
+        The Coding Round, our in-person DSA cohort, works through these patterns with explanations, timed contests and mock interviews.
       </VideoBand>
     </>
   );

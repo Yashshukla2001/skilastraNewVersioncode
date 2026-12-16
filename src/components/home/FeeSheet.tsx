@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import type { Program } from "@/content/types";
 import { categoryMeta, categoryOrder, missionLabel } from "@/lib/programs";
 import { paymentPlans } from "@/content/programs";
+import { PlanList } from "@/components/ui/Price";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Red-pen tick used in the margin for our recommended starting points. */
@@ -39,9 +40,10 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
           <div className="paper-body pb-16 pt-16">
             <div className="relative">
               <h2 id="fees-title" className="font-display text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[var(--rule)] [font-stretch:80%] md:leading-[calc(var(--rule)*2)]">
-                Choose your mission
+                Choose your cohort
               </h2>
-              <p className="hand on-rule text-[1.35rem] text-[#2340c7]">{paymentPlans.line}</p>
+              <p className="hand on-rule text-[1.35rem] text-[#2340c7]">{paymentPlans.short}</p>
+              <PlanList className="my-4 max-w-2xl bg-white/60 text-[#1d1c16]" />
               <p className="hand on-rule text-[1.35rem] text-[#2340c7]">
                 Discuss your learning goal, starting level, timetable and fees with the team.{" "}
                 <a href="#first-month" className="underline decoration-2 underline-offset-4 hover:text-[#d9302c]">
@@ -100,7 +102,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
 
             <div className="mt-8 flex min-h-16 flex-wrap items-center gap-x-6 gap-y-3">
               <Link href="/programs" className="btn btn-primary">
-                Compare all {programs.length} missions
+                Compare all {programs.length} cohorts
               </Link>
               <Link href="/resources/dsa-sheet" className="font-semibold text-[#2340c7] underline decoration-2 underline-offset-4 lg:hidden">
                 Free DSA practice sheet

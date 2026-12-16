@@ -12,7 +12,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 /** Who is reading, and where they should go. Real pages only. */
 const paths = [
-  { who: "I'm a student", line: "Find my mission", href: "/cohort-finder" },
+  { who: "I'm a student", line: "Find my cohort", href: "/cohort-finder" },
   { who: "Schools and colleges", line: "Seminars, workshops and partnerships", href: "/institutions" },
   { who: "I'm a parent", line: "Visit the centre with your child", href: "/parents" },
   { who: "I want to partner", line: "Bring Skilastra to your city", href: "/partner" },

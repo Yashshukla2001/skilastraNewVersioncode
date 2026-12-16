@@ -147,22 +147,22 @@ export const site = {
     showAnnouncement: true,
     /** Online/hybrid programs are hidden from filters and copy until true. */
     onlineProgramsLive: false,
-    /** Shows clearly-labelled sample projects/events/media so the structure is visible pre-launch. Set false at launch if no real content exists. */
-    showSampleContent: true,
+    /** Shows entries marked `sample`. Kept off: the site shows only Skilastra's own content. */
+    showSampleContent: false,
   },
 
   whatsappMessages: {
     general: "Hi Skilastra, I'd like to know more about Skilastra.",
-    student: "Hi Skilastra, I’d like to explore your in-person missions in Dewas.",
+    student: "Hi Skilastra, I’d like to explore your in-person cohorts in Dewas.",
     online: "Hi Skilastra, I'm interested in online learning. Please let me know when it's available.",
     visit: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
     consultation: "Hi Skilastra, I'd like to book my free first career consultation. Please share a suitable time.",
     demo: "Hi Skilastra, I'd like to visit your Dewas campus. Please help me schedule a visit.",
-    firstMonth: "Hi Skilastra, which payment plans are available for the mission I want to join?",
+    firstMonth: "Hi Skilastra, which payment plans are available for the cohort I want to join?",
     institution:
       "Hi Skilastra, we would like to discuss a workshop or technology session for our institution.",
     program: (name: string) =>
-      `Hi Skilastra, I'd like to know more about the ${name} mission at your Dewas centre: the next batch dates, the payment plans and how to enrol.`,
+      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre: the next batch dates, the payment plans and how to enrol.`,
     event: (name: string) => `Hi Skilastra, I'd like to know more about ${name}.`,
     tank: "Hi Skilastra, I have an idea I'd like to pitch at Skilastra Tank. How do my team and I register?",
     build: "Hi Skilastra, I'd like to know about your hackathons, competitions and project-building activities.",

@@ -177,7 +177,7 @@ export default function AboutPage() {
               Book a Campus Visit
             </a>
             <Link href="/programs" className="btn btn-ghost">
-              See missions and fees
+              See cohorts and fees
             </Link>
           </>
         }

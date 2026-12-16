@@ -4,7 +4,8 @@ import type { Program } from "@/content/types";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { HoverVideo } from "@/components/media/HoverVideo";
-import { formatDate } from "@/lib/dates";
+import { batchLine } from "@/lib/programs";
+import { Was } from "@/components/ui/Price";
 import { cn } from "@/lib/cn";
 
 export const programHue = (p: Program) => (p.pathways.includes("generative-ai") || p.pathways.includes("innovation") ? 0.12 : 0.58);
@@ -14,7 +15,7 @@ export function ProgramCard({ program: p, className }: { program: Program; class
   const facts = [
     { icon: Clock, label: [p.duration, p.hours ? `${p.hours}+ hrs` : null].filter(Boolean).join(", ") || "Duration on enquiry" },
     { icon: Signal, label: p.level },
-    { icon: CalendarDays, label: formatDate(p.startDate) ? `Starts ${formatDate(p.startDate)}` : "Next batch: dates soon" },
+    { icon: CalendarDays, label: batchLine(p) ?? "Ask for the next batch" },
   ];
   return (
     <div className={cn("relative h-full", className)}>
@@ -42,6 +43,7 @@ export function ProgramCard({ program: p, className }: { program: Program; class
             <p className="leading-tight">
               {p.fee ? (
                 <>
+                  {p.feeWas ? <Was className="block text-sm">{p.feeWas}</Was> : null}
                   <span className="block font-display text-xl font-bold">{p.fee}</span>
                   {p.feeStatus === "indicative" ? <span className="block text-xs text-muted">indicative, confirmed at enrolment</span> : null}
                 </>

@@ -5,7 +5,6 @@ import { ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { ProjectCard } from "@/components/projects/ProjectCard";
-import { SampleTag } from "@/components/ui/StatusBadge";
 import { SocialIcon } from "@/components/icons";
 import { projectBySlug } from "@/content/projects";
 import { visibleProjects } from "@/lib/collections";
@@ -42,7 +41,6 @@ export default async function ProjectPage({ params }: Props) {
         intro={p.summary}
         actions={
           <>
-            {p.sample ? <SampleTag className="!py-1.5 !px-3 !text-sm">Sample entry — not a real project</SampleTag> : null}
             {p.liveUrl ? (
               <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
                 Live demo <ExternalLink className="size-4" aria-hidden />

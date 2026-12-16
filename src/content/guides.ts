@@ -265,7 +265,7 @@ export const guides: Guide[] = [
           "After 40 minutes, read a hint or a solution, close it, and write the code yourself the next day.",
         ],
       },
-      { type: "note", text: "Prefer to work through it with a batch and a mentor? [The Coding Round](/programs/dsa), our DSA mission, follows the same order, in person in Dewas." },
+      { type: "note", text: "Prefer to work through it with a batch and a mentor? [The Coding Round](/programs/dsa), our DSA cohort, follows the same order, in person in Dewas." },
     ],
   },
   {
@@ -369,7 +369,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "Prefer to learn with a mentor and a batch? See the [AI missions in Dewas](/programs?category=ai), or start with [Python in Practice](/programs/python) if you're new to programming.",
+        text: "Prefer to learn with a mentor and a batch? See the [AI cohorts in Dewas](/programs?category=ai), or start with [Python in Practice](/programs/python) if you're new to programming.",
       },
     ],
   },

@@ -10,33 +10,56 @@ import { atCentres } from "@/lib/where";
  * "indicative — confirmed at enrolment" note on these until you switch them to
  * feeStatus: "confirmed" / contentStatus: "verified".
  *
- * Dates are intentionally left null (availability "announced") so no batch start date
- * is promised before it is scheduled. To open a batch: set availability "open" or
- * "upcoming", startDate (YYYY-MM-DD), and location/venue.
+ * Batch dates: cohorts in STARTED began on BATCH_STARTED and are open to join; every other
+ * cohort starts on NEXT_BATCH (a Monday). Update these when the next batches are planned.
  *
  * Everything is plain data — edit freely; pages, filters, cards and menus update automatically.
  */
 
+export const BATCH_STARTED = "2026-12-15";
+export const NEXT_BATCH = "2026-12-21";
+const STARTED = new Set([
+  "c-programming",
+  "python",
+  "java",
+  "web-development",
+  "dsa",
+  "data-analytics",
+  "ai-ml",
+  "generative-ai",
+  "digital-marketing",
+  "mern-genai",
+  "cyber-security",
+  "aptitude-interview-prep",
+]);
+
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /**
- * PAYMENT PLANS (same for every mission)
- * Monthly and yearly rates are confirmed. 3- and 6-month prepaid rates are still suggestions,
- * so the site only says "ask about prepaid options" for those.
+ * PAYMENT PLANS (same for every cohort)
+ * The regular fee is LIST_FEE a month; the site shows it struck through next to each offer price.
  */
+export const LIST_FEE = 5000;
 export const MONTHLY_FEE = 2500;
+const plan = (label: string, months: number, upfront: number) => ({
+  label,
+  months,
+  upfront,
+  perMonth: Math.round(upfront / months),
+  was: LIST_FEE * months,
+  off: Math.round((1 - upfront / (LIST_FEE * months)) * 100),
+});
 export const paymentPlans = {
-  monthly: { label: "Monthly", months: 1, perMonth: MONTHLY_FEE, upfront: MONTHLY_FEE },
-  yearly: { label: "12 months upfront", months: 12, perMonth: 1800, upfront: 21600, saves: 8400 },
-  line: `Pay monthly at ${inr(MONTHLY_FEE)} or prepay ₹21,600 for 12 months (₹1,800 per month). Save ₹8,400 over a year.`,
-  short: `Pay ${inr(MONTHLY_FEE)} a month. Ask about prepaid options for your chosen mission.`,
+  list: [plan("Monthly", 1, MONTHLY_FEE), plan("3 months upfront", 3, 6750), plan("6 months upfront", 6, 12000), plan("12 months upfront", 12, 21600)],
+  line: `Regular fee ${inr(LIST_FEE)} a month, now ${inr(MONTHLY_FEE)} a month (50% off). Prepay to pay less: 3 months ₹6,750, 6 months ₹12,000, or 12 months ₹21,600 (₹1,800 a month).`,
+  short: `${inr(MONTHLY_FEE)} a month, down from ${inr(LIST_FEE)}. Prepay 3, 6 or 12 months to pay as little as ₹1,800 a month.`,
 };
 
 interface Draft {
   slug: string;
   name: string;
   short: string;
-  /** Who the mission suits, e.g. "First-time coders". */
+  /** Who the cohort suits, e.g. "First-time coders". */
   suits: string;
   tagline: string;
   overview: string;
@@ -88,7 +111,7 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "What are the payment options?",
-    a: "Pay monthly at ₹2,500, or prepay ₹21,600 for 12 months (₹1,800 per month) and save ₹8,400 over a year. Ask the team about prepaid options for your chosen mission.",
+    a: "Pay monthly at ₹2,500, or prepay ₹21,600 for 12 months (₹1,800 per month) and save ₹8,400 over a year. Ask the team about prepaid options for your chosen cohort.",
   },
   {
     q: "Is ₹2,500 the full fee?",
@@ -149,15 +172,17 @@ function program(d: Draft): Program {
     pathways: d.pathways,
     audiences: d.audiences,
     format: "offline",
-    availability: "announced",
+    availability: STARTED.has(d.slug) ? "open" : "upcoming",
     location: "Dewas, MP",
     venue: null,
-    startDate: null,
+    startDate: STARTED.has(d.slug) ? BATCH_STARTED : NEXT_BATCH,
+    batchStarted: STARTED.has(d.slug),
     applyBy: null,
     duration: d.duration,
     schedule: d.schedule,
     fee: `${inr(MONTHLY_FEE)} per month`,
     feeAmount: MONTHLY_FEE,
+    feeWas: inr(LIST_FEE),
     feeStatus: "confirmed",
     feeNote: paymentPlans.short,
     seats: d.seats ?? 30,

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Program } from "@/content/types";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { ProgramBanner } from "./ProgramCard";
-import { audienceLabel, formatLabel, pathwayTitle } from "@/lib/programs";
+import { audienceLabel, batchLine, formatLabel, pathwayTitle } from "@/lib/programs";
 import { formatDate } from "@/lib/dates";
 import { cn } from "@/lib/cn";
 
@@ -14,9 +14,9 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
     ["Skill area", p.pathways.slice(0, 2).map(pathwayTitle).join(", "), ""],
     ["Who it suits", p.suits, ""],
     ["Format", formatLabel[p.format], ""],
-    ["Starts", formatDate(p.startDate), "To be announced"],
+    ["Batch", batchLine(p), "Ask for dates"],
     ["Duration", p.duration, "To be announced"],
-    ["Fee", p.fee ? `${p.fee}${p.feeStatus === "indicative" ? " (indicative)" : ""}` : null, "Shared on enquiry"],
+    ["Fee", p.fee ? `${p.fee}${p.feeWas ? ` (was ${p.feeWas})` : ""}` : null, "Shared on enquiry"],
   ];
   return (
     <article
@@ -48,7 +48,7 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
         </dl>
         <div className="relative z-10 mt-auto flex flex-wrap gap-3">
           <Link href={`/programs/${p.slug}`} className="btn btn-ghost !min-h-10 !px-4 text-sm">
-            View mission
+            View cohort
           </Link>
           <Link href={`/programs/${p.slug}#enquire`} className="btn btn-primary !min-h-10 !px-4 text-sm">
             {p.availability === "open" ? "Apply now" : "Ask about the next batch"}

@@ -85,10 +85,10 @@ export const finderQuestions: FinderQuestion[] = [
     id: "budget",
     self: "How would you like to pay?",
     child: "How would you like to pay?",
-    hint: "Every mission is ₹2,500 a month. Prepaying for 12 months brings it to ₹1,800 a month.",
+    hint: "Every cohort is ₹2,500 a month, down from ₹5,000. Prepaying for 12 months brings it to ₹1,800 a month.",
     options: [
-      { value: "b10", label: "Monthly, ₹2,500 a month", says: "monthly payments" },
-      { value: "b60", label: "Prepay 12 months, ₹21,600", says: "prepaying for 12 months" },
+      { value: "b10", label: "Monthly, ₹2,500 a month (was ₹5,000)", says: "monthly payments" },
+      { value: "b60", label: "Prepay 12 months, ₹21,600 (was ₹60,000)", says: "prepaying for 12 months" },
       { value: "any", label: "Not sure yet", says: "not sure yet" },
     ],
   },

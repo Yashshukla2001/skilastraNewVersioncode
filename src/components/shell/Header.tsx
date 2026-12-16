@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
+import { Was } from "@/components/ui/Price";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav } from "@/content/navigation";
 import { site } from "@/content/site";
@@ -154,7 +155,7 @@ export function Header() {
                                 transition={{ duration: 0.25, ease }}
                                 className="absolute inset-x-[var(--gutter)] top-full pt-2"
                               >
-                                <div className="glass !bg-[rgba(14,20,48,0.92)] grid grid-cols-4 gap-x-6 gap-y-5 rounded-2xl p-6">
+                                <div data-lenis-prevent className="glass !bg-[rgba(14,20,48,0.92)] grid max-h-[calc(100svh-7.5rem)] grid-cols-4 gap-x-6 gap-y-5 overflow-y-auto overscroll-contain rounded-2xl p-6">
                                   {categoryOrder
                                     .filter((c) => programs.some((p) => p.category === c))
                                     .map((c) => (
@@ -170,7 +171,6 @@ export function Header() {
                                                   className="-mx-2 flex items-baseline justify-between gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-white/[0.07] focus-visible:bg-white/[0.07]"
                                                 >
                                                   <span className="font-medium text-chalk">{missionLabel(p)}</span>
-                                                  {p.fee ? <span className="shrink-0 text-sm tabular-nums text-muted">{p.fee}</span> : null}
                                                 </Link>
                                               </li>
                                             ))}
@@ -179,11 +179,11 @@ export function Header() {
                                     ))}
                                   <div className="col-span-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                                     <p className="text-ink-soft">
-                                      All cohorts run in person at {atCentres()}. Online learning: no launch date confirmed yet.
+                                      Every cohort: <Was>₹5,000</Was> <strong className="text-chalk">₹2,500 a month</strong>, in person at {atCentres()}.
                                     </p>
                                     <div className="flex gap-2">
                                       <Link href="/programs" className="btn btn-ink !min-h-10 text-sm">
-                                        Compare all {programs.length} missions
+                                        Compare all {programs.length} cohorts
                                       </Link>
                                       <Link href="/cohort-finder" className="btn btn-ghost !min-h-10 text-sm">
                                         Help me choose

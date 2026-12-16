@@ -102,7 +102,7 @@ export default async function ContactPage({ searchParams }: Props) {
             </h2>
             <p className="t-lead mt-6 text-ink-soft">Pick what it’s about so the right person replies.</p>
 
-            <h3 className="mt-12 text-sm font-semibold text-ink-soft">Which mission interests you?</h3>
+            <h3 className="mt-12 text-sm font-semibold text-ink-soft">Which cohort interests you?</h3>
             <ul className="mt-3 flex flex-wrap gap-2">
               {programs.map((p) => (
                 <li key={p.slug}>

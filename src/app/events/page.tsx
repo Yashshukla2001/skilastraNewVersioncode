@@ -2,6 +2,8 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { EventRow } from "@/components/events/EventRow";
 import { VideoBand } from "@/components/ui/VideoBand";
+import { MediaGallery } from "@/components/media/MediaGallery";
+import { activity } from "@/content/media";
 import { JsonLd } from "@/components/shell/JsonLd";
 import { site } from "@/content/site";
 import { splitEvents } from "@/lib/collections";
@@ -17,8 +19,8 @@ export const metadata = pageMeta({
 });
 
 export default function EventsPage() {
-  const { upcoming, past } = splitEvents();
-  const real = upcoming.filter((e) => !e.sample);
+  const { upcoming } = splitEvents();
+  const real = upcoming;
   return (
     <>
       {real.map((e) => (
@@ -48,42 +50,40 @@ export default function EventsPage() {
         crumbs={[{ href: "/events", label: "Events" }]}
         intro="One-day workshops, college sessions, hackathons and short bootcamps, at the centre or on your campus."
       />
-      <section className="section !pt-16" aria-labelledby="upcoming-title">
-        <div className="shell">
-          <h2 id="upcoming-title" className="t-h2 mb-6">
-            Upcoming
-          </h2>
-          {upcoming.length ? (
-            <div className="border-t border-line">
-              {upcoming.map((e, i) => (
-                <EventRow key={e.slug} event={e} index={i} />
-              ))}
-            </div>
-          ) : (
-            <div className="rounded-2xl border border-dashed border-ink/20 p-10">
-              <p className="t-h3">No events are scheduled right now</p>
-              <p className="mt-2 max-w-lg text-chalk/70">Check this page for confirmed dates, eligibility and registration. Contact the team to ask about the next opportunity to participate.</p>
-              <Link href="/contact" className="btn btn-primary mt-6">
-                Ask about upcoming events
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
-      {past.length ? (
-        <section className="section bg-deep" aria-labelledby="past-title">
+      {upcoming.length ? (
+        <section className="section !pt-16" aria-labelledby="upcoming-title">
           <div className="shell">
-            <h2 id="past-title" className="t-h2 mb-6">
-              Past highlights
+            <h2 id="upcoming-title" className="t-h2 mb-6">
+              Upcoming
             </h2>
             <div className="border-t border-line">
-              {past.map((e, i) => (
+              {upcoming.map((e, i) => (
                 <EventRow key={e.slug} event={e} index={i} />
               ))}
             </div>
           </div>
         </section>
       ) : null}
+      <section className="section !pt-16" aria-labelledby="activity-title">
+        <div className="shell">
+          <h2 id="activity-title" className="t-h2">
+            From our activity sessions
+          </h2>
+          <p className="mt-3 max-w-2xl text-lg text-chalk/70">Team rounds, speaking up in front of the batch and sessions with mentors, at the Skilastra centre in Dewas.</p>
+          <div className="mt-10">
+            <MediaGallery items={activity} />
+          </div>
+          <div className="mt-14 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-dashed border-ink/20 p-8">
+            <div>
+              <p className="t-h3">Want to be at the next one?</p>
+              <p className="mt-2 max-w-lg text-chalk/70">Ask the team about the next workshop or activity session.</p>
+            </div>
+            <Link href="/contact" className="btn btn-primary">
+              Ask about upcoming events
+            </Link>
+          </div>
+        </div>
+      </section>
       <VideoBand
         video="presentation"
         photo="projectorRoom"

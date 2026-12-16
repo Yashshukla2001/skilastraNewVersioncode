@@ -5,7 +5,7 @@ import { durationWeeks } from "./programs";
 /** Just the cohort fields the finder needs, so the page doesn't ship every curriculum to the browser. */
 export type FinderProgram = Pick<
   Program,
-  "slug" | "name" | "short" | "suits" | "tagline" | "category" | "level" | "audiences" | "duration" | "schedule" | "fee" | "feeAmount" | "feeStatus" | "prerequisites" | "featured" | "hours"
+  "slug" | "name" | "short" | "suits" | "tagline" | "category" | "level" | "audiences" | "duration" | "schedule" | "fee" | "feeAmount" | "feeWas" | "feeStatus" | "prerequisites" | "featured" | "hours"
 >;
 
 export const toFinderProgram = (p: Program): FinderProgram => ({
@@ -21,6 +21,7 @@ export const toFinderProgram = (p: Program): FinderProgram => ({
   schedule: p.schedule,
   fee: p.fee,
   feeAmount: p.feeAmount,
+  feeWas: p.feeWas,
   feeStatus: p.feeStatus,
   prerequisites: p.prerequisites,
   featured: p.featured,

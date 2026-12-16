@@ -11,7 +11,7 @@
  */
 export const firstMonth = {
   /** One line used in the ticker, notes and cards. */
-  short: "Choose your mission. Pay ₹2,500 monthly or explore prepaid plans.",
+  short: "Choose your cohort. ₹2,500 a month, down from ₹5,000, or save more with a prepaid plan.",
   /** The same line for the batch ticker above the navbar. */
   ticker: "Visit the centre. Meet the mentors. See how we work.",
   kicker: "Your first step",
@@ -21,7 +21,7 @@ export const firstMonth = {
     kicker: "Your first step",
     title: "Find your starting point.",
     body: "Tell us what you want to learn or build. Meet the team and discuss a suitable starting point, available sessions, time commitment and fees before you enrol.",
-    price: "₹2,500 per month • Compare payment plans",
+    price: "₹2,500 per month (was ₹5,000) • Compare payment plans",
   },
   /** The timeline in the homepage section: only a drawn sliver for the demo (no length is stated), then the first month, thirty days. */
   demoDays: 2,

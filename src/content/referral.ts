@@ -15,11 +15,11 @@
  */
 export const referral = {
   /** What the person who shares gets when the friend joins. null = nothing promised. */
-  reward: "a discount on your registration fee" as string | null,
+  reward: "free premium Skilastra goodies" as string | null,
   /** What the friend gets. null = nothing promised. */
   friendReward: null as string | null,
   /** The conditions, one or two short lines. Needed whenever a reward is set. */
-  terms: "Applies when your friend enrols. The team confirms the discount amount." as string | null,
+  terms: "Applies when your friend enrols." as string | null,
   /** Where shared links land: the Dewas page, which has the visit form. */
   landing: "/dewas",
   /** The message that goes with the link. */

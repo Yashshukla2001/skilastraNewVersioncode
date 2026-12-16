@@ -15,9 +15,10 @@ import { JsonLd } from "@/components/shell/JsonLd";
 import { StickyActionBar } from "@/components/programs/StickyActionBar";
 import { WhatsAppIcon } from "@/components/icons";
 import { paymentPlans, programBySlug } from "@/content/programs";
+import { PlanList, Was } from "@/components/ui/Price";
 import { site } from "@/content/site";
 import { startsWithFirstMonth } from "@/content/first-month";
-import { audienceLabel, categoryMeta, formatLabel, pathwayTitle, relatedPrograms, visiblePrograms } from "@/lib/programs";
+import { audienceLabel, batchLine, categoryMeta, formatLabel, pathwayTitle, relatedPrograms, visiblePrograms } from "@/lib/programs";
 import { formatDate } from "@/lib/dates";
 import { whatsappUrl } from "@/lib/contact";
 import { pageMeta } from "@/lib/seo";
@@ -63,7 +64,7 @@ export default async function ProgramPage({ params }: Props) {
     { icon: Users, k: "Batch size", v: p.seats ? `Up to ${p.seats} learners` : null },
     { icon: MapPin, k: "Mode", v: [formatLabel[p.format], p.location].filter(Boolean).join(", ") },
     { icon: Wifi, k: "Online", v: site.flags.onlineProgramsLive ? null : "Coming soon" },
-    { icon: CalendarDays, k: "Next batch", v: formatDate(p.startDate) ?? "Dates announced soon" },
+    { icon: CalendarDays, k: p.batchStarted ? "Current batch" : "Next batch", v: batchLine(p) ?? "Ask us for the next start date" },
     { icon: Languages, k: "Language", v: p.language },
     { icon: Award, k: "Certificate", v: p.certificate ? "Certificate of completion" : null },
   ].filter((f) => f.v);
@@ -86,7 +87,7 @@ export default async function ProgramPage({ params }: Props) {
         size="mega"
         title={p.name}
         crumbs={[
-          { href: "/programs", label: "Skilastra Missions" },
+          { href: "/programs", label: "Skilastra Cohorts" },
           { href: `/programs?category=${p.category}`, label: categoryMeta[p.category].short },
           { href: `/programs/${p.slug}`, label: p.name },
         ]}
@@ -126,6 +127,7 @@ export default async function ProgramPage({ params }: Props) {
             </div>
             {p.fee ? (
               <p className="sticky-note hand absolute -left-8 -top-6 z-10 -rotate-3 px-5 py-3 text-[1.6rem] text-[#2b2a1f]">
+                {p.feeWas ? <Was className="block text-lg">{p.feeWas}</Was> : null}
                 {p.fee.replace(/ per month$/, "")}
                 <span className="block text-base text-[#4a4632]">per month</span>
               </p>
@@ -141,7 +143,7 @@ export default async function ProgramPage({ params }: Props) {
         <div className="flex flex-col gap-20 lg:col-span-8">
           <section id="overview" className="scroll-mt-28" aria-labelledby="overview-title">
             <h2 id="overview-title" className="t-h2">
-              About this mission
+              About this cohort
             </h2>
             <p className="t-lead mt-6 text-ink-soft">{p.overview}</p>
 
@@ -268,8 +270,9 @@ export default async function ProgramPage({ params }: Props) {
               <div className="paper relative overflow-hidden rounded-xl">
                 <div className="paper-body py-6">
                 <p className="text-sm font-semibold text-muted">Monthly fee</p>
-                <p className="mt-2 font-display text-5xl font-extrabold tracking-tight">{p.fee ?? "On enquiry"}</p>
-                <p className="mt-3 text-sm text-muted">{paymentPlans.line}</p>
+                {p.feeWas ? <Was className="mt-2 block text-2xl font-semibold">{`${p.feeWas} per month`}</Was> : null}
+                <p className="mt-1 font-display text-5xl font-extrabold tracking-tight">{p.fee ?? "On enquiry"}</p>
+                <PlanList className="mt-4" />
                 {monthFirst ? (
                   <p className="mt-4 border-l-2 border-[#2340c7] pl-3 text-[0.95rem] leading-relaxed">
                     <strong className="font-semibold">Book a campus visit first.</strong> Meet a mentor and discuss your starting level, available sessions, time
@@ -292,8 +295,8 @@ export default async function ProgramPage({ params }: Props) {
                 </ul>
                 <p className="mt-5 text-sm font-semibold text-muted">Schedule</p>
                 <p className="mt-1 text-chalk">{p.schedule ?? "Shared on enquiry"}</p>
-                <p className="mt-5 text-sm font-semibold text-muted">Next batch</p>
-                <p className="mt-1 text-chalk">{formatDate(p.startDate) ?? "Ask us for the next start date"}</p>
+                <p className="mt-5 text-sm font-semibold text-muted">{p.batchStarted ? "Current batch" : "Next batch"}</p>
+                <p className="mt-1 text-chalk">{batchLine(p) ?? "Ask us for the next start date"}</p>
               </div>
             </div>
             {p.contentStatus === "draft" ? (
@@ -306,7 +309,7 @@ export default async function ProgramPage({ params }: Props) {
         </div>
 
         {/* Sticky fee card */}
-        <aside className="lg:col-span-4" aria-label="Mission summary">
+        <aside className="lg:col-span-4" aria-label="Cohort summary">
           <div className="lg:sticky lg:top-24">
             <div className="card relative overflow-hidden">
               <div className="relative aspect-[16/9] overflow-hidden lg:hidden">
@@ -314,8 +317,9 @@ export default async function ProgramPage({ params }: Props) {
               </div>
               <div className="p-6">
                 <StatusBadge availability={p.availability} />
-                <p className="mt-4 font-display text-4xl font-extrabold tracking-tight">{p.fee ?? "Fee on enquiry"}</p>
-                <p className="mt-1 text-xs text-muted">Or ₹21,600 for 12 months (₹1,800 a month). Ask about prepaid options.</p>
+                {p.feeWas ? <Was className="mt-4 block text-lg">{p.feeWas}</Was> : null}
+                <p className="font-display text-4xl font-extrabold tracking-tight">{p.fee ?? "Fee on enquiry"}</p>
+                <p className="mt-1 text-xs text-muted">50% off. Prepay 12 months for ₹21,600 (₹1,800 a month, was ₹60,000).</p>
                 {monthFirst ? <p className="mt-3 text-sm font-semibold text-[#a9c1ff]">Book a campus visit before you enrol</p> : null}
                 <ul className="mt-5 flex flex-col divide-y divide-white/10 text-sm">
                   {facts.map((f) => (
@@ -354,13 +358,13 @@ export default async function ProgramPage({ params }: Props) {
             </h2>
             <p className="t-lead mt-6 text-ink-soft">
               {monthFirst
-                ? "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the mission suits you."
-                : "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the mission suits you."}
+                ? "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."
+                : "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."}
             </p>
             <ContactActions className="mt-8" message={site.whatsappMessages.program(p.name)} subject={`${p.name} enquiry`} variant="ink" />
           </div>
           <div className="lg:col-span-7">
-            <Enquiry kind="student" program={p.slug} enquiryType={`Mission: ${p.name} (${p.short})`} submitLabel={p.availability === "open" ? "Send application" : "Send enquiry"} />
+            <Enquiry kind="student" program={p.slug} enquiryType={`Cohort: ${p.name} (${p.short})`} submitLabel={p.availability === "open" ? "Send application" : "Send enquiry"} />
           </div>
         </div>
       </section>

@@ -14,7 +14,6 @@ export const metadata = pageMeta({
 
 export default function ProjectsPage() {
   const projects = visibleProjects();
-  const onlySamples = projects.length > 0 && projects.every((p) => p.sample);
   return (
     <>
       <PageHero
@@ -31,18 +30,12 @@ export default function ProjectsPage() {
           <h2 id="projects-list" className="sr-only">
             All projects
           </h2>
-          {onlySamples ? (
-            <p className="sticky-note mb-12 max-w-2xl -rotate-1 p-5 text-[#2b2a1f]">
-              The entries below are <strong>samples</strong> that show how project pages work. Real student
-              projects will replace them as they’re published.
-            </p>
-          ) : null}
           {projects.length ? (
             <ProjectBrowser projects={projects} />
           ) : (
             <div className="rounded-2xl border border-dashed border-ink/20 p-12 text-center">
-              <p className="t-h3">The first projects are being built</p>
-              <p className="mx-auto mt-3 max-w-md text-chalk/70">Showcased projects will appear here soon. Want yours to be one of them?</p>
+              <p className="t-h3">Project write-ups are on their way</p>
+              <p className="mx-auto mt-3 max-w-md text-chalk/70">Our students have completed 50+ projects so far. Their write-ups and demos will appear here soon. Want yours to be one of them?</p>
               <Link href="/programs" className="btn btn-primary mt-6">
                 Explore cohorts
               </Link>

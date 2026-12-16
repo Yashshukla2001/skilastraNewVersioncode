@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { SkilastraEvent } from "@/content/types";
 import { eventTypeLabel } from "@/content/events";
-import { SampleTag } from "@/components/ui/StatusBadge";
 import { dayParts, formatTime } from "@/lib/dates";
 import { eventStatus } from "@/lib/collections";
 import { cn } from "@/lib/cn";
@@ -28,7 +27,6 @@ export function EventRow({ event: e, index = 0 }: { event: SkilastraEvent; index
             {status === "live" ? "Happening now" : status === "upcoming" ? "Upcoming" : "Past event"}
           </span>
           <span className="text-muted">{eventTypeLabel[e.type]}</span>
-          {e.sample ? <SampleTag /> : null}
         </div>
         <h3 className="t-h3 mt-3">
           <Link href={`/events/${e.slug}`} className="after:absolute after:inset-0 after:content-[''] group-hover:text-accent">
@@ -44,7 +42,6 @@ export function EventRow({ event: e, index = 0 }: { event: SkilastraEvent; index
         <MediaFrame seed={`ev-${e.slug}`} src={img} alt="" className="absolute inset-0" imgClassName="transition-transform duration-[1.2s] group-hover:scale-110" sizes="(max-width:768px) 100vw, 16rem" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-deep/80 to-transparent" />
         <span className="absolute bottom-3 left-3 text-sm font-semibold text-white">{status === "past" ? "View recap →" : "Details →"}</span>
-        {!e.media[0] || e.sample ? <span className="absolute right-3 top-2 text-xs text-white/55">Stock photo</span> : null}
       </div>
     </article>
   );

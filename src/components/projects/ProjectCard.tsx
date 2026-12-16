@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { Project } from "@/content/types";
 import { MediaFrame } from "@/components/media/MediaFrame";
-import { SampleTag } from "@/components/ui/StatusBadge";
 import { pathwayTitle } from "@/lib/programs";
 import { cn } from "@/lib/cn";
 
@@ -20,7 +19,6 @@ export function ProjectCard({ project: p, className }: { project: Project; class
           sizes="(max-width: 768px) 85vw, 30vw"
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-panel/80 to-transparent" />
-        {p.sample ? <SampleTag className="absolute left-3 top-3 z-[3]" /> : null}
       </div>
       <div className="relative z-[2] flex flex-1 flex-col p-5">
         <p className="text-sm font-semibold text-muted">{pathwayTitle(p.pathway)}</p>
