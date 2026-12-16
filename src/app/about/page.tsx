@@ -120,7 +120,7 @@ export default function AboutPage() {
       <section aria-labelledby="exsora" className="section bg-night">
         <div className="shell grid gap-10 md:grid-cols-12 md:items-center">
           <div className="md:col-span-3">
-            <Image src={site.media.logo ?? "/media/brand/skilastra-mark.png"} alt="" width={160} height={160} className="w-28 md:w-36" />
+            <Image src={site.poweredByLogo} alt={`${site.poweredBy} logo`} width={320} height={212} className="w-40 md:w-52" />
           </div>
           <div className="md:col-span-9">
             <h2 id="exsora" className="t-h2">

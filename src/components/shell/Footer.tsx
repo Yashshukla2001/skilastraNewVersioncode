@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone } from "lucide-react";
 import { footerNav } from "@/content/navigation";
@@ -27,7 +28,12 @@ export function Footer() {
         <div className="lg:col-span-4">
           <Logo />
           <p className="mt-4 max-w-sm text-[0.98rem] leading-relaxed text-ink-soft">
-            Tech skills. AI applications. Career preparation. A community to build with. {site.name} brings them together, starting in {site.location.city}. Powered by Exsora.
+            Tech skills. AI applications. Career preparation. A community to build with. {site.name} brings them together, starting in {site.location.city}.
+          </p>
+          <p className="mt-4 flex items-center gap-2.5 text-sm text-ink-soft">
+            Powered by
+            <Image src={site.poweredByLogo} alt="" width={48} height={32} className="h-7 w-auto" />
+            <span className="font-semibold text-chalk">{site.poweredBy}</span>
           </p>
           <ul className="mt-5 flex flex-col gap-2.5 text-[0.95rem]">
             {tel ? (

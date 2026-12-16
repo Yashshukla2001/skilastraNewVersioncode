@@ -12,6 +12,8 @@ export const site = {
   wordmark: "SKILASTRA",
   positioning: "India’s First Tech, AI & Career Ecosystem",
   poweredBy: "Exsora",
+  /** Exsora's infinity mark (transparent PNG, 320×212). */
+  poweredByLogo: "/media/brand/exsora-mark.png",
   poweredByUrl: null as string | null,
   /**
    * The brand in one line: where Skilastra is going, with Dewas as where it started. Brand
