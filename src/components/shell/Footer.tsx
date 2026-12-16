@@ -128,7 +128,7 @@ export function Footer() {
             ) : (
               site.poweredBy
             )}
-            . Photos and videos are from our Dewas centre; topic images on cohort pages are licence-free stock.
+            .
           </p>
           <ul className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
             {footerNav.legal.map((l) => (
