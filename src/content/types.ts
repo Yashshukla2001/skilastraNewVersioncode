@@ -95,7 +95,7 @@ export interface Program {
   fee: string | null;
   /** Numeric fee in INR, used for sorting and structured data. */
   feeAmount: number | null;
-  /** Regular price before the offer, shown struck through (e.g. "₹5,000"). */
+  /** Regular price before the offer, shown struck through (e.g. "₹6,000"). */
   feeWas: string | null;
   /** "indicative" fees are shown with a small note until the team confirms them. */
   feeStatus: "confirmed" | "indicative";

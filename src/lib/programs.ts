@@ -1,4 +1,4 @@
-import { NEXT_BATCH, programs } from "@/content/programs";
+import { NEXT_BATCH, SEATS_LEFT, programs } from "@/content/programs";
 import { formatDate } from "@/lib/dates";
 import { pathways } from "@/content/pathways";
 import { site } from "@/content/site";
@@ -8,10 +8,10 @@ import { whatsappUrl } from "@/lib/contact";
 import type { Audience, Availability, DeliveryFormat, Program, ProgramCategory } from "@/content/types";
 
 /** "My First Program | C Programming": the cohort name with its subject line, for lists. */
-/** "Started 15 Dec 2026" or "Starts Mon, 21 Dec 2026". null when no date is set. */
+/** "Started 14 Dec 2026. You can still join…" or "Starts Mon, 21 Dec 2026". null when no date is set. */
 export function batchLine(p: Pick<Program, "startDate" | "batchStarted">) {
   if (!p.startDate) return null;
-  if (p.batchStarted) return `Started ${formatDate(p.startDate)}`;
+  if (p.batchStarted) return `Started ${formatDate(p.startDate)}. You can still join, don’t miss it`;
   const day = new Intl.DateTimeFormat("en-IN", { weekday: "short", timeZone: "Asia/Kolkata" }).format(new Date(p.startDate));
   return `Starts ${day}, ${formatDate(p.startDate)}`;
 }
@@ -19,8 +19,8 @@ export function batchLine(p: Pick<Program, "startDate" | "batchStarted">) {
 export const missionLabel = (p: Pick<Program, "name" | "short">) => (p.short && p.short !== p.name ? `${p.name} | ${p.short}` : p.name);
 
 export const availabilityMeta: Record<Availability, { label: string; tone: "live" | "soon" | "neutral" | "muted"; order: number }> = {
-  open: { label: "Applications open", tone: "live", order: 0 },
-  upcoming: { label: "Upcoming cohort", tone: "soon", order: 1 },
+  open: { label: `Only ${SEATS_LEFT} seats left`, tone: "live", order: 0 },
+  upcoming: { label: `Only ${SEATS_LEFT} seats left`, tone: "live", order: 1 },
   announced: { label: "Dates to be announced", tone: "neutral", order: 2 },
   full: { label: "Cohort full", tone: "muted", order: 3 },
   planned: { label: "Planned", tone: "muted", order: 4 },
@@ -143,7 +143,7 @@ export function announcement(): Announcement | null {
   // Facts that are always true, shown after the batch news in the ticker.
   const facts = [
     "Tech, AI and career guidance. Meet Skilastra in Dewas.",
-    `New batches start ${dayMonth(NEXT_BATCH)}. Book your seat.`,
+    `New batches start ${dayMonth(NEXT_BATCH)}. Only ${SEATS_LEFT} seats left in each batch.`,
     "Ask about current availability.",
     firstMonth.ticker,
     "For students, parents, schools and colleges.",

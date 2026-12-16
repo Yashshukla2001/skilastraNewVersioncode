@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** The regular price, struck through. Screen readers hear "Regular price ₹5,000". */
+/** The regular price, struck through. Screen readers hear "Regular price ₹6,000". */
 export function Was({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <s className={cn("decoration-[#ff4d4d] decoration-2 opacity-70", className)}>

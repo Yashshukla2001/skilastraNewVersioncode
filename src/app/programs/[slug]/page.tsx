@@ -14,7 +14,7 @@ import { ContactActions } from "@/components/shell/ContactActions";
 import { JsonLd } from "@/components/shell/JsonLd";
 import { StickyActionBar } from "@/components/programs/StickyActionBar";
 import { WhatsAppIcon } from "@/components/icons";
-import { paymentPlans, programBySlug } from "@/content/programs";
+import { SEATS_LEFT, paymentPlans, programBySlug } from "@/content/programs";
 import { PlanList, Was } from "@/components/ui/Price";
 import { site } from "@/content/site";
 import { startsWithFirstMonth } from "@/content/first-month";
@@ -61,7 +61,7 @@ export default async function ProgramPage({ params }: Props) {
     { icon: Timer, k: "Duration", v: p.duration },
     { icon: Clock, k: "Guided hours", v: p.hours ? `${p.hours}+ hours` : null },
     { icon: CalendarDays, k: "Schedule", v: p.schedule },
-    { icon: Users, k: "Batch size", v: p.seats ? `Up to ${p.seats} learners` : null },
+    { icon: Users, k: "Seats left", v: `Only ${SEATS_LEFT}, book yours now` },
     { icon: MapPin, k: "Mode", v: [formatLabel[p.format], p.location].filter(Boolean).join(", ") },
     { icon: Wifi, k: "Online", v: site.flags.onlineProgramsLive ? null : "Coming soon" },
     { icon: CalendarDays, k: p.batchStarted ? "Current batch" : "Next batch", v: batchLine(p) ?? "Ask us for the next start date" },
@@ -319,7 +319,7 @@ export default async function ProgramPage({ params }: Props) {
                 <StatusBadge availability={p.availability} />
                 {p.feeWas ? <Was className="mt-4 block text-lg">{p.feeWas}</Was> : null}
                 <p className="font-display text-4xl font-extrabold tracking-tight">{p.fee ?? "Fee on enquiry"}</p>
-                <p className="mt-1 text-xs text-muted">50% off. Prepay 12 months for ₹21,600 (₹1,800 a month, was ₹60,000).</p>
+                <p className="mt-1 text-xs text-muted">58% off. Prepay 12 months for ₹21,600 (₹1,800 a month, was ₹72,000).</p>
                 {monthFirst ? <p className="mt-3 text-sm font-semibold text-[#a9c1ff]">Book a campus visit before you enrol</p> : null}
                 <ul className="mt-5 flex flex-col divide-y divide-white/10 text-sm">
                   {facts.map((f) => (

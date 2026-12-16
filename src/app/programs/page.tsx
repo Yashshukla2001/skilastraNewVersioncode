@@ -26,7 +26,7 @@ export const metadata = pageMeta({
   title: `Skilastra Cohorts | Coding, AI & Career Courses in ${site.location.city}`,
   absolute: true,
   description: fitDescription(
-    `Compare 25 in-person cohorts in ${site.location.city} by skill, project and duration. Explore Python, AI, web development and interview preparation at ₹2,500 per month, down from ₹5,000.`,
+    `Compare 25 in-person cohorts in ${site.location.city} by skill, project and duration. Explore Python, AI, web development and interview preparation at ₹2,500 per month, down from ₹6,000.`,
   ),
   path: "/programs",
 });

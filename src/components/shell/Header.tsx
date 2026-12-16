@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, MapPin, Menu, Phone, X } from "lucide-react";
 import { Was } from "@/components/ui/Price";
+import { LIST_FEE } from "@/content/programs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { mainNav } from "@/content/navigation";
 import { site } from "@/content/site";
@@ -16,6 +17,8 @@ import { cn } from "@/lib/cn";
 import { atCentres } from "@/lib/where";
 import { Logo } from "./Logo";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+
+const inrFee = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -179,7 +182,7 @@ export function Header() {
                                     ))}
                                   <div className="col-span-4 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                                     <p className="text-ink-soft">
-                                      Every cohort: <Was>₹5,000</Was> <strong className="text-chalk">₹2,500 a month</strong>, in person at {atCentres()}.
+                                      Every cohort: <Was>{inrFee(LIST_FEE)}</Was> <strong className="text-chalk">₹2,500 a month</strong>, in person at {atCentres()}.
                                     </p>
                                     <div className="flex gap-2">
                                       <Link href="/programs" className="btn btn-ink !min-h-10 text-sm">

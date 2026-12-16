@@ -42,11 +42,11 @@ export const faqGroups: FAQGroup[] = [
       },
       {
         q: "What are the payment options?",
-        a: "The regular fee is ₹5,000 a month. Right now it is ₹2,500 a month (50% off). Prepay to pay less: 3 months ₹6,750 (₹2,250 a month), 6 months ₹12,000 (₹2,000 a month) or 12 months ₹21,600 (₹1,800 a month).",
+        a: "The regular fee is ₹6,000 a month. Right now it is ₹2,500 a month (58% off). Prepay to pay less: 3 months ₹6,750 (₹2,250 a month), 6 months ₹12,000 (₹2,000 a month) or 12 months ₹21,600 (₹1,800 a month).",
       },
       {
         q: "Is ₹2,500 the full fee?",
-        a: "₹2,500 covers one month (regular fee ₹5,000). Your total depends on how long you study and which payment plan you choose.",
+        a: "₹2,500 covers one month (regular fee ₹6,000). Your total depends on how long you study and which payment plan you choose.",
       },
       {
         q: "Can I visit before I join?",

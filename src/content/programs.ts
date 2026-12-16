@@ -16,7 +16,9 @@ import { atCentres } from "@/lib/where";
  * Everything is plain data — edit freely; pages, filters, cards and menus update automatically.
  */
 
-export const BATCH_STARTED = "2026-12-15";
+export const BATCH_STARTED = "2026-12-14";
+/** Seats left in each batch, shown on every cohort. */
+export const SEATS_LEFT = 5;
 export const NEXT_BATCH = "2026-12-21";
 const STARTED = new Set([
   "c-programming",
@@ -39,7 +41,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
  * PAYMENT PLANS (same for every cohort)
  * The regular fee is LIST_FEE a month; the site shows it struck through next to each offer price.
  */
-export const LIST_FEE = 5000;
+export const LIST_FEE = 6000;
 export const MONTHLY_FEE = 2500;
 const plan = (label: string, months: number, upfront: number) => ({
   label,
@@ -51,7 +53,7 @@ const plan = (label: string, months: number, upfront: number) => ({
 });
 export const paymentPlans = {
   list: [plan("Monthly", 1, MONTHLY_FEE), plan("3 months upfront", 3, 6750), plan("6 months upfront", 6, 12000), plan("12 months upfront", 12, 21600)],
-  line: `Regular fee ${inr(LIST_FEE)} a month, now ${inr(MONTHLY_FEE)} a month (50% off). Prepay to pay less: 3 months ₹6,750, 6 months ₹12,000, or 12 months ₹21,600 (₹1,800 a month).`,
+  line: `Regular fee ${inr(LIST_FEE)} a month, now ${inr(MONTHLY_FEE)} a month (${Math.round((1 - MONTHLY_FEE / LIST_FEE) * 100)}% off). Prepay to pay less: 3 months ₹6,750, 6 months ₹12,000, or 12 months ₹21,600 (₹1,800 a month).`,
   short: `${inr(MONTHLY_FEE)} a month, down from ${inr(LIST_FEE)}. Prepay 3, 6 or 12 months to pay as little as ₹1,800 a month.`,
 };
 
@@ -172,7 +174,7 @@ function program(d: Draft): Program {
     pathways: d.pathways,
     audiences: d.audiences,
     format: "offline",
-    availability: STARTED.has(d.slug) ? "open" : "upcoming",
+    availability: "open",
     location: "Dewas, MP",
     venue: null,
     startDate: STARTED.has(d.slug) ? BATCH_STARTED : NEXT_BATCH,

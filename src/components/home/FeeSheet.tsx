@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import type { Program } from "@/content/types";
 import { categoryMeta, categoryOrder, missionLabel } from "@/lib/programs";
 import { paymentPlans } from "@/content/programs";
-import { PlanList } from "@/components/ui/Price";
+import { PlanList, Was } from "@/components/ui/Price";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 /** Red-pen tick used in the margin for our recommended starting points. */
@@ -91,7 +91,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
                             <span aria-hidden className="mx-2 mb-[0.7rem] hidden h-0 min-w-6 flex-1 border-b-2 border-dotted border-[#aab2cc] sm:block" />
                           </span>
                           <span className="hidden text-[0.95rem] text-ink-soft md:block">{x.duration}</span>
-                          <span className="text-right font-bold tabular-nums">{x.fee ?? "Ask us"}</span>
+                          <span className="text-right font-bold tabular-nums">{x.feeWas ? <Was className="mr-1.5 font-normal">{x.feeWas}</Was> : null}{x.fee ?? "Ask us"}</span>
                         </Link>
                       </li>
                     ))}
