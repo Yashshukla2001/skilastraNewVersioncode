@@ -265,7 +265,7 @@ export const guides: Guide[] = [
           "After 40 minutes, read a hint or a solution, close it, and write the code yourself the next day.",
         ],
       },
-      { type: "note", text: "Prefer to work through it with a batch and a mentor? [The Coding Round](/programs/dsa), our DSA cohort, follows the same order, in person in Dewas." },
+      { type: "note", text: "Prefer to work through it with a cohort and a mentor? [The Coding Round](/programs/dsa), our DSA cohort, follows the same order, in person in Dewas." },
     ],
   },
   {
@@ -300,7 +300,7 @@ export const guides: Guide[] = [
         items: [
           { title: "Did you do the real work in week one?", text: "Writing code, building a page, running a campaign: whatever the subject is, you should be doing it, not just watching." },
           { title: "Is there help when you're stuck?", text: "Someone in the room, or an answer within a day." },
-          { title: "Does the mentor know where you are?", text: "The batch should be small enough that your mentor knows your name and what you're working on." },
+          { title: "Does the mentor know where you are?", text: "The cohort should be small enough that your mentor knows your name and what you're working on." },
           { title: "Have you finished something you could show?", text: "Even something small. Finishing is a skill." },
           { title: "Is everything about money in writing?", text: "The full fee, what it includes and the refund terms, given to you before you pay." },
           { title: "Can you see what earlier students built?", text: "Real projects you can open and look at, not just a list of names." },
@@ -369,7 +369,7 @@ export const guides: Guide[] = [
       },
       {
         type: "note",
-        text: "Prefer to learn with a mentor and a batch? See the [AI cohorts in Dewas](/programs?category=ai), or start with [Python in Practice](/programs/python) if you're new to programming.",
+        text: "Prefer to learn with a mentor and a cohort? See the [AI cohorts in Dewas](/programs?category=ai), or start with [Python in Practice](/programs/python) if you're new to programming.",
       },
     ],
   },

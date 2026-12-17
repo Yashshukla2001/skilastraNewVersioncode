@@ -64,7 +64,7 @@ export const photos = {
   htmlLines: own("student-at-laptop", "A student building a web page on her laptop at Skilastra"),
   codeText: own("laptop-code-close-up-2", "Code open on a laptop during a Skilastra session"),
   colourfulJs: own("pair-at-laptop", "Two students working through code on a laptop at Skilastra"),
-  macbookProgramming: own("yash-at-the-screen", "Yash Shukla working through a problem on the screen with the batch"),
+  macbookProgramming: own("yash-at-the-screen", "Yash Shukla working through a problem on the screen with the cohort"),
   pythonNote: own("python-dictionaries-class-2", "Students at their computers during a Python session at Skilastra"),
   laptopTable: own("laptop-code-close-up-2", "Code open on a laptop during a Skilastra session"),
   // Security
@@ -77,8 +77,8 @@ export const photos = {
   monitoringScreen: own("lab-lectern", "The mentor's desk at the front of the Skilastra lab"),
   dataScreen: own("class-with-projector-2", "Students following a session on the projector at Skilastra"),
   // Marketing
-  marketingBoard: own("video/student-presenting", "A student presenting to the batch at Skilastra"),
-  socialSigns: own("batch-group-cheer", "A Skilastra batch cheering together at the Dewas centre"),
+  marketingBoard: own("video/student-presenting", "A student presenting to the cohort at Skilastra"),
+  socialSigns: own("batch-group-cheer", "A Skilastra cohort cheering together at the Dewas centre"),
   marketingTeam: own("mentor-guiding-class-2", "A mentor guiding students in the Skilastra lab"),
   // Students & teams coding
   pairCoding: own("students-coding-row", "Students in Skilastra T-shirts coding at the lab computers"),
@@ -98,7 +98,7 @@ export const photos = {
   whiteboard: own("yash-teaching-python", "Mentor Yash Shukla teaching a Python session at Skilastra"),
   handsIn: own("students-together-lab", "Students together in the Skilastra lab, Dewas"),
   stickyNotes: own("mentor-guiding-class", "A mentor leading a session for students at Skilastra"),
-  sticky: own("video/student-presents-batch", "A student presenting his idea to the batch at Skilastra"),
+  sticky: own("video/student-presents-batch", "A student presenting his idea to the cohort at Skilastra"),
   tableWriting: own("students-seated-lab", "Students and a visitor in the Skilastra lab"),
   campusGroup: own("students-and-visitor", "Students and a parent at the Skilastra centre"),
   // AI
@@ -106,7 +106,7 @@ export const photos = {
   aiChip: own("ai-agents-pointing", "A student pointing to the coding agent in an AI workflow diagram"),
   aiSphere: own("ai-agents-whiteboard", "A student explaining an AI automation workflow on the whiteboard"),
   // More of Skilastra's own photos
-  yashTeaching: own("yash-teaching-python-2", "Yash Shukla explaining Python dictionaries to a Skilastra batch"),
+  yashTeaching: own("yash-teaching-python-2", "Yash Shukla explaining Python dictionaries to a Skilastra cohort"),
   yashExplaining: own("yash-explaining-class", "Yash Shukla explaining a concept to the class"),
   yashExplaining2: own("yash-explaining-class-2", "Yash Shukla teaching a Python session at Skilastra"),
   classBanner: own("class-with-banner", "A Skilastra class with the Skilastra banner beside the screen"),
@@ -121,7 +121,7 @@ export const photos = {
   vLaptopCode: own("video/laptop-code", "Code on a laptop screen in the Skilastra lab"),
   vBoard: own("video/board-explain", "Yash Shukla explaining code on the projector screen"),
   vStudentCoding: own("video/student-coding", "A student coding at a lab computer"),
-  vMentor: own("video/mentor-teaching", "A mentor teaching a full batch at Skilastra"),
+  vMentor: own("video/mentor-teaching", "A mentor teaching a full cohort at Skilastra"),
   vStudentBuild: own("video/student-build", "A student building at the lab computers"),
   vClassSession: own("video/class-session", "A Skilastra session in progress"),
   vDesks: own("video/students-desks", "Students at their desks in the Skilastra lab"),
@@ -136,17 +136,17 @@ export const photos = {
   aiAgentsTalk: own("ai-agents-explains-2", "A student walking through the research agent in her AI workflow"),
   sessionListening: own("session-listening", "Students listening during a session at Skilastra"),
   sessionListening2: own("session-listening-2", "Students and a visitor listening during a session at Skilastra"),
-  labEmpty: own("lab-empty-wide", "The Skilastra computer lab in Dewas, ready for the next batch"),
+  labEmpty: own("lab-empty-wide", "The Skilastra computer lab in Dewas, ready for the next cohort"),
   labRows: own("lab-rows", "Rows of computers in the Skilastra lab, Dewas"),
-  batchGroup: own("batch-group-photo", "A Skilastra batch together at the Dewas centre"),
-  batchCheer: own("batch-group-cheer", "A Skilastra batch cheering together at the Dewas centre"),
+  batchGroup: own("batch-group-photo", "A Skilastra cohort together at the Dewas centre"),
+  batchCheer: own("batch-group-cheer", "A Skilastra cohort cheering together at the Dewas centre"),
   vAiAgents: own("video/ai-agents-board", "A student explaining an AI agent workflow on the whiteboard"),
   vPairLaptop: own("video/pair-laptop", "Two students building together on a laptop"),
-  vPresenting: own("video/student-presenting", "A student presenting to the batch at Skilastra"),
+  vPresenting: own("video/student-presenting", "A student presenting to the cohort at Skilastra"),
   vLabPan: own("video/lab-pan", "The Skilastra computer lab in Dewas"),
   vListening: own("video/batch-listening", "Students listening during a session at Skilastra"),
-  vPresentsBatch: own("video/student-presents-batch", "A student presenting his idea to the batch"),
-  robotToy: own("lab-empty-wide", "The Skilastra computer lab in Dewas, ready for the next batch"),
+  vPresentsBatch: own("video/student-presents-batch", "A student presenting his idea to the cohort"),
+  robotToy: own("lab-empty-wide", "The Skilastra computer lab in Dewas, ready for the next cohort"),
 } satisfies Record<string, StockPhoto>;
 
 /**
@@ -160,7 +160,7 @@ export const videos = {
   devScreen: ownClip("laptop-code", "Code on a laptop screen in the Skilastra lab"),
   codeScreen: ownClip("board-explain", "Yash Shukla explaining code on the projector screen"),
   powerProgrammer: ownClip("student-coding", "A student coding at a lab computer"),
-  bigScreen: ownClip("mentor-teaching", "A mentor teaching a full batch at Skilastra"),
+  bigScreen: ownClip("mentor-teaching", "A mentor teaching a full cohort at Skilastra"),
   coffeeDev: ownClip("student-build", "A student building at the lab computers"),
   engineer: ownClip("class-session", "A Skilastra session in progress"),
   // People & learning
@@ -173,10 +173,10 @@ export const videos = {
   // New clips (December 2026)
   aiAgents: ownClip("ai-agents-board", "A student explaining an AI agent workflow on the whiteboard"),
   pairLaptop: ownClip("pair-laptop", "Two students building together on a laptop at Skilastra"),
-  presenting: ownClip("student-presenting", "Students presenting their work to the batch at Skilastra"),
+  presenting: ownClip("student-presenting", "Students presenting their work to the cohort at Skilastra"),
   labPan: ownClip("lab-pan", "A look across the Skilastra computer lab in Dewas"),
   listening: ownClip("batch-listening", "Students listening during a session at Skilastra"),
-  presentsBatch: ownClip("student-presents-batch", "A student presenting his idea to the batch"),
+  presentsBatch: ownClip("student-presents-batch", "A student presenting his idea to the cohort"),
 } satisfies Record<string, StockVideo>;
 
 export type PhotoKey = keyof typeof photos;

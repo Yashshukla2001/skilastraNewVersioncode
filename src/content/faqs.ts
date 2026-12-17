@@ -37,8 +37,8 @@ export const faqGroups: FAQGroup[] = [
         a: "First Floor, Sendhav Building, opposite Pioneer Public School, Dewas, Madhya Pradesh 455001. Open Monday to Sunday, 12 PM to 9 PM. Call or WhatsApp +91 83051 44924 before you come so the team can set aside time for you.",
       },
       {
-        q: "What are the batch timings?",
-        a: "Most cohorts have weekday morning, weekday evening and weekend batches. Exact timings depend on the batch, so ask us for the current ones.",
+        q: "What are the cohort timings?",
+        a: "Most cohorts have weekday morning, weekday evening and weekend timings. Exact timings depend on the cohort, so ask us for the current ones.",
       },
       {
         q: "What are the payment options?",

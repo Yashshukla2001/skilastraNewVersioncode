@@ -23,7 +23,7 @@ const contrast = [
   ["Doubts wait for a doubt-clearing session", "Doubts get answered in the room, while you're stuck"],
   ["Notes and a certificate at the end", "A project at the end of every module"],
   ["You work alone", "You also build in teams and review each other's code"],
-  ["Marks decide if you understood", "You explain what you built to the batch"],
+  ["Marks decide if you understood", "You explain what you built to the cohort"],
   ["Learning stops when class ends", "Hackathons, coding contests, startup builds and Skilastra Tank"],
 ];
 

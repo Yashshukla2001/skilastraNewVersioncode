@@ -34,7 +34,7 @@ const STEPS: Step[] = [
   },
   {
     title: "Present what you've built",
-    body: "A small app, a dashboard or a model you built and can explain. It goes on your GitHub, and you show it to the batch.",
+    body: "A small app, a dashboard or a model you built and can explain. It goes on your GitHub, and you show it to the cohort.",
     note: "this is what you show in interviews",
     photo: "laptopsRoom",
     video: "presentation",

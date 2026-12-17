@@ -18,7 +18,7 @@ const TILES: Tile[] = [
   { caption: "an AI agent plan", photo: "vAiAgents", video: "aiAgents" },
   { caption: "pair debugging", photo: "pairCoding" },
   { caption: "", photo: "vBoard", video: "codeScreen" },
-  { caption: "the whole batch", photo: "batchGroup" },
+  { caption: "the whole cohort", photo: "batchGroup" },
   { caption: "presenting the work", photo: "vPresenting", video: "presenting" },
   { caption: "walking through the design", photo: "aiAgentsTalk" },
   { caption: "writing the code", photo: "macbookCode", video: "powerProgrammer" },

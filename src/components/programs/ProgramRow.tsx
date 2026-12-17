@@ -14,7 +14,7 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
     ["Skill area", p.pathways.slice(0, 2).map(pathwayTitle).join(", "), ""],
     ["Who it suits", p.suits, ""],
     ["Format", formatLabel[p.format], ""],
-    ["Batch", batchLine(p), "Ask for dates"],
+    ["Start date", batchLine(p), "Ask for dates"],
     ["Duration", p.duration, "To be announced"],
     ["Fee", p.fee ? `${p.fee}${p.feeWas ? ` (was ${p.feeWas})` : ""}` : null, "Shared on enquiry"],
   ];
@@ -51,7 +51,7 @@ export function ProgramRow({ program: p, className, headingLevel = 3 }: { progra
             View cohort
           </Link>
           <Link href={`/programs/${p.slug}#enquire`} className="btn btn-primary !min-h-10 !px-4 text-sm">
-            {p.availability === "open" ? "Apply now" : "Ask about the next batch"}
+            {p.availability === "open" ? "Apply now" : "Ask about the next cohort"}
           </Link>
         </div>
       </div>

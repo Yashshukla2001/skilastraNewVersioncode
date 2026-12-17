@@ -31,10 +31,10 @@ export const metadata = pageMeta({
 const why = [
   ["A mentor in the room", "When you're stuck you put your hand up, and someone sits down next to you. Minutes, not days."],
   ["You code from the first class", "Laptops open from day one, and every module ends with something you made."],
-  ["Demo days", "You present your project to the batch. It's the best interview practice there is."],
+  ["Demo days", "You present your project to the cohort. It's the best interview practice there is."],
   ["People to learn with", "Other students from Dewas and nearby, at the next desk instead of in a comment section."],
   ["Hindi and English", "Explained in whichever makes it click. Code and notes are in English."],
-  ["Batches that fit around college", "Weekday morning, weekday evening and weekend batches, plus a full-time bootcamp."],
+  ["Cohorts that fit around college", "Weekday morning, weekday evening and weekend timings, plus a full-time bootcamp."],
 ];
 
 const names = (list: { name: string }[]) => {
@@ -44,7 +44,7 @@ const names = (list: { name: string }[]) => {
 
 const localFaqs = (programs: ReturnType<typeof visiblePrograms>) => [
   { q: `Where exactly is the ${site.location.city} centre?`, a: `${fullAddress() ?? `${site.location.city}, ${site.location.region}`}. Open Monday to Sunday, 12 PM to 9 PM. Tap Get Directions on this page for the map, and call before you come.` },
-  { q: "What are the batch timings?", a: "Most cohorts run weekday morning, weekday evening and weekend batches. Exact timings for the next batch are shared on enquiry." },
+  { q: "What are the cohort timings?", a: "Most cohorts run at weekday morning, weekday evening and weekend timings. Exact timings for the next cohort are shared on enquiry." },
   { q: "Can I visit before joining?", a: "Yes, please do. Book a campus visit on WhatsApp, call, or use the form on this page and we'll fix a time to meet the team." },
   { q: "Are classes taught in Hindi or English?", a: "Both. Classes are mostly in Hinglish, with all code, notes and material in English." },
   {
@@ -161,8 +161,8 @@ export default function DewasPage() {
       <section className="section bg-night" aria-labelledby="batches-title">
         <div className="shell grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHead title="Batch timings" id="batches-title">
-              Pick the slot that fits around college or work. Exact times change from batch to batch, so ask us for the current ones.
+            <SectionHead title="Cohort timings" id="batches-title">
+              Pick the slot that fits around college or work. Exact times change from cohort to cohort, so ask us for the current ones.
             </SectionHead>
           </div>
           <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7">

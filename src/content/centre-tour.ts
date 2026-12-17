@@ -44,10 +44,10 @@ export const centreTour = {
   stops: [
     {
       name: "The room",
-      title: "Ready before the batch arrives",
+      title: "Ready before the cohort arrives",
       caption: "The computer lab at our Dewas centre: rows of systems, a projector at the front and space for every student to work.",
       photo: "/media/real/lab-empty-wide.jpg",
-      alt: "The empty Skilastra computer lab in Dewas, ready for the next batch",
+      alt: "The empty Skilastra computer lab in Dewas, ready for the next cohort",
       video: "/media/real/video/lab-pan.mp4",
     },
     {
@@ -85,7 +85,7 @@ export const centreTour = {
     {
       name: "The board",
       title: "Explain your thinking",
-      caption: "Students plan their work on the whiteboard and explain it to the batch, like this AI agent workflow.",
+      caption: "Students plan their work on the whiteboard and explain it to the cohort, like this AI agent workflow.",
       photo: "/media/real/ai-agents-pointing.jpg",
       alt: "A student explaining an AI agent workflow on the whiteboard",
       video: "/media/real/video/ai-agents-board.mp4",

@@ -69,7 +69,7 @@ export default function EventsPage() {
           <h2 id="activity-title" className="t-h2">
             From our activity sessions
           </h2>
-          <p className="mt-3 max-w-2xl text-lg text-chalk/70">Team rounds, speaking up in front of the batch and sessions with mentors, at the Skilastra centre in Dewas.</p>
+          <p className="mt-3 max-w-2xl text-lg text-chalk/70">Team rounds, speaking up in front of the cohort and sessions with mentors, at the Skilastra centre in Dewas.</p>
           <div className="mt-10">
             <MediaGallery items={activity} />
           </div>

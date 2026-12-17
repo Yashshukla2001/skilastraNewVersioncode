@@ -40,7 +40,7 @@ export default function ParentsPage() {
   const first = [
     {
       q: "Where does it happen?",
-      a: `Offline, at ${atCentres()}. Online batches haven't started yet. Call us for directions; the full address is on the contact page.`,
+      a: `Offline, at ${atCentres()}. Online cohorts haven't started yet. Call us for directions; the full address is on the contact page.`,
     },
     {
       q: "What language is it taught in?",
@@ -48,7 +48,7 @@ export default function ParentsPage() {
     },
     {
       q: "What are the timings?",
-      a: "Weekday morning, weekday evening and weekend batches for most cohorts. We confirm the exact times for the next batch on a call or WhatsApp.",
+      a: "Weekday morning, weekday evening and weekend timings for most cohorts. We confirm the exact times for the next cohort on a call or WhatsApp.",
     },
     {
       q: "What are the payment options?",

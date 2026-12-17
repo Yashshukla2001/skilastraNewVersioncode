@@ -24,8 +24,8 @@ const plan = [
   { done: false, text: "Live classes with a mentor, not pre-recorded videos" },
   { done: false, text: "Recordings afterwards, for revision" },
   { done: false, text: "Mentor hours and code reviews online" },
-  { done: false, text: "A batch group so you're not learning alone" },
-  { done: false, text: "Fees and timings, confirmed before the first batch" },
+  { done: false, text: "A cohort community so you're not learning alone" },
+  { done: false, text: "Fees and timings, confirmed before the first cohort" },
 ];
 
 export default function OnlinePage() {

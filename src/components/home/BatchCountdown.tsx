@@ -46,7 +46,7 @@ export function BatchCountdown({ className }: { className?: string }) {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff5a5a] opacity-75 motion-reduce:hidden" />
           <span className="relative inline-flex size-2.5 rounded-full bg-[#ff5a5a]" />
         </span>
-        Next batch starts {batchStartLabel}
+        Next cohort starts {batchStartLabel}
       </p>
       <p className="flex items-baseline gap-2 font-display tabular-nums" aria-label={left === null ? undefined : `${parts[0]} days ${parts[1]} hours ${parts[2]} minutes left`} role="timer">
         {parts.map((v, i) => (

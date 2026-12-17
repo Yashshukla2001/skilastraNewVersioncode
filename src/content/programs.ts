@@ -94,7 +94,7 @@ const BASE_INCLUDES = [
   "Hands-on project in every module",
   "In-class doubt support + mentor hours",
   "Notes, practice sheets & assignments",
-  "A batch community to ask questions in",
+  "A cohort community to ask questions in",
   "Certificate of completion",
 ];
 
@@ -105,11 +105,11 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "How are doubts solved?",
-    a: "In class, mentors help you while you build. Outside class there are mentor hours, and your batch community for quick questions.",
+    a: "In class, mentors help you while you build. Outside class there are mentor hours, and your cohort community for quick questions.",
   },
   {
     q: "What if I miss a class?",
-    a: "Notes and practice material are shared for every session, and mentors help you catch up. The exact catch-up options for your batch are explained when you enrol.",
+    a: "Notes and practice material are shared for every session, and mentors help you catch up. The exact catch-up options for your cohort are explained when you enrol.",
   },
   {
     q: "What are the payment options?",
@@ -129,7 +129,7 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "Are classes online or offline?",
-    a: `All current batches are offline, in person at ${atCentres()}. No online launch date is confirmed. Register your interest on the Online page.`,
+    a: `All current cohorts are offline, in person at ${atCentres()}. No online launch date is confirmed. Register your interest on the Online page.`,
   },
   {
     q: "Where is the centre?",
@@ -463,7 +463,7 @@ export const programs: Program[] = [
       { title: "Real-time chat & video app", summary: "Live messaging with Socket.io and calls with WebRTC." },
       { title: "Team capstone", summary: "A real product built and demoed with your team." },
     ],
-    faqs: [{ q: "Do I need to know coding already?", a: "No. The program starts from web fundamentals. Talk to the team about your background and they'll tell you honestly whether this batch fits." }],
+    faqs: [{ q: "Do I need to know coding already?", a: "No. The program starts from web fundamentals. Talk to the team about your background and they'll tell you honestly whether this cohort fits." }],
     photo: "reactEditor",
     video: "handsCoding",
     featured: true,

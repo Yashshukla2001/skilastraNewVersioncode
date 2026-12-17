@@ -20,7 +20,7 @@ export const partner = {
       body: "A suitable space with the agreed systems, furniture and local support. We assess readiness together before committing to a launch.",
       items: [
         { title: "Space", body: "A ready, accessible place in your city." },
-        { title: "Computer systems", body: "Working systems for a batch of students." },
+        { title: "Computer systems", body: "Working systems for a cohort of students." },
         { title: "Furniture", body: "Desks and chairs for classes and events." },
         { title: "Internet and power", body: "A reliable connection and power supply." },
       ],

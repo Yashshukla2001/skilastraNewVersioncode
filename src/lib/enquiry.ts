@@ -4,7 +4,7 @@ export type EnquiryKind = "student" | "institution" | "general";
 
 export const generalTopics = [
   { value: "general", label: "General question" },
-  { value: "program", label: "Cohorts and batches" },
+  { value: "program", label: "Cohorts" },
   { value: "community", label: "404 Club (join the community)" },
   { value: "talk", label: "A talk by Yash Shukla" },
   { value: "institution", label: "Workshop for an institution" },

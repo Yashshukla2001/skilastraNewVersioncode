@@ -64,7 +64,7 @@ export default async function ProgramPage({ params }: Props) {
     { icon: Users, k: "Seats left", v: `Only ${SEATS_LEFT}, book yours now` },
     { icon: MapPin, k: "Mode", v: [formatLabel[p.format], p.location].filter(Boolean).join(", ") },
     { icon: Wifi, k: "Online", v: site.flags.onlineProgramsLive ? null : "Coming soon" },
-    { icon: CalendarDays, k: p.batchStarted ? "Current batch" : "Next batch", v: batchLine(p) ?? "Ask us for the next start date" },
+    { icon: CalendarDays, k: p.batchStarted ? "Current cohort" : "Next cohort", v: batchLine(p) ?? "Ask us for the next start date" },
     { icon: Languages, k: "Language", v: p.language },
     { icon: Award, k: "Certificate", v: p.certificate ? "Certificate of completion" : null },
   ].filter((f) => f.v);
@@ -73,7 +73,7 @@ export default async function ProgramPage({ params }: Props) {
     { id: "overview", label: "Overview" },
     { id: "curriculum", label: "Curriculum" },
     { id: "projects", label: "Projects" },
-    { id: "fees", label: "Fees & batches" },
+    { id: "fees", label: "Fees & timings" },
     { id: "enquire", label: "Enquire" },
     { id: "faq", label: "FAQ" },
   ];
@@ -264,7 +264,7 @@ export default async function ProgramPage({ params }: Props) {
 
           <section id="fees" className="scroll-mt-28" aria-labelledby="fees-title">
             <h2 id="fees-title" className="t-h2">
-              Fees, timings and batches
+              Fees and timings
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <div className="paper relative overflow-hidden rounded-xl">
@@ -285,7 +285,7 @@ export default async function ProgramPage({ params }: Props) {
                 </div>
               </div>
               <div className="card p-6">
-                <p className="text-sm font-semibold text-muted">Batch options</p>
+                <p className="text-sm font-semibold text-muted">Timing options</p>
                 <ul className="mt-3 flex flex-col gap-2">
                   {p.batches.map((b) => (
                     <li key={b} className="flex items-center gap-2 text-chalk">
@@ -295,7 +295,7 @@ export default async function ProgramPage({ params }: Props) {
                 </ul>
                 <p className="mt-5 text-sm font-semibold text-muted">Schedule</p>
                 <p className="mt-1 text-chalk">{p.schedule ?? "Shared on enquiry"}</p>
-                <p className="mt-5 text-sm font-semibold text-muted">{p.batchStarted ? "Current batch" : "Next batch"}</p>
+                <p className="mt-5 text-sm font-semibold text-muted">{p.batchStarted ? "Current cohort" : "Next cohort"}</p>
                 <p className="mt-1 text-chalk">{batchLine(p) ?? "Ask us for the next start date"}</p>
               </div>
             </div>
@@ -358,8 +358,8 @@ export default async function ProgramPage({ params }: Props) {
             </h2>
             <p className="t-lead mt-6 text-ink-soft">
               {monthFirst
-                ? "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."
-                : "Send a few details and we’ll reply with available sessions, the next batch’s dates and the confirmed fee, and tell you honestly if the cohort suits you."}
+                ? "Send a few details and we’ll reply with available sessions, the next cohort’s dates and the confirmed fee, and tell you honestly if the cohort suits you."
+                : "Send a few details and we’ll reply with available sessions, the next cohort’s dates and the confirmed fee, and tell you honestly if the cohort suits you."}
             </p>
             <ContactActions className="mt-8" message={site.whatsappMessages.program(p.name)} subject={`${p.name} enquiry`} variant="ink" />
           </div>

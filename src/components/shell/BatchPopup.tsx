@@ -52,7 +52,7 @@ export function BatchPopup() {
   }, [ready, quiet]);
 
   const close = () => ref.current?.close();
-  const wa = whatsappUrl(`Hi Skilastra, I'd like to reserve a seat in the batch starting ${batchStartLabel}. Please share the details.`);
+  const wa = whatsappUrl(`Hi Skilastra, I'd like to reserve a seat in the cohort starting ${batchStartLabel}. Please share the details.`);
   const units = ["Days", "Hours", "Minutes", "Seconds"];
 
   return (
@@ -80,10 +80,10 @@ export function BatchPopup() {
             Admissions open
           </p>
           <h2 id="batch-popup-title" className="mt-3 font-display text-[clamp(1.9rem,6vw,2.5rem)] font-extrabold leading-[1.05]">
-            New batch starts {batchStartLabel}
+            New cohort starts {batchStartLabel}
           </h2>
           <p className="mt-2 text-[1rem] text-ink-soft">
-            Only <strong className="text-white">{SEATS_LEFT} seats left</strong> in each batch. Reserve yours before it fills up.
+            Only <strong className="text-white">{SEATS_LEFT} seats left</strong> in each cohort. Reserve yours before it fills up.
           </p>
 
           <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label={left === null ? undefined : `${parts[0]} days ${parts[1]} hours ${parts[2]} minutes left`}>

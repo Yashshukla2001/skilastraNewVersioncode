@@ -171,7 +171,7 @@ export const site = {
     institution:
       "Hi Skilastra, we would like to discuss a workshop or technology session for our institution.",
     program: (name: string) =>
-      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre: the next batch dates, the payment plans and how to enrol.`,
+      `Hi Skilastra, I'd like to know more about the ${name} cohort at your Dewas centre: the next start date, the payment plans and how to enrol.`,
     event: (name: string) => `Hi Skilastra, I'd like to know more about ${name}.`,
     tank: "Hi Skilastra, I have an idea I'd like to pitch at Skilastra Tank. How do my team and I register?",
     build: "Hi Skilastra, I'd like to know about your hackathons, competitions and project-building activities.",

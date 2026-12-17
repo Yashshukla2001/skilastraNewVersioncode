@@ -24,7 +24,7 @@ export function AnnouncementBar({ text, cta, href, items }: { text: string; shor
     ));
 
   return (
-    <div role="region" aria-label="Batch information" className="relative z-[51] bg-sticky text-[#2b2a1f]">
+    <div role="region" aria-label="Cohort information" className="relative z-[51] bg-sticky text-[#2b2a1f]">
       <div className="flex min-h-10 items-stretch">
         <div className="ticker-wrap relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_4%,#000_94%,transparent)]">
           <p className="sr-only">{lines.join(". ")}.</p>
@@ -39,7 +39,7 @@ export function AnnouncementBar({ text, cta, href, items }: { text: string; shor
         <button
           type="button"
           onClick={() => setOpen(false)}
-          aria-label="Dismiss batch information"
+          aria-label="Dismiss cohort information"
           className="mr-1.5 grid size-9 shrink-0 place-items-center self-center rounded-full text-[#2b2a1f]/70 hover:text-[#2b2a1f]"
         >
           <X className="size-4" aria-hidden />

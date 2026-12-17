@@ -151,6 +151,6 @@ export function finderMessage(answers: Answers, top: FinderProgram | undefined, 
     "Hi Skilastra, I used the cohort finder on your website.",
     `${subject} ${says("who")}, ${says("experience")}, and ${says("goal")}.`,
     `Time: ${says("time")}. Budget: ${says("budget")}.`,
-    top ? `It suggested ${top.name}. Could you tell me about the next batch and the fees?` : "Could you suggest a cohort and tell me the fees?",
+    top ? `It suggested ${top.name}. Could you tell me about the next cohort and the fees?` : "Could you suggest a cohort and tell me the fees?",
   ].join(" ");
 }

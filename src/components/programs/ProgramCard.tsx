@@ -15,7 +15,7 @@ export function ProgramCard({ program: p, className }: { program: Program; class
   const facts = [
     { icon: Clock, label: [p.duration, p.hours ? `${p.hours}+ hrs` : null].filter(Boolean).join(", ") || "Duration on enquiry" },
     { icon: Signal, label: p.level },
-    { icon: CalendarDays, label: batchLine(p) ?? "Ask for the next batch" },
+    { icon: CalendarDays, label: batchLine(p) ?? "Ask for the next cohort" },
   ];
   return (
     <div className={cn("relative h-full", className)}>

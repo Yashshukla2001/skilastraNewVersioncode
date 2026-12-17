@@ -21,7 +21,7 @@ export const buildScene = {
   phases: [
     { name: "Theory", line: "The idea first, on the board, with a small example you can see working." },
     { name: "Practice", line: "Then you write it yourself, laptop open, with a mentor walking the room." },
-    { name: "Project", line: "It ends with something that runs, and you show it to the batch." },
+    { name: "Project", line: "It ends with something that runs, and you show it to the cohort." },
   ],
   /** The planner app's tasks (the first three get ticked off at the end) and the one "added" last. */
   tasks: ["Revise arrays", "Loops practice set", "Push project to GitHub"],

@@ -82,7 +82,7 @@ export const engagements: Engagement[] = [
 export const collaborationSteps = [
   { title: "Understand your students and resources", body: "Which year, which branch, roughly how many, and what you'd like them to come away with." },
   { title: "Agree the scope and responsibilities", body: "A single workshop, a series, a seminar or a hackathon, and how long it should be." },
-  { title: "Plan mentors, activities and assessment", body: "Topics, difficulty, software to install and what to bring, shaped around your batch." },
+  { title: "Plan mentors, activities and assessment", body: "Topics, difficulty, software to install and what to bring, shaped around your cohort." },
   { title: "Deliver on your campus", body: "Our team delivers on your campus, using the computers and lab your institution provides." },
   { title: "Review progress with your team", body: "We review student progress with you and agree the next step." },
 ];
@@ -163,7 +163,7 @@ export const beyondClass: BeyondItem[] = [
     title: "Coding competitions",
     line: "Timed. Ranked. Then explained.",
     body: "Contests on the patterns from our DSA sheet, with a walkthrough of the solutions afterwards so everyone learns from them.",
-    bits: ["DSA and problem solving", "Batch leaderboard", "Solution walkthroughs"],
+    bits: ["DSA and problem solving", "Cohort leaderboard", "Solution walkthroughs"],
     photo: "codeText",
     video: "codeScreen",
     tone: "screen",

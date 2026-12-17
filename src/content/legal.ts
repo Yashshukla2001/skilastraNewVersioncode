@@ -71,20 +71,20 @@ export const terms: LegalDoc = {
       id: "information",
       title: "3. Cohort information, fees and imagery",
       body: [
-        "Cohort names, curricula, durations, batch types, tools and fees shown on this website describe what we plan to offer and may change as cohorts are improved.",
+        "Cohort names, curricula, durations, timing options, tools and fees shown on this website describe what we plan to offer and may change as cohorts are improved.",
         {
           note: "Fees shown on this website are indicative. The final fee, what it includes, taxes (if any) and payment options are confirmed in writing — on your enrolment form or fee receipt — before you pay. That written confirmation takes precedence over anything on the website.",
         },
-        "Batch start dates are announced on enquiry. A batch may be rescheduled, merged or cancelled if there are too few participants or for reasons outside our control; if that happens before your batch starts we will offer you another batch or follow the refund terms you were given.",
+        "Cohort start dates are announced on enquiry. A cohort may be rescheduled, merged or cancelled if there are too few participants or for reasons outside our control; if that happens before your cohort starts we will offer you another cohort or follow the refund terms you were given.",
         "Most photos and videos on this website were taken at our Dewas centre. Some topic images, for example on cohort pages, are licence-free stock and are labelled as stock.",
-        `Online batches are not yet available. Anything said on this website about online learning describes future plans, which may change.`,
+        `Online cohorts are not yet available. Anything said on this website about online learning describes future plans, which may change.`,
       ],
     },
     {
       id: "enrolment",
       title: "4. Enquiries, visits and enrolment",
       body: [
-        "Sending an enquiry, requesting a callback or visiting the centre does not create any obligation for you or for us. A place in a batch is confirmed only when you complete enrolment and the first payment is acknowledged in writing.",
+        "Sending an enquiry, requesting a callback or visiting the centre does not create any obligation for you or for us. A place in a cohort is confirmed only when you complete enrolment and the first payment is acknowledged in writing.",
         "To enrol you may be asked for your name, contact details, educational background and, for participants under 18, a parent or guardian's details and consent. You confirm that what you provide is accurate.",
         "We may decline or cancel an enrolment if information provided is false, if a cohort is not suitable for you (we will tell you why), or for a breach of these terms.",
       ],
@@ -95,7 +95,7 @@ export const terms: LegalDoc = {
       body: [
         "Fees are payable as set out in your written fee terms — in full or in instalments where offered. Payments should be made only through the methods listed on your enrolment form or receipt. Always ask for a receipt.",
         "If an instalment is overdue, we may pause access to classes or material until it is paid, after reminding you.",
-        "Refunds, batch transfers and cohort changes are governed by the written refund terms given to you before you pay. Please read them carefully and ask us if anything is unclear. Where those terms do not cover a situation, we will handle requests fairly and in good faith.",
+        "Refunds, transfers and cohort changes are governed by the written refund terms given to you before you pay. Please read them carefully and ask us if anything is unclear. Where those terms do not cover a situation, we will handle requests fairly and in good faith.",
         "Approved refunds are made to the original payment method (or as agreed in writing) within a reasonable time.",
       ],
     },
@@ -231,10 +231,10 @@ export const privacy: LegalDoc = {
         {
           list: [
             "respond to your enquiry and arrange visits and callbacks;",
-            "enrol you, run your batch, track progress and issue certificates;",
+            "enrol you, run your cohort, track progress and issue certificates;",
             "manage fees, receipts and instalments, and meet tax and accounting requirements;",
             "plan workshops and sessions with institutions;",
-            "tell you about batches, events or online launches you asked about — you can opt out at any time;",
+            "tell you about cohorts, events or online launches you asked about — you can opt out at any time;",
             "keep our website, centre and systems secure, and prevent spam or misuse.",
           ],
         },
@@ -338,7 +338,7 @@ export const privacy: LegalDoc = {
       id: "changes",
       title: "11. Changes to this policy",
       body: [
-        "We may update this policy as our services change — for example when online batches launch. The date at the top shows the latest version. If a change significantly affects how we use data you've already given us, we'll tell you and ask for consent where required.",
+        "We may update this policy as our services change — for example when online cohorts launch. The date at the top shows the latest version. If a change significantly affects how we use data you've already given us, we'll tell you and ask for consent where required.",
       ],
     },
   ],

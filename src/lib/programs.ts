@@ -143,7 +143,7 @@ export function announcement(): Announcement | null {
   // Facts that are always true, shown after the batch news in the ticker.
   const facts = [
     "Tech, AI and career guidance. Meet Skilastra in Dewas.",
-    `New batches start ${dayMonth(NEXT_BATCH)}. Only ${SEATS_LEFT} seats left in each batch.`,
+    `New cohorts start ${dayMonth(NEXT_BATCH)}. Only ${SEATS_LEFT} seats left in each cohort.`,
     "Ask about current availability.",
     firstMonth.ticker,
     "For students, parents, schools and colleges.",

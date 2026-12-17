@@ -90,7 +90,7 @@ export const parents = {
     note: "Use these questions when you visit Skilastra or compare learning options. Ask for examples, schedules and written terms.",
     questions: [
       "Who will teach, and what's their experience?",
-      "How many students are in a batch?",
+      "How many students are in a cohort?",
       "How will we know how our child is doing?",
       "What happens if a class is missed?",
       "What's the final fee, and can we pay in instalments?",
@@ -115,7 +115,7 @@ export const parents = {
     },
     {
       q: "What if a class is missed?",
-      a: "Notes and practice material are shared for every session, and mentors help catch up. The exact options for your batch are explained at enrolment.",
+      a: "Notes and practice material are shared for every session, and mentors help catch up. The exact options for your cohort are explained at enrolment.",
     },
     {
       q: "Can we pay the fee in instalments?",
@@ -127,7 +127,7 @@ export const parents = {
     },
     {
       q: "Are there online classes?",
-      a: `Not yet. Every cohort currently runs in person at ${atCentres()}. Online batches are being planned.`,
+      a: `Not yet. Every cohort currently runs in person at ${atCentres()}. Online cohorts are being planned.`,
     },
   ],
 };
