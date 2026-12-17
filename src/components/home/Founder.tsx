@@ -48,6 +48,11 @@ export function Founder({ compact = false }: { compact?: boolean }) {
                 <SocialIcon platform="linkedin" className="size-4" /> LinkedIn
               </a>
             ) : null}
+            {f.instagram ? (
+              <a href={f.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                <SocialIcon platform="instagram" className="size-4" /> Instagram
+              </a>
+            ) : null}
           </div>
         ) : null}
       </div>

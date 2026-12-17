@@ -12,7 +12,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
  * name and role over a soft fade at the bottom. Only facts the team has given us are shown;
  * a bio appears once one is added in content/site.ts.
  */
-type Person = { name: string; role: string; focus: string; image: string; photo: string; bio: string | null; linkedin: string | null; tag: string };
+type Person = { name: string; role: string; focus: string; image: string; photo: string; bio: string | null; linkedin: string | null; instagram?: string | null; tag: string };
 
 export function LeadTeam() {
   const reduce = useReducedMotion();
@@ -63,10 +63,19 @@ export function LeadTeam() {
               </article>
               <p className="mt-5 text-lg text-chalk/90">{m.focus}.</p>
               {m.bio ? <p className="mt-2 text-chalk/75">{m.bio}</p> : null}
-              {m.linkedin ? (
-                <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-4">
-                  <SocialIcon platform="linkedin" className="size-4" /> LinkedIn
-                </a>
+              {m.linkedin || m.instagram ? (
+                <div className="mt-4 flex flex-wrap gap-3">
+                  {m.linkedin ? (
+                    <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                      <SocialIcon platform="linkedin" className="size-4" /> LinkedIn
+                    </a>
+                  ) : null}
+                  {m.instagram ? (
+                    <a href={m.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+                      <SocialIcon platform="instagram" className="size-4" /> Instagram
+                    </a>
+                  ) : null}
+                </div>
               ) : null}
             </motion.li>
           ))}
