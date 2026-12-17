@@ -5,8 +5,8 @@ import { NEXT_BATCH, SEATS_LEFT } from "@/content/programs";
 import { cn } from "@/lib/cn";
 
 /** The next batch starts at midnight India time on NEXT_BATCH. */
-const target = Date.parse(`${NEXT_BATCH}T00:00:00+05:30`);
-const startLabel = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(target);
+export const batchTarget = Date.parse(`${NEXT_BATCH}T00:00:00+05:30`);
+export const batchStartLabel = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short", timeZone: "Asia/Kolkata" }).format(batchTarget);
 
 const tick = (cb: () => void) => {
   const t = setInterval(cb, 1000);
@@ -15,7 +15,19 @@ const tick = (cb: () => void) => {
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 const serverNow = () => null;
 
-const pad = (n: number) => String(n).padStart(2, "0");
+
+/** Seconds until the next batch (null on the server and during hydration), and the parts. */
+export function useBatchLeft() {
+  const now = useSyncExternalStore(tick, nowSeconds, serverNow);
+  const left = now === null ? null : Math.max(0, Math.floor(batchTarget / 1000) - now);
+  const parts =
+    left === null
+      ? [null, null, null, null]
+      : [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60), left % 60];
+  return { left, parts };
+}
+
+export const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * A live countdown to the next batch, with the seats line. The server renders dashes (no clock
@@ -23,14 +35,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * Once the batch has started it disappears: update NEXT_BATCH in content/programs.ts.
  */
 export function BatchCountdown({ className }: { className?: string }) {
-  const now = useSyncExternalStore(tick, nowSeconds, serverNow);
-  const left = now === null ? null : Math.max(0, Math.floor(target / 1000) - now);
+  const { left, parts } = useBatchLeft();
   if (left === 0) return null;
-
-  const parts =
-    left === null
-      ? [null, null, null, null]
-      : [Math.floor(left / 86400), Math.floor((left % 86400) / 3600), Math.floor((left % 3600) / 60), left % 60];
   const units = ["days", "hrs", "min", "sec"];
 
   return (
@@ -40,7 +46,7 @@ export function BatchCountdown({ className }: { className?: string }) {
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#ff5a5a] opacity-75 motion-reduce:hidden" />
           <span className="relative inline-flex size-2.5 rounded-full bg-[#ff5a5a]" />
         </span>
-        Next batch starts {startLabel}
+        Next batch starts {batchStartLabel}
       </p>
       <p className="flex items-baseline gap-2 font-display tabular-nums" aria-label={left === null ? undefined : `${parts[0]} days ${parts[1]} hours ${parts[2]} minutes left`} role="timer">
         {parts.map((v, i) => (

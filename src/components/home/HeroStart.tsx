@@ -54,8 +54,8 @@ export function HeroStart() {
             <span className="mt-1 block bg-[linear-gradient(90deg,#8fb0ff,#b79bff_60%,#e59bff)] bg-clip-text text-transparent">AI &amp; Career Ecosystem</span>
           </motion.h1>
 
-          <motion.p {...show(0.18)} className="hand mt-3 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight text-[#ffe36e]">
-            Degree college degi. Job dilane wali skill hum.
+          <motion.p {...show(0.18)} className="mt-4 text-[clamp(1.1rem,1.55vw,1.35rem)] font-semibold leading-snug text-[#ffe36e]">
+            College gives you a degree. Skilastra gives you the skills to get placed.
           </motion.p>
 
           <motion.p {...show(0.25)} className="t-lead mt-4 max-w-[36rem] text-ink-soft">

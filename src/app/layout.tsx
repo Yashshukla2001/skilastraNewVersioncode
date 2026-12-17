@@ -1,3 +1,4 @@
+import { BatchPopup } from "@/components/shell/BatchPopup";
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/anek-latin/wdth.css";
 import "@fontsource-variable/anek-devanagari/wdth.css";
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <Footer />
         <FloatingContact />
+        <BatchPopup />
         <CardFx />
         <SectionJoins />
         <Analytics />
