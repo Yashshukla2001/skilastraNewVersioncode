@@ -135,7 +135,7 @@ export const site = {
     name: "Saloni Satpute",
     role: "Co-founder",
     focus: "Leads marketing and team coordination",
-    image: "/media/team/saloni.jpg",
+    image: "/media/team/saloni-satpute.png",
     bio: "Saloni Satpute is the co-founder of Skilastra and leads marketing and team coordination." as string | null,
     linkedin: "https://www.linkedin.com/in/saloni-satpute26" as string | null,
   },

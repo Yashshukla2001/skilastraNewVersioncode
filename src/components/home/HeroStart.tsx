@@ -108,8 +108,8 @@ export function HeroStart() {
 
             <motion.figure {...pop(0.55, 4)} className="polaroid absolute bottom-0 right-0 w-[53%]">
               <span aria-hidden className="tape absolute -top-4 left-1/2 z-10 h-6 w-24 -translate-x-1/2 rotate-3 opacity-90" />
-              <div className="relative aspect-[4/5] overflow-hidden bg-panel">
-                <Image src={site.cofounder.image} alt={`${site.cofounder.name}, co-founder of ${site.name}`} fill sizes="(max-width:1024px) 50vw, 14rem" priority className="object-cover" />
+              <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(165deg,#e4e9ff_0%,#b9a6ff_55%,#8a5cff_100%)]">
+                <Image src={site.cofounder.image} alt={`${site.cofounder.name}, co-founder of ${site.name}`} fill sizes="(max-width:1024px) 50vw, 14rem" priority className="object-cover object-top" />
                 <span className="absolute left-2 top-2 rounded-full bg-[#04060e]/80 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-white">Co-founder</span>
               </div>
               <figcaption className="hand absolute inset-x-0 bottom-2 text-center text-[1.25rem] leading-tight text-[#2340c7] sm:text-[1.4rem]">{site.cofounder.name}</figcaption>
