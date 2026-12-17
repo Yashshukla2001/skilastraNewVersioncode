@@ -3,6 +3,9 @@ import { Hero } from "@/components/home/Hero";
 import { HeroStart } from "@/components/home/HeroStart";
 import { InfoTape } from "@/components/home/InfoTape";
 import { FeeSheet } from "@/components/home/FeeSheet";
+import { PathCompare } from "@/components/home/PathCompare";
+import { ReviewStrip } from "@/components/home/ReviewStrip";
+import { ParentsStrip } from "@/components/home/ParentsStrip";
 import { FirstMonth } from "@/components/home/FirstMonth";
 import { dsaSheet, dsaSheetCount } from "@/content/dsa-sheet";
 import { ClassSteps } from "@/components/home/ClassSteps";
@@ -46,6 +49,9 @@ export default function Home() {
       <Hero />
       <InfoTape />
       <FeeSheet programs={programs} dsa={{ count: dsaSheetCount, steps: dsaSheet.length }} />
+      <PathCompare />
+      <ReviewStrip />
+      <ParentsStrip />
       <FirstMonth />
       <ClassSteps />
       <BuildScene />

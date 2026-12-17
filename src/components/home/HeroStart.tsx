@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { site } from "@/content/site";
 import { useIntroDone } from "@/lib/intro";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { BatchCountdown } from "./BatchCountdown";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -53,9 +54,13 @@ export function HeroStart() {
             <span className="mt-1 block bg-[linear-gradient(90deg,#8fb0ff,#b79bff_60%,#e59bff)] bg-clip-text text-transparent">AI &amp; Career Ecosystem</span>
           </motion.h1>
 
-          <motion.p {...show(0.25)} className="t-lead mt-6 max-w-[34rem] text-ink-soft">
-            Learn the technology. Build work you can show. Prepare for the next opportunity. Skilastra brings mentors, projects, career guidance and community
-            together, starting in Dewas.
+          <motion.p {...show(0.18)} className="hand mt-3 text-[clamp(1.35rem,2vw,1.75rem)] leading-tight text-[#ffe36e]">
+            Degree college degi. Job dilane wali skill hum.
+          </motion.p>
+
+          <motion.p {...show(0.25)} className="t-lead mt-4 max-w-[36rem] text-ink-soft">
+            India’s most affordable ecosystem with everything you need for a career in tech, AI, marketing and startups: mentors, real projects, career guidance
+            and 100% placement support. Starting in Dewas.
           </motion.p>
 
           <motion.div {...show(0.4)} className="mt-8 flex flex-wrap gap-3">
@@ -66,8 +71,11 @@ export function HeroStart() {
               Partner With Skilastra
             </a>
           </motion.div>
-          <motion.p {...show(0.5)} className="mt-4 text-[0.95rem] text-ink-soft">
-            100+ students • 50+ projects completed
+          <motion.div {...show(0.46)} className="mt-5">
+            <BatchCountdown />
+          </motion.div>
+          <motion.p {...show(0.5)} className="mt-3 text-[0.95rem] text-ink-soft">
+            100+ students • 50+ projects completed • 100% placement support
           </motion.p>
 
           {/* Who are you? One tap to the right page. */}
