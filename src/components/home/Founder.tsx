@@ -18,8 +18,8 @@ export function Founder({ compact = false }: { compact?: boolean }) {
       <figure className="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-[24rem]">
         <div className="polaroid relative rotate-[-2.5deg]">
           <span aria-hidden className="tape absolute -top-4 left-1/2 z-10 h-8 w-32 -translate-x-1/2 rotate-2" />
-          <div className="relative aspect-[4/5] overflow-hidden bg-panel">
-            <Image src={f.image} alt={f.name ? `${f.name}, ${f.role}` : `Founder of ${site.name}`} fill sizes="(max-width:1024px) 80vw, 24rem" loading="eager" className="object-cover" />
+          <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(165deg,#e4e9ff_0%,#b9a6ff_55%,#8a5cff_100%)]">
+            <Image src={f.imageAlt} alt={f.name ? `${f.name}, ${f.role}` : `Founder of ${site.name}`} fill sizes="(max-width:1024px) 80vw, 24rem" loading="eager" className="object-cover object-top" />
           </div>
           <figcaption className="hand absolute inset-x-0 bottom-2.5 text-center text-[1.6rem] text-[#2340c7]">{f.name ? `${f.name}, founder` : "Our founder"}</figcaption>
         </div>

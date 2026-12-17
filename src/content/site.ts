@@ -120,7 +120,9 @@ export const site = {
   founder: {
     name: "Yash Shukla" as string | null,
     role: "Founder",
-    image: "/media/team/founder.jpg",
+    /** Cut-out portraits (transparent PNG); frames put the brand gradient behind them. */
+    image: "/media/team/yash-suit.png",
+    imageAlt: "/media/team/yash-coat.png",
     bio: "Yash Shukla founded Skilastra in Dewas to bring practical technology learning and career guidance to students." as string | null,
     linkedin: "https://www.linkedin.com/in/yash-shukla24" as string | null,
   },

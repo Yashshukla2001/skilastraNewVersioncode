@@ -53,8 +53,8 @@ export default function CommunityPage() {
           <figure className="relative mx-auto w-full max-w-[20rem] lg:col-span-4">
             <div className="polaroid relative -rotate-3">
               <span aria-hidden className="tape absolute -top-4 left-1/2 z-10 h-8 w-32 -translate-x-1/2 rotate-2" />
-              <div className="relative aspect-[4/5] overflow-hidden bg-panel">
-                <Image src={f.image} alt={`${community.by}, founder of ${site.name}`} fill sizes="20rem" className="object-cover" />
+              <div className="relative aspect-[4/5] overflow-hidden bg-[linear-gradient(165deg,#e4e9ff_0%,#b9a6ff_55%,#8a5cff_100%)]">
+                <Image src={f.image} alt={`${community.by}, founder of ${site.name}`} fill sizes="20rem" className="object-cover object-top" />
               </div>
               <figcaption className="hand absolute inset-x-0 bottom-2.5 text-center text-[1.5rem] text-[#2340c7]">{community.by}</figcaption>
             </div>
