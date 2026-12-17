@@ -12,7 +12,7 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
  * name and role over a soft fade at the bottom. Only facts the team has given us are shown;
  * a bio appears once one is added in content/site.ts.
  */
-type Person = { name: string; role: string; focus: string; image: string; bio: string | null; linkedin: string | null; tag: string };
+type Person = { name: string; role: string; focus: string; image: string; photo: string; bio: string | null; linkedin: string | null; tag: string };
 
 export function LeadTeam() {
   const reduce = useReducedMotion();
@@ -46,11 +46,11 @@ export function LeadTeam() {
                 <div className="relative overflow-hidden rounded-[calc(1rem-1.5px)] bg-[#0a1030]">
                   <div className="relative aspect-[1/1.12]">
                     <Image
-                      src={m.image}
+                      src={m.photo}
                       alt={`${m.name}, ${m.role}`}
                       fill
                       sizes="(max-width:640px) 90vw, 40vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                      className="object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
                     />
                     <div aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(180deg,transparent,rgba(6,9,26,0.92))]" />
                     <span className="absolute left-4 top-4 rounded-full bg-[#04060e]/80 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.22em] text-white">{m.tag}</span>

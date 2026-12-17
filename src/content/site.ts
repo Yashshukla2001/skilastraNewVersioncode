@@ -122,6 +122,8 @@ export const site = {
     role: "Founder",
     /** Cut-out portraits (transparent PNG); frames put the brand gradient behind them. */
     image: "/media/team/yash-suit.png",
+    /** The same portrait with its original background, for the About page team cards. */
+    photo: "/media/team/yash-suit-photo.jpg",
     imageAlt: "/media/team/yash-coat.png",
     bio: "Yash Shukla founded Skilastra in Dewas to bring practical technology learning and career guidance to students." as string | null,
     linkedin: "https://www.linkedin.com/in/yash-shukla24" as string | null,
@@ -136,6 +138,8 @@ export const site = {
     role: "Co-founder",
     focus: "Leads marketing and team coordination",
     image: "/media/team/saloni-satpute.png",
+    /** The same portrait with its original background, for the About page team cards. */
+    photo: "/media/team/saloni-satpute-photo.jpg",
     bio: "Saloni Satpute is the co-founder of Skilastra and leads marketing and team coordination." as string | null,
     linkedin: "https://www.linkedin.com/in/saloni-satpute26" as string | null,
   },
