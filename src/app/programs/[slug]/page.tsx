@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowUpRight, Wifi, Award, CalendarDays, Check, CircleAlert, Clock, Languages, Layers, MapPin, PackageCheck, Signal, Timer, Users } from "lucide-react";
+import { ArrowUpRight, Award, CalendarDays, Check, CircleAlert, Clock, Languages, Layers, MapPin, PackageCheck, Signal, Timer, Users } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Accordion } from "@/components/ui/Accordion";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { ProgramCard } from "@/components/programs/ProgramCard";
 import { Curriculum } from "@/components/programs/Curriculum";
+import { Certificates } from "@/components/programs/Certificates";
 import { SectionNav } from "@/components/programs/SectionNav";
 import { Enquiry } from "@/components/enquiry/Enquiry";
 import { ContactActions } from "@/components/shell/ContactActions";
@@ -63,7 +64,6 @@ export default async function ProgramPage({ params }: Props) {
     { icon: CalendarDays, k: "Schedule", v: p.schedule },
     { icon: Users, k: "Seats left", v: `Only ${SEATS_LEFT}, book yours now` },
     { icon: MapPin, k: "Mode", v: [formatLabel[p.format], p.location].filter(Boolean).join(", ") },
-    { icon: Wifi, k: "Online", v: site.flags.onlineProgramsLive ? null : "Coming soon" },
     { icon: CalendarDays, k: p.batchStarted ? "Current cohort" : "Next cohort", v: batchLine(p) ?? "Ask us for the next start date" },
     { icon: Languages, k: "Language", v: p.language },
     { icon: Award, k: "Certificate", v: p.certificate ? "Certificate of completion" : null },
@@ -73,6 +73,7 @@ export default async function ProgramPage({ params }: Props) {
     { id: "overview", label: "Overview" },
     { id: "curriculum", label: "Curriculum" },
     { id: "projects", label: "Projects" },
+    { id: "certificates", label: "Certificates" },
     { id: "fees", label: "Fees & timings" },
     { id: "enquire", label: "Enquire" },
     { id: "faq", label: "FAQ" },
@@ -275,6 +276,8 @@ export default async function ProgramPage({ params }: Props) {
               ))}
             </ul>
           </section>
+
+          <Certificates name={p.name} />
 
           <section id="fees" className="scroll-mt-28" aria-labelledby="fees-title">
             <h2 id="fees-title" className="t-h2">
