@@ -6,7 +6,7 @@
 
 export type Who = "school" | "senior" | "college" | "graduate" | "working";
 export type Experience = "none" | "little" | "some";
-export type Goal = "start" | "web" | "interview" | "data" | "ai" | "security" | "startup" | "grow";
+export type Goal = "office" | "basics" | "start" | "web" | "interview" | "data" | "ai" | "security" | "design" | "grow" | "content" | "english";
 export type Time = "short" | "medium" | "long" | "fulltime";
 export type Budget = "b10" | "b20" | "b40" | "b60" | "any";
 
@@ -59,14 +59,18 @@ export const finderQuestions: FinderQuestion[] = [
     child: "Which of these sounds most like your child?",
     hint: "Pick the one that comes closest. You can change it later.",
     options: [
+      { value: "office", label: "Office job skills: Excel, Tally, typing, data entry", says: "looking for office job skills" },
+      { value: "basics", label: "Get comfortable with computers, MS Office and AI tools", says: "keen to learn computers and AI tools" },
       { value: "start", label: "Just start coding properly", says: "keen to start coding properly" },
       { value: "web", label: "Make websites and apps", says: "interested in making websites and apps" },
       { value: "interview", label: "Crack coding interviews and placements", says: "preparing for coding interviews" },
       { value: "data", label: "Work with data, Excel and dashboards", says: "interested in data and dashboards" },
       { value: "ai", label: "Build things with AI", says: "interested in building with AI" },
-      { value: "security", label: "Cyber security and ethical hacking", says: "interested in cyber security" },
-      { value: "startup", label: "Build an idea or a startup", says: "keen to build an idea or a startup" },
+      { value: "security", label: "Cyber security", says: "interested in cyber security" },
+      { value: "design", label: "Design apps and websites (UI/UX)", says: "interested in UI/UX design" },
       { value: "grow", label: "Marketing and growing things online", says: "interested in digital marketing" },
+      { value: "content", label: "Make videos and content", says: "interested in content creation and video" },
+      { value: "english", label: "Speak English confidently and clear interviews", says: "keen to improve English and communication" },
     ],
   },
   {
@@ -75,10 +79,9 @@ export const finderQuestions: FinderQuestion[] = [
     child: "How long can your child commit?",
     hint: "Most cohorts are about 2 hours a day, weekdays or weekends.",
     options: [
-      { value: "short", label: "A month or two", says: "a month or two" },
-      { value: "medium", label: "3 to 5 months", says: "3 to 5 months" },
-      { value: "long", label: "6 to 9 months, to go deep", says: "6 to 9 months" },
-      { value: "fulltime", label: "Full-time for 100 days, Mon to Sat", says: "full-time for 100 days" },
+      { value: "short", label: "Up to 6 months", says: "up to 6 months" },
+      { value: "medium", label: "7 to 8 months", says: "7 to 8 months" },
+      { value: "long", label: "9 to 10 months, to go deep", says: "9 to 10 months" },
     ],
   },
   {
@@ -96,14 +99,18 @@ export const finderQuestions: FinderQuestion[] = [
 
 /** How strongly each goal points at each cohort (slug → weight). */
 export const goalWeights: Record<Goal, Record<string, number>> = {
-  start: { python: 22, "c-programming": 20, "spark-innovator": 16, "web-development": 12, cpp: 10, java: 10 },
-  web: { "mern-genai": 22, "web-development": 20, "frontend-creative": 18, "python-full-stack": 16, "java-full-stack": 16, "backend-node": 14, launchpad: 14, "immersive-bootcamp": 14 },
-  interview: { dsa: 22, "java-dsa": 22, launchpad: 18, "aptitude-interview-prep": 16, cpp: 10, java: 10 },
-  data: { "data-analytics": 22, "data-science-analytics": 20, "data-science": 18, python: 8 },
-  ai: { "generative-ai": 20, "ai-ml": 20, "ai-automation": 18, "data-science": 10, "immersive-bootcamp": 8, python: 8 },
+  office: { tally: 22, "advanced-excel": 22, "ms-office": 20, "office-automation": 20, "data-entry": 18, "hindi-english-typing": 18 },
+  basics: { "computer-ai-productivity": 26, "basic-computer-applications": 24, "ai-tools": 18, "ms-office": 14, "english-communication": 8 },
+  start: { "programming-dsa-placement": 22, "full-stack": 16, "ai-agentic-ai": 10 },
+  web: { "full-stack": 26, "ui-ux-design": 12, "ai-agentic-ai": 8 },
+  interview: { "programming-dsa-placement": 26, "english-communication": 14 },
+  data: { "data-science-ml": 26, "advanced-excel": 18, "computer-ai-productivity": 8 },
+  ai: { "ai-agentic-ai": 26, "ai-tools": 16, "data-science-ml": 14 },
   security: { "cyber-security": 26 },
-  startup: { buildx: 20, "immersive-bootcamp": 10, "spark-innovator": 16, "ai-automation": 14, "mern-genai": 10, "digital-marketing": 8 },
-  grow: { "digital-marketing": 26, "ai-automation": 10 },
+  design: { "ui-ux-design": 26, "graphic-designing": 22, "content-creation": 10 },
+  grow: { "digital-marketing": 26, "digital-marketing-course": 20, "content-creation": 12 },
+  content: { "content-creation": 26, "digital-marketing": 12 },
+  english: { "english-communication": 26 },
 };
 
 export const budgetMax: Record<Budget, number | null> = { b10: 10000, b20: 20000, b40: 40000, b60: null, any: null };

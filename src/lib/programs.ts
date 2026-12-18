@@ -37,17 +37,12 @@ export const audienceLabel: Record<Audience, string> = {
 };
 
 export const categoryMeta: Record<ProgramCategory, { label: string; short: string }> = {
-  tracks: { label: "Career tracks & bootcamps", short: "Career tracks" },
-  programming: { label: "Programming languages", short: "Programming" },
-  web: { label: "Web development", short: "Web dev" },
-  dsa: { label: "Data structures & algorithms", short: "DSA" },
-  data: { label: "Data analytics & science", short: "Data" },
-  ai: { label: "AI & machine learning", short: "AI & ML" },
-  security: { label: "Cyber security", short: "Cyber security" },
-  career: { label: "Placement prep & marketing", short: "Career skills" },
-  projects: { label: "Projects & innovation", short: "Projects" },
+  tech: { label: "Technology & AI", short: "Tech & AI" },
+  creative: { label: "Design, marketing & media", short: "Creative & marketing" },
+  career: { label: "Communication & computer skills", short: "Career skills" },
+  skills: { label: "Computer & office courses", short: "Computer & office" },
 };
-export const categoryOrder: ProgramCategory[] = ["tracks", "programming", "web", "dsa", "data", "ai", "security", "career", "projects"];
+export const categoryOrder: ProgramCategory[] = ["tech", "creative", "career", "skills"];
 
 /** Rough duration in weeks, for sorting/comparison ("6 months" → 26, "100 days" → 14). */
 export function durationWeeks(d: string | null) {

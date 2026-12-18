@@ -69,7 +69,7 @@ function timeBucket(p: FinderProgram): Exclude<Time, "fulltime"> | "fulltime" | 
   if (isFullTime(p)) return "fulltime";
   const w = durationWeeks(p.duration);
   if (w == null) return null;
-  return w <= 8 ? "short" : w <= 22 ? "medium" : "long";
+  return w <= 27 ? "short" : w <= 36 ? "medium" : "long";
 }
 
 const optionLabel = (id: keyof Answers, value: string) => finderQuestions.find((q) => q.id === id)?.options.find((o) => o.value === value)?.label ?? value;
@@ -105,7 +105,7 @@ export function recommend(answers: Answers, programs: FinderProgram[], { forChil
         score += 12;
         reasons.push(forChild ? "Builds on what your child already knows" : "Builds on what you already know");
       } else if (p.level === "Beginner to intermediate") score += 8;
-      else score += p.category === "career" || p.category === "projects" ? 0 : -4;
+      else score += p.category === "tech" ? -4 : 0;
     }
 
     // Time

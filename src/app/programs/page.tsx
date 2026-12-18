@@ -57,7 +57,7 @@ export default function ProgramsPage() {
         crumbs={[{ href: "/programs", label: "Skilastra Cohorts" }]}
         intro={
           <>
-            {programs.length} cohorts, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
+            {programs.filter((p) => p.category !== "skills").length} flagship cohorts and {programs.filter((p) => p.category === "skills").length} computer &amp; office courses, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
             starting level and timetable with the team.
           </>
         }
@@ -67,17 +67,19 @@ export default function ProgramsPage() {
             <p className="hand text-[1.7rem] leading-tight text-[#2340c7]">not sure where to start?</p>
             <ul className="hand mt-3 flex flex-col gap-1.5 text-[1.3rem] leading-snug">
               <li>
-                new to coding → <Link href="/programs/python" className="underline decoration-2 underline-offset-4">Python in Practice</Link> or{" "}
-                <Link href="/programs/c-programming" className="underline decoration-2 underline-offset-4">My First Program</Link>
+                new to computers → <Link href="/programs/computer-ai-productivity" className="underline decoration-2 underline-offset-4">Computer Fundamentals</Link>
               </li>
               <li>
-                want to build websites → <Link href="/programs/mern-genai" className="underline decoration-2 underline-offset-4">Full Stack Product Studio</Link>
+                placements soon → <Link href="/programs/programming-dsa-placement" className="underline decoration-2 underline-offset-4">Programming &amp; DSA</Link>
               </li>
               <li>
-                like numbers → <Link href="/programs/data-analytics" className="underline decoration-2 underline-offset-4">The Analyst’s Desk</Link>
+                want to build apps → <Link href="/programs/full-stack" className="underline decoration-2 underline-offset-4">Full Stack</Link>
               </li>
               <li>
-                placements soon → <Link href="/programs/dsa" className="underline decoration-2 underline-offset-4">The Coding Round</Link>
+                love AI → <Link href="/programs/ai-agentic-ai" className="underline decoration-2 underline-offset-4">AI &amp; Agentic AI</Link>
+              </li>
+              <li>
+                creative side → <Link href="/programs/ui-ux-design" className="underline decoration-2 underline-offset-4">UI/UX</Link> or <Link href="/programs/content-creation" className="underline decoration-2 underline-offset-4">Content</Link>
               </li>
             </ul>
             <Link href="/cohort-finder" className="hand mt-4 block text-[1.35rem] leading-snug text-[#2340c7] underline decoration-2 underline-offset-4">

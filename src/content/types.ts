@@ -51,7 +51,7 @@ export interface Pathway {
   hue: number;
 }
 
-export type ProgramCategory = "tracks" | "programming" | "web" | "dsa" | "data" | "ai" | "security" | "career" | "projects";
+export type ProgramCategory = "tech" | "creative" | "career" | "skills";
 export type Level = "Beginner" | "Beginner to intermediate" | "Intermediate" | "Advanced";
 
 /** One block of the curriculum, in teaching order. */

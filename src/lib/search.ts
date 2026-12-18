@@ -37,8 +37,7 @@ export function cohortSearchTitle(p: Program) {
 /** Search description for a cohort page: what, where, how long, then the cohort's own line. */
 export function cohortSearchDescription(p: Program) {
   const len = lengthAdjective(p.duration);
-  // "Learn Python Programming in Dewas" reads well for a subject, not for a named track like BuildX.
-  const lead = p.category === "tracks" || p.category === "projects" ? `${p.name} (${p.short}) in ${site.location.city}` : `Learn ${p.short} in ${site.location.city}`;
+  const lead = `${p.name} in ${site.location.city}`;
   const what = p.modules.length ? ` with ${p.modules.length} modules, real projects and mentors in the room` : " with real projects and mentors in the room";
   return fitDescription(`${lead}: ${len ? `${len}, ` : "an "}in-person cohort${what}. ${p.tagline}`);
 }

@@ -49,11 +49,11 @@ const localFaqs = (programs: ReturnType<typeof visiblePrograms>) => [
   { q: "Are classes taught in Hindi or English?", a: "Both. Classes are mostly in Hinglish, with all code, notes and material in English." },
   {
     q: `Which coding classes in ${site.location.city} suit a complete beginner?`,
-    a: `${names(programs.filter((p) => p.level === "Beginner" && (p.category === "programming" || p.category === "web")))} assume no coding background. Not sure which? The cohort finder suggests one in a minute, or ask us when you visit.`,
+    a: `${names(programs.filter((p) => p.level === "Beginner" && p.category === "tech"))} assume no coding background. Not sure which? The cohort finder suggests one in a minute, or ask us when you visit.`,
   },
   {
     q: `Do you teach AI and data science in ${site.location.city}?`,
-    a: `Yes. ${names(programs.filter((p) => p.category === "ai" || p.category === "data"))} all run in person at the ${site.location.city} centre.`,
+    a: `Yes. ${names(programs.filter((p) => p.pathways.includes("ai-ml") || p.pathways.includes("generative-ai")))} all run in person at the ${site.location.city} centre.`,
   },
   {
     q: "Do cohorts include a practical internship?",
