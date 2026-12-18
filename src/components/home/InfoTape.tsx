@@ -20,7 +20,8 @@ export function InfoTape() {
   const items = [
     a ? { icon: MapPin, text: `First centre: ${site.location.city}, ${site.location.regionShort}`, href: mapsUrl(), external: true } : null,
     tel ? { icon: Phone, text: site.contact.phoneDisplay ?? "", href: tel } : null,
-    { icon: Clock, text: "Morning, evening and weekend cohorts" },
+    { icon: Clock, text: "1 hour a day: morning, evening or weekend" },
+    { icon: MapPin, text: "100% offline learning" },
     { icon: Languages, text: "Taught in Hindi and English" },
   ].filter(Boolean) as { icon: typeof MapPin; text: string; href?: string; external?: boolean }[];
 

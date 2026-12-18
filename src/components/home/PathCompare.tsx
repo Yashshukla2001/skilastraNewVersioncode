@@ -36,9 +36,9 @@ const routes: Route[] = [
 ];
 
 const ours = [
-  "Mentors in the room, in Dewas",
   "Real projects for your portfolio",
-  "Career guidance and 100% placement support",
+  "Complimentary internship & 100% placement support",
+  "100% offline: real learning happens in the room",
   "Tech, AI, marketing and startups in one place",
 ];
 

@@ -57,7 +57,7 @@ export default function ProgramsPage() {
         crumbs={[{ href: "/programs", label: "Skilastra Cohorts" }]}
         intro={
           <>
-            {programs.filter((p) => p.category !== "skills").length} flagship cohorts and {programs.filter((p) => p.category === "skills").length} computer &amp; office courses, all taught in person at {atCentres()}, each with a project in every module. {paymentPlans.line} Discuss your learning goal,
+            {programs.filter((p) => p.category !== "skills").length} flagship cohorts and {programs.filter((p) => p.category === "skills").length} computer &amp; office courses, all 100% offline at {atCentres()}, because we believe real learning happens in the room. Classes are 1 hour a day, and every one includes complimentary internship and 100% placement support. {paymentPlans.line} Discuss your learning goal,
             starting level and timetable with the team.
           </>
         }

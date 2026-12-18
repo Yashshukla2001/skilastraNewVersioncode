@@ -77,13 +77,13 @@ interface Draft {
 }
 
 const BASE_INCLUDES = [
-  "In-person classes with mentors",
+  "100% offline: in-person classes with mentors in Dewas",
   "Hands-on project in every module",
   "In-class doubt support + mentor hours",
   "Notes, practice sheets & assignments",
   "A cohort community to ask questions in",
-  "Internship opportunities through the Career Desk",
-  "100% placement support: résumé, mock interviews and referrals",
+  "Complimentary internship opportunities through the Career Desk",
+  "Complimentary 100% placement support: résumé, mock interviews and referrals",
   "Certificate of completion",
 ];
 
@@ -110,11 +110,11 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "Do you help with placements?",
-    a: "Yes, every cohort comes with 100% placement support: career counselling, résumé and LinkedIn reviews, mock interviews and referrals for suitable jobs. Your first consultation is free.",
+    a: "Yes. 100% placement support is complimentary with every cohort and course, at no extra cost: career counselling, résumé and LinkedIn reviews, mock interviews and referrals for suitable jobs.",
   },
   {
-    q: "Will I get an internship?",
-    a: "The Career Desk helps you find and apply for internships that match your cohort, and puts your best projects forward. Selection depends on your progress and on the company.",
+    q: "Are internships included?",
+    a: "Yes. Internship support is complimentary with every cohort and course: the Career Desk helps you find and apply for internships that match your skills, and puts your best projects forward. Selection depends on your progress and on the company.",
   },
   {
     q: "How do I get the certificate?",
@@ -126,7 +126,7 @@ const COMMON_FAQS: FAQ[] = [
   },
   {
     q: "Are classes online or offline?",
-    a: `All current cohorts are offline, in person at ${atCentres()}. No online launch date is confirmed. Register your interest on the Online page.`,
+    a: `Offline only. Every cohort and course runs in person at ${atCentres()}. We believe real learning and growth happen in the room: a mentor beside you, classmates to build with, and work you show face to face.`,
   },
   {
     q: "Where is the centre?",
@@ -203,7 +203,7 @@ function program(d: Draft): Program {
 }
 
 const ALL_TIMINGS = ["Weekday morning", "Weekday evening", "Weekend"];
-const SCHEDULE = "Mon–Fri · 2 hrs/day, or weekends";
+const SCHEDULE = "Mon–Fri · 1 hr/day, or weekends";
 const WEEKS_PER_MONTH = 4.33;
 
 type ModuleRow = [title: string, summary: string, topics: string[]];
@@ -220,8 +220,8 @@ function spread(months: number, rows: ModuleRow[]): CurriculumModule[] {
   });
 }
 
-/** About 10 hours a week (2 hours a day, five days). */
-const hoursFor = (months: number) => Math.round(months * WEEKS_PER_MONTH) * 10;
+/** About 5 hours a week (1 hour a day, five days). */
+const hoursFor = (months: number) => Math.round(months * WEEKS_PER_MONTH) * 5;
 
 /**
  * THE TEN FLAGSHIP COHORTS (offline, Dewas).

@@ -14,7 +14,7 @@ const lowest = Math.min(...paymentPlans.list.map((p) => p.perMonth));
 const points = [
   "Mentors in the room at our Dewas centre",
   "Real projects your child can show, not just certificates",
-  "Career guidance and 100% placement support",
+  "Complimentary internship & 100% placement support",
   `Fees from ₹${lowest.toLocaleString("en-IN")} a month`,
 ];
 

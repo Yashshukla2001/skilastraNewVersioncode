@@ -77,7 +77,7 @@ export const finderQuestions: FinderQuestion[] = [
     id: "time",
     self: "How long can you commit?",
     child: "How long can your child commit?",
-    hint: "Most cohorts are about 2 hours a day, weekdays or weekends.",
+    hint: "Classes are 1 hour a day, on weekdays or weekends.",
     options: [
       { value: "short", label: "Up to 6 months", says: "up to 6 months" },
       { value: "medium", label: "7 to 8 months", says: "7 to 8 months" },

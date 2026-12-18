@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, Clock, Signal } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, Clock, Signal } from "lucide-react";
 import type { Program } from "@/content/types";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { MediaFrame } from "@/components/media/MediaFrame";
@@ -16,6 +16,7 @@ export function ProgramCard({ program: p, className }: { program: Program; class
     { icon: Clock, label: [p.duration, p.hours ? `${p.hours}+ hrs` : null].filter(Boolean).join(", ") || "Duration on enquiry" },
     { icon: Signal, label: p.level },
     { icon: CalendarDays, label: batchLine(p) ?? "Ask for the next cohort" },
+    { icon: BriefcaseBusiness, label: "Free internship & placement support" },
   ];
   return (
     <div className={cn("relative h-full", className)}>

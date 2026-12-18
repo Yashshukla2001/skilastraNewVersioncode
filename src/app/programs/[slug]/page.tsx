@@ -102,6 +102,20 @@ export default async function ProgramPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <ul className="mt-5 grid max-w-xl gap-2 rounded-2xl border border-[#5ee0a0]/30 bg-[#5ee0a0]/[0.07] p-4 text-[0.95rem] text-chalk">
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-[0.2em] size-4 shrink-0 text-[#5ee0a0]" strokeWidth={3} aria-hidden />
+                <span>
+                  <strong className="font-semibold text-white">Complimentary internship &amp; 100% placement support</strong>, included in your fee
+                </span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Check className="mt-[0.2em] size-4 shrink-0 text-[#5ee0a0]" strokeWidth={3} aria-hidden />
+                <span>
+                  <strong className="font-semibold text-white">100% offline</strong>: we believe real learning and growth happen in the room
+                </span>
+              </li>
+            </ul>
           </>
         }
         actions={
