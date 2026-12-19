@@ -40,12 +40,12 @@ export default function CourseFinderPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <Link href="/programs" className="card group block p-7 transition-colors hover:border-white/25">
               <span className="hand block text-2xl text-[#a9c1ff]">rather browse?</span>
-              <span className="mt-1 block font-display text-2xl font-bold [font-stretch:88%]">See all {programs.length} cohorts and fees</span>
+              <span className="mt-1 block font-display text-2xl font-bold">See all {programs.length} cohorts and fees</span>
               <span className="mt-3 inline-block text-sm font-semibold text-accent group-hover:underline">Compare cohorts</span>
             </Link>
             <Link href="/parents" className="sticky-note group block -rotate-1 p-7 transition-transform hover:rotate-0">
               <span className="hand block text-2xl text-[#2340c7]">for parents</span>
-              <span className="mt-1 block font-display text-2xl font-bold leading-tight [font-stretch:88%]">Fees, timings and trust, explained for parents</span>
+              <span className="mt-1 block font-display text-2xl font-bold leading-tight">Fees, timings and trust, explained for parents</span>
               <span className="mt-3 inline-block text-sm font-semibold underline decoration-2 underline-offset-4">Read the parents page</span>
             </Link>
           </div>

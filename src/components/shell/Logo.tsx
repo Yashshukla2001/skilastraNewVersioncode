@@ -12,7 +12,7 @@ export function Logo({ className, onClick, size = 32 }: { className?: string; on
       ) : (
         <StarMark className="size-6 text-violet" />
       )}
-      <span className="font-display text-[1.2rem] font-bold tracking-[0.06em] [font-stretch:118%]">{site.wordmark}</span>
+      <span className="font-display text-[1.2rem] font-bold tracking-[0.06em]">{site.wordmark}</span>
     </Link>
   );
 }

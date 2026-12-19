@@ -21,7 +21,7 @@ function Strip({ items, dir, className, rotate }: { items: string[]; dir: 1 | -1
   const row = [...items, ...items, ...items];
   return (
     <div ref={ref} className={cn("relative -mx-[6vw] overflow-hidden py-3.5 md:py-4", className)} style={{ rotate: `${rotate}deg` }}>
-      <motion.p style={reduce ? undefined : { x, willChange: "transform" }} className="marquee flex w-max whitespace-nowrap font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-extrabold leading-none [font-stretch:80%]">
+      <motion.p style={reduce ? undefined : { x, willChange: "transform" }} className="marquee flex w-max whitespace-nowrap font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-extrabold leading-none">
         {row.map((t, i) => (
           <span key={i} className="inline-flex items-center">
             {t}

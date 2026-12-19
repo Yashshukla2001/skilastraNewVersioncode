@@ -135,7 +135,7 @@ export default function DewasPage() {
                   <svg aria-hidden viewBox="0 0 24 20" className="absolute -left-9 top-6 h-4 w-5">
                     <path d="M2 11.5 8.5 17 22 2.5" fill="none" stroke="#d9302c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
-                  <h3 className="font-display text-[1.4rem] font-bold [font-stretch:90%]">{title}</h3>
+                  <h3 className="font-display text-[1.4rem] font-bold">{title}</h3>
                   <p className="mt-1 text-ink-soft">{body}</p>
                 </li>
               ))}
@@ -213,7 +213,7 @@ export default function DewasPage() {
       <section className="shell pb-[var(--section-y)]" aria-label="Online coming soon">
         <Link href="/online" className="sticky-note group relative block -rotate-1 p-8 text-[#2b2a1f] transition-transform hover:rotate-0 md:p-10">
           <span className="hand block text-2xl text-[#2340c7]">not in {site.location.city}?</span>
-          <span className="mt-1 block font-display text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight [font-stretch:88%]">Interested in online learning? Register your interest.</span>
+          <span className="mt-1 block font-display text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-tight">Interested in online learning? Register your interest.</span>
           <span className="mt-4 inline-block font-semibold underline decoration-2 underline-offset-4">Register your interest</span>
         </Link>
       </section>

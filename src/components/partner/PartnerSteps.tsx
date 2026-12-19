@@ -74,14 +74,14 @@ function Steps({ mode }: { mode: SceneMode }) {
       <p
         aria-hidden
         className={cn(
-          "font-display font-extrabold leading-[0.85] tabular-nums transition-colors duration-500 [font-stretch:80%]",
+          "font-display font-extrabold leading-[0.85] tabular-nums transition-colors duration-500",
           phone ? "text-[clamp(5.5rem,24vw,7.5rem)]" : "text-[clamp(4.5rem,7vw,6.5rem)]",
           on ? "text-[#9db7ff]" : "text-transparent [-webkit-text-stroke:1px_rgba(157,183,255,0.4)]",
         )}
       >
         {pad(i + 1)}
       </p>
-      <h3 className={cn("mt-5 font-display font-bold leading-tight [font-stretch:90%]", phone ? "text-[clamp(1.8rem,8vw,2.2rem)]" : "text-[1.6rem]")}>
+      <h3 className={cn("mt-5 font-display font-bold leading-tight", phone ? "text-[clamp(1.8rem,8vw,2.2rem)]" : "text-[1.6rem]")}>
         <span className="sr-only">Step {i + 1}: </span>
         {s.title}
       </h3>

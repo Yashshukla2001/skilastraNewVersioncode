@@ -104,7 +104,7 @@ function Tank({ mode }: { mode: SceneMode }) {
           <span aria-hidden className="block font-display text-[0.8rem] font-semibold tracking-[0.24em] text-[#a9c1ff]">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <p className="mt-1.5 font-display text-[1.06rem] font-bold uppercase leading-tight tracking-[0.06em] text-chalk [font-stretch:80%]">
+          <p className="mt-1.5 font-display text-[1.06rem] font-bold uppercase leading-tight tracking-[0.06em] text-chalk">
             <span className="sr-only">Step {i + 1}: </span>
             {s.title}
           </p>
@@ -137,7 +137,7 @@ function Tank({ mode }: { mode: SceneMode }) {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(90%_65%_at_50%_38%,rgba(3,4,9,0.3),#030409_82%)]" />
         <div className="shell text-center">
           {/* the trailer's three cards, as a poster's teaser lines */}
-          <p className="font-display text-[clamp(1.9rem,7vw,3.4rem)] font-extrabold uppercase leading-[1.02] [font-stretch:72%]">
+          <p className="font-display text-[clamp(1.9rem,7vw,3.4rem)] font-extrabold uppercase leading-[1.02]">
             {tank.cards.map((c) => (
               <span key={c} className="tank-silver block">
                 {c}
@@ -145,7 +145,7 @@ function Tank({ mode }: { mode: SceneMode }) {
             ))}
           </p>
           <div className="mt-12">{tagline}</div>
-          <h2 id="tank-title" className="mt-3 font-display text-[clamp(2.9rem,13vw,8.5rem)] font-extrabold uppercase leading-[0.88] tracking-[0.02em] [font-stretch:76%]">
+          <h2 id="tank-title" className="mt-3 font-display text-[clamp(2.9rem,13vw,8.5rem)] font-extrabold uppercase leading-[0.88] tracking-[0.02em]">
             <span className="tank-silver [-webkit-box-decoration-break:clone] [box-decoration-break:clone]">{tank.name}</span>
           </h2>
           <LightLine />
@@ -178,7 +178,7 @@ function Tank({ mode }: { mode: SceneMode }) {
             <motion.div aria-hidden style={{ scaleY: bars }} className="absolute inset-x-0 bottom-0 z-20 h-[15%] origin-bottom bg-black" />
             <div aria-hidden className="absolute inset-0 z-30 flex flex-col items-center justify-center px-5 text-center">
               <motion.div style={{ opacity: overline }}>{tagline}</motion.div>
-              <p className={cn("mt-3 flex justify-center whitespace-nowrap font-display text-[10.5vw] font-extrabold leading-[0.9] tracking-[0.02em] [font-stretch:76%]", locked && "tank-sheen")}>
+              <p className={cn("mt-3 flex justify-center whitespace-nowrap font-display text-[10.5vw] font-extrabold leading-[0.9] tracking-[0.02em]", locked && "tank-sheen")}>
                 {TITLE.map((ch, i) => (
                   <Letter key={i} ch={ch} i={i} n={TITLE.length} p={p} />
                 ))}
@@ -222,7 +222,7 @@ function Tank({ mode }: { mode: SceneMode }) {
         <div ref={endBox} onFocus={toEnd} className="absolute inset-0 z-30 flex items-center justify-center px-6 py-6">
           <div ref={endCard} style={fit < 1 ? { scale: fit } : undefined} className="w-[min(62rem,calc(100%-11rem))] text-center">
             <motion.div style={{ opacity: overline }}>{tagline}</motion.div>
-            <p aria-hidden className={cn("mt-4 flex justify-center whitespace-nowrap font-display text-[clamp(2.8rem,min(10vw,15vh),10rem)] font-extrabold leading-[0.88] tracking-[0.02em] [font-stretch:76%] short:mt-3", locked && "tank-sheen")}>
+            <p aria-hidden className={cn("mt-4 flex justify-center whitespace-nowrap font-display text-[clamp(2.8rem,min(10vw,15vh),10rem)] font-extrabold leading-[0.88] tracking-[0.02em] short:mt-3", locked && "tank-sheen")}>
               {TITLE.map((ch, i) => (
                 <Letter key={i} ch={ch} i={i} n={TITLE.length} p={p} />
               ))}
@@ -263,7 +263,7 @@ function Card({ text, w, p }: { text: string; w: readonly [number, number, numbe
     <motion.p aria-hidden style={{ opacity, scale, willChange: "transform, opacity" }} className="absolute inset-0 z-10 grid place-items-center px-8 text-center">
       {/* a soft shadow pooled behind the words, so they stay crisp over the brightest shot */}
       <span className="absolute left-1/2 top-1/2 h-[46%] w-[min(80rem,94%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(3,4,9,0.62),transparent)]" />
-      <span className="tank-silver relative font-display text-[clamp(2.8rem,min(9vw,16vh),9rem)] font-extrabold uppercase leading-none tracking-[0.02em] [filter:drop-shadow(0_8px_30px_rgba(0,0,0,0.55))] [font-stretch:72%]">
+      <span className="tank-silver relative font-display text-[clamp(2.8rem,min(9vw,16vh),9rem)] font-extrabold uppercase leading-none tracking-[0.02em] [filter:drop-shadow(0_8px_30px_rgba(0,0,0,0.55))]">
         {text}
       </span>
     </motion.p>

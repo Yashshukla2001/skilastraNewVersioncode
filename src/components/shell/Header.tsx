@@ -274,13 +274,13 @@ export function Header() {
                       href={item.href}
                       onClick={() => setDrawer(false)}
                       aria-current={isActive(item.href) ? "page" : undefined}
-                      className="relative flex items-center gap-3 py-2.5 font-display text-[2.1rem] font-bold leading-none [font-stretch:80%]"
+                      className="relative flex items-center gap-3 py-2.5 font-display text-[2.1rem] font-bold leading-none"
                     >
                       <span className="relative">
                         {item.label}
                         {isActive(item.href) ? <PenLine className="!left-0 !right-0 !w-full" /> : null}
                       </span>
-                      {item.badge ? <span className="rounded-md border border-white/25 px-1.5 font-sans text-xs font-medium leading-5 text-ink-soft [font-stretch:100%]">{item.badge}</span> : null}
+                      {item.badge ? <span className="rounded-md border border-white/25 px-1.5 font-sans text-xs font-medium leading-5 text-ink-soft">{item.badge}</span> : null}
                     </Link>
                   </motion.li>
                 ))}

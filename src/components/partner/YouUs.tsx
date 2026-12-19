@@ -33,13 +33,13 @@ export function YouUs() {
           {/* You */}
           <div className="lg:pr-14">
             <div className="flex items-baseline justify-between border-b border-white/20 pb-4">
-              <h3 className="font-display text-[1.6rem] font-bold [font-stretch:90%]">You provide</h3>
+              <h3 className="font-display text-[1.6rem] font-bold">You provide</h3>
               <span className="text-sm text-white/45">{you.title}</span>
             </div>
             <dl>
               {you.items.map((it, i) => (
                 <motion.div key={it.title} {...build(i)} className="grid grid-cols-[minmax(0,10rem)_1fr] gap-4 border-b border-white/10 py-5">
-                  <dt className="font-display text-lg font-bold leading-snug text-chalk [font-stretch:92%]">{it.title}</dt>
+                  <dt className="font-display text-lg font-bold leading-snug text-chalk">{it.title}</dt>
                   <dd className="leading-relaxed text-chalk/60">{it.body}</dd>
                 </motion.div>
               ))}
@@ -50,7 +50,7 @@ export function YouUs() {
           {/* Skilastra */}
           <div className="lg:border-l lg:border-white/10 lg:pl-14">
             <div className="flex items-baseline justify-between border-b border-white/20 pb-4">
-              <h3 className="font-display text-[1.6rem] font-bold [font-stretch:90%]">{site.name} brings and runs</h3>
+              <h3 className="font-display text-[1.6rem] font-bold">{site.name} brings and runs</h3>
               <span className="text-sm text-white/45">Everything else</span>
             </div>
             <ol className="grid sm:grid-cols-2 sm:gap-x-10">
@@ -60,7 +60,7 @@ export function YouUs() {
                     {pad(i + 1)}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-display text-[1.08rem] font-bold leading-tight text-chalk [font-stretch:92%]">{u.title}</p>
+                    <p className="font-display text-[1.08rem] font-bold leading-tight text-chalk">{u.title}</p>
                     <p className="mt-1 text-sm leading-relaxed text-chalk/55">{u.body}</p>
                   </div>
                 </motion.li>

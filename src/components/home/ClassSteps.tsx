@@ -97,7 +97,7 @@ function StepCard({ step: s, index: i, total, progress }: { step: Step; index: n
             <span aria-hidden className={cn("hand block text-[4.5rem] font-bold leading-none", paper ? "text-[#d9302c]" : "text-[#ffe36e]")}>
               {i + 1}
             </span>
-            <h3 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.02] [font-stretch:85%]">
+            <h3 className="mt-4 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.02]">
               <span className="sr-only">Step {i + 1}: </span>
               {s.title}
             </h3>

@@ -168,7 +168,7 @@ export function Loader() {
                 <Image src={site.media.logo ?? "/media/brand/skilastra-mark.png"} alt="" width={96} height={96} className="relative size-11 sm:size-14" />
               </motion.div>
 
-              <p className="mt-[clamp(1.4rem,4vh,2.4rem)] flex whitespace-nowrap font-display text-[clamp(2.2rem,9.4vw,5.6rem)] font-extrabold leading-[0.9] tracking-[0.05em] [font-stretch:118%]">
+              <p className="mt-[clamp(1.4rem,4vh,2.4rem)] flex whitespace-nowrap font-display text-[clamp(2.2rem,9.4vw,5.6rem)] font-extrabold leading-[0.9] tracking-[0.05em]">
                 {letters.map((l, i) => (
                   <motion.span
                     key={i}

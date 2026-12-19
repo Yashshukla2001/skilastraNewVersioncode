@@ -27,12 +27,12 @@ export function CityLockup({ city, lit, still = false, className }: { city: stri
 
         <div className="flex items-center gap-[3.5cqw]">
           <Image src={site.media.logo ?? "/media/brand/skilastra-mark.png"} alt="" width={96} height={96} className="size-[13cqw] drop-shadow-[0_0_18px_rgba(91,140,255,0.55)]" />
-          <p className="font-display text-[12.5cqw] font-extrabold leading-none tracking-[0.06em] text-chalk [font-stretch:88%]">{site.wordmark}</p>
+          <p className="font-display text-[12.5cqw] font-extrabold leading-none tracking-[0.06em] text-chalk">{site.wordmark}</p>
         </div>
 
         <div className="mt-[5cqw] h-px bg-gradient-to-r from-[#5b8cff] via-[#38d6ff]/60 to-transparent" />
 
-        <p className={cn("mt-[4.5cqw] flex flex-wrap overflow-hidden font-display text-[min(8.4cqw,calc(78cqw/var(--n)))] font-extrabold uppercase leading-[1.05] tracking-[0.18em] transition-colors duration-700 [font-stretch:88%]", city ? (lit ? "text-[#bcd2ff]" : "text-chalk/85") : "text-white/30")} style={{ "--n": Math.max(letters.length, 8) } as React.CSSProperties}>
+        <p className={cn("mt-[4.5cqw] flex flex-wrap overflow-hidden font-display text-[min(8.4cqw,calc(78cqw/var(--n)))] font-extrabold uppercase leading-[1.05] tracking-[0.18em] transition-colors duration-700", city ? (lit ? "text-[#bcd2ff]" : "text-chalk/85") : "text-white/30")} style={{ "--n": Math.max(letters.length, 8) } as React.CSSProperties}>
           {letters.map((ch, i) =>
             still ? (
               <span key={`${i}-${ch}`}>{ch === " " ? "\u00a0" : ch}</span>

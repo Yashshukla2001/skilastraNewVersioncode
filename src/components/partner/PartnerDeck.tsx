@@ -81,7 +81,7 @@ function Deck({ mode }: { mode: SceneMode }) {
                 <p className="mt-5 text-sm font-semibold text-[#9db7ff]">
                   {pad(i + 1)} · {s.group}
                 </p>
-                <h3 className="mt-1.5 font-display text-[1.7rem] font-extrabold leading-tight [font-stretch:85%]">{s.title}</h3>
+                <h3 className="mt-1.5 font-display text-[1.7rem] font-extrabold leading-tight">{s.title}</h3>
                 <p className="mt-2 max-w-lg leading-relaxed text-chalk/70">{s.body}</p>
               </li>
             ))}
@@ -163,7 +163,7 @@ function Deck({ mode }: { mode: SceneMode }) {
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={active} initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -14 }} transition={{ duration: 0.4, ease }}>
                     <p className="text-sm font-semibold text-[#9db7ff]">{s.group}</p>
-                    <h3 className="mt-1.5 font-display text-[1.8rem] font-extrabold leading-[1] [font-stretch:85%]">{s.title}</h3>
+                    <h3 className="mt-1.5 font-display text-[1.8rem] font-extrabold leading-[1]">{s.title}</h3>
                     <p className="mt-3 text-[1.02rem] leading-relaxed text-chalk/70">{s.body}</p>
                   </motion.div>
                 </AnimatePresence>
@@ -182,14 +182,14 @@ function Deck({ mode }: { mode: SceneMode }) {
           <div className="col-span-5 flex h-[min(calc(100svh_-_var(--header-h)_-_4rem),42rem)] flex-col">
             {head}
             <div className="relative mt-auto">
-              <p aria-hidden className="font-display text-[clamp(6rem,11vw,10rem)] font-extrabold leading-[0.8] tabular-nums text-transparent [-webkit-text-stroke:1px_rgba(157,183,255,0.35)] [font-stretch:80%]">
+              <p aria-hidden className="font-display text-[clamp(6rem,11vw,10rem)] font-extrabold leading-[0.8] tabular-nums text-transparent [-webkit-text-stroke:1px_rgba(157,183,255,0.35)]">
                 {pad(active + 1)}
               </p>
               <div aria-hidden className="mt-6 min-h-[13rem]">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.div key={active} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.45, ease }}>
                     <p className="text-sm font-semibold text-[#9db7ff]">{s.group}</p>
-                    <h3 className="mt-2 font-display text-[clamp(2rem,3.3vw,3rem)] font-extrabold leading-[1] [font-stretch:85%]">{s.title}</h3>
+                    <h3 className="mt-2 font-display text-[clamp(2rem,3.3vw,3rem)] font-extrabold leading-[1]">{s.title}</h3>
                     <p className="mt-4 max-w-md text-lg leading-relaxed text-chalk/70">{s.body}</p>
                   </motion.div>
                 </AnimatePresence>

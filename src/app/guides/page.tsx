@@ -46,13 +46,13 @@ export default function GuidesPage() {
                   <span
                     aria-hidden
                     data-n={String(i + 1).padStart(2, "0")}
-                    className="pointer-events-none absolute -right-2 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/[0.04] [font-stretch:75%] before:content-[attr(data-n)]"
+                    className="pointer-events-none absolute -right-2 -top-6 font-display text-[7rem] font-extrabold leading-none text-white/[0.04] before:content-[attr(data-n)]"
                   />
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
                     <span className="chip !py-1">{g.topic}</span>
                     <span className="text-muted">{readMinutes(g)} min read</span>
                   </div>
-                  <h2 className={cn("mt-5 font-display font-bold leading-[1.08] text-chalk [font-stretch:88%]", i === 0 ? "text-[clamp(1.8rem,3vw,2.6rem)]" : "text-[1.55rem]")}>
+                  <h2 className={cn("mt-5 font-display font-bold leading-[1.08] text-chalk", i === 0 ? "text-[clamp(1.8rem,3vw,2.6rem)]" : "text-[1.55rem]")}>
                     <Link href={`/guides/${g.slug}`} className="after:absolute after:inset-0 after:content-['']">
                       {g.title}
                     </Link>

@@ -9,7 +9,7 @@ export default function NotFound() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-deep via-deep/85 to-deep/40" />
             <div className="shell">
         <p className="hand -rotate-2 text-2xl text-[#ffe36e]">this page doesn&apos;t exist (yet)</p>
-        <p aria-hidden className="mt-4 font-display text-[clamp(6rem,22vw,16rem)] font-extrabold leading-none tracking-tighter text-chalk [font-stretch:75%]">404</p>
+        <p aria-hidden className="mt-4 font-display text-[clamp(6rem,22vw,16rem)] font-extrabold leading-none tracking-tighter text-chalk">404</p>
         <h1 className="t-display mt-2 max-w-3xl">We couldn’t find that page.</h1>
         <p className="t-lead mt-6 max-w-xl text-ink-soft">The link may be old or mistyped. Here are some places that do exist.</p>
         <div className="mt-10 flex flex-wrap gap-3">

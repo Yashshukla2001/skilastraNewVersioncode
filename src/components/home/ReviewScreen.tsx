@@ -175,14 +175,14 @@ function Player({
               {/* lower third */}
               <AnimatePresence mode="wait">
                 <motion.div key={r.name} initial={{ x: -40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: -40, opacity: 0 }} transition={{ duration: 0.45, ease }} className="absolute bottom-28 left-4 right-4">
-                  <span className="inline-block bg-[#ffe36e] px-2.5 py-1 font-display text-lg font-extrabold leading-none text-[#0e1430] [font-stretch:85%]">{r.name}</span>
+                  <span className="inline-block bg-[#ffe36e] px-2.5 py-1 font-display text-lg font-extrabold leading-none text-[#0e1430]">{r.name}</span>
                   <span className="block w-fit bg-[#0e1430]/85 px-2.5 py-1 text-xs text-white">{[r.context, cohort?.name].filter(Boolean).join(" · ")}</span>
                 </motion.div>
               </AnimatePresence>
 
               {/* captions */}
               {r.quote ? (
-              <p aria-hidden className="absolute inset-x-4 bottom-6 text-center font-display text-[1.45rem] font-extrabold leading-tight text-white [font-stretch:85%] [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
+              <p aria-hidden className="absolute inset-x-4 bottom-6 text-center font-display text-[1.45rem] font-extrabold leading-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.7)]">
                 {reduce
                   ? r.quote
                   : words.slice(start, start + CHUNK).map((word, k) => (

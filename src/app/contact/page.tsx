@@ -10,7 +10,7 @@ import { mailUrl, telUrl, whatsappUrl } from "@/lib/contact";
 import { MediaFrame } from "@/components/media/MediaFrame";
 import { AddressNote } from "@/components/shell/AddressNote";
 import { photos, videos } from "@/content/stock";
-import { missionLabel, visiblePrograms } from "@/lib/programs";
+import { visiblePrograms } from "@/lib/programs";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -67,7 +67,7 @@ export default async function ContactPage({ searchParams }: Props) {
                       <span className="text-muted">{c.icon}</span>
                       <span className="text-lg text-muted">{c.label}</span>
                     </span>
-                    <span className="font-display text-[clamp(1.6rem,3.6vw,2.8rem)] font-bold [font-stretch:85%] group-hover:underline group-hover:decoration-[#ffe36e] group-hover:decoration-4 group-hover:underline-offset-8">
+                    <span className="font-display text-[clamp(1.6rem,3.6vw,2.8rem)] font-bold group-hover:underline group-hover:decoration-[#ffe36e] group-hover:decoration-4 group-hover:underline-offset-8">
                       {c.value}
                     </span>
                   </a>
@@ -106,8 +106,8 @@ export default async function ContactPage({ searchParams }: Props) {
             <ul className="mt-3 flex flex-wrap gap-2">
               {programs.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/programs/${p.slug}#enquire`} className="chip !py-1.5 hover:border-white/40">
-                    {missionLabel(p)}
+                  <Link href={`/programs/${p.slug}#enquire`} className="chip max-w-full !whitespace-normal !py-1.5 hover:border-white/40">
+                    {p.name}
                   </Link>
                 </li>
               ))}

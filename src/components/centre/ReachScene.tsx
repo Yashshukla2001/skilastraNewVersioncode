@@ -202,7 +202,7 @@ function Picture({ p, phone = false }: { p: MotionValue<number>; phone?: boolean
         <span className="absolute left-0 top-0 aspect-square w-[min(12rem,30vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(143,162,255,0.4),transparent)]" />
         <span className="absolute left-0 top-0 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_5px_rgba(143,162,255,0.35)]" />
         <span className="absolute left-4 top-0 -translate-y-1/2 whitespace-nowrap rounded-md bg-[#0b1030]/85 px-2 py-1">
-          <span className="block font-display text-[clamp(0.95rem,2vw,1.3rem)] font-bold leading-none [font-stretch:90%]">{R.home.name}</span>
+          <span className="block font-display text-[clamp(0.95rem,2vw,1.3rem)] font-bold leading-none">{R.home.name}</span>
           <span className="mt-1 block text-[0.68rem] leading-none text-ink-soft sm:text-xs">{R.home.sub}</span>
         </span>
       </div>
@@ -281,7 +281,7 @@ function RailItem({ p, i, name, line }: { p: MotionValue<number>; i: number; nam
         <motion.span style={{ scaleY: fill }} className="absolute inset-0 origin-top bg-[#ffe36e]" />
       </span>
       <div>
-        <p className="font-display text-[1.15rem] font-bold [font-stretch:90%]">
+        <p className="font-display text-[1.15rem] font-bold">
           <span aria-hidden className="mr-2 text-[#ffe36e]">
             {String(i + 1).padStart(2, "0")}
           </span>

@@ -258,7 +258,7 @@ export default async function ProgramPage({ params }: Props) {
               {p.projects.map((x, i) => (
                 <li key={x.title}>
                   <div className={i % 2 ? "sticky-note h-full rotate-1 p-6 text-[#2b2a1f]" : "sticky-note h-full -rotate-1 p-6 text-[#2b2a1f]"}>
-                    <h3 className="font-display text-xl font-bold [font-stretch:90%]">{x.title}</h3>
+                    <h3 className="font-display text-xl font-bold">{x.title}</h3>
                     <p className="mt-1 text-[#4a4632]">{x.summary}</p>
                   </div>
                 </li>

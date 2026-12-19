@@ -52,7 +52,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
             );
           case "h2":
             return (
-              <h2 key={i} id={b.id} className="mt-8 scroll-mt-28 font-display text-[clamp(1.6rem,2.5vw,2.1rem)] font-bold leading-[1.1] text-chalk [font-stretch:88%]">
+              <h2 key={i} id={b.id} className="mt-8 scroll-mt-28 font-display text-[clamp(1.6rem,2.5vw,2.1rem)] font-bold leading-[1.1] text-chalk">
                 {b.text}
               </h2>
             );
@@ -71,7 +71,7 @@ export function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
               <ol key={i} className="flex flex-col gap-6">
                 {b.items.map((s, n) => (
                   <li key={s.title} className="grid grid-cols-[2.6rem_minmax(0,1fr)] gap-x-3">
-                    <span aria-hidden className="font-display text-[2rem] font-extrabold leading-[1.05] text-[#ffe36e] [font-stretch:78%]">
+                    <span aria-hidden className="font-display text-[2rem] font-extrabold leading-[1.05] text-[#ffe36e]">
                       {String(n + 1).padStart(2, "0")}
                     </span>
                     <div>

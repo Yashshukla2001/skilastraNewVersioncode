@@ -55,7 +55,7 @@ export default function OnlinePage() {
         <div className="shell grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="paper torn-top sheet-shadow rounded-b-xl lg:col-span-7 lg:-rotate-[0.8deg]">
             <div className="paper-body pb-10 pt-12">
-              <h2 id="plans-title" className="font-display text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[var(--rule)] [font-stretch:82%] md:leading-[calc(var(--rule)*2)]">
+              <h2 id="plans-title" className="font-display text-[clamp(2rem,4vw,3rem)] font-extrabold leading-[var(--rule)] md:leading-[calc(var(--rule)*2)]">
                 The plan so far
               </h2>
               <ul className="mt-4">

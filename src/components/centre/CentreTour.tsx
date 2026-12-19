@@ -59,11 +59,11 @@ export function CentreTour() {
 
       {day.length ? (
         <div className="shell mt-[clamp(3.5rem,7vw,6rem)]">
-          <h3 className="font-display text-[1.6rem] font-bold [font-stretch:90%]">A typical day at the centre</h3>
+          <h3 className="font-display text-[1.6rem] font-bold">A typical day at the centre</h3>
           <ol className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
             {day.map((d) => (
               <li key={d.time + d.what} className="bg-night p-5">
-                <p className="font-display text-[1.8rem] font-extrabold leading-none text-[#ffe36e] [font-stretch:80%]">{d.time}</p>
+                <p className="font-display text-[1.8rem] font-extrabold leading-none text-[#ffe36e]">{d.time}</p>
                 <p className="mt-2 text-chalk/90">{d.what}</p>
               </li>
             ))}
@@ -72,7 +72,7 @@ export function CentreTour() {
       ) : null}
 
       <div className="shell flex flex-col gap-5 pb-[var(--section-y)] pt-[clamp(3rem,6vw,5rem)] sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] font-bold leading-tight [font-stretch:90%]">That&apos;s the tour. The rest is better in person.</p>
+        <p className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] font-bold leading-tight">That&apos;s the tour. The rest is better in person.</p>
         <div className="flex flex-wrap gap-3">
           <a href="#visit" className="btn btn-primary">
             Plan a visit
@@ -100,7 +100,7 @@ function TourPath({ stops }: { stops: TourStop[] }) {
               <span aria-hidden>{pad(i + 1)} · </span>
               {s.name}
             </p>
-            <h3 className="mt-2 font-display text-[clamp(1.6rem,4.4vw,2.2rem)] font-bold leading-tight [font-stretch:88%]">{s.title}</h3>
+            <h3 className="mt-2 font-display text-[clamp(1.6rem,4.4vw,2.2rem)] font-bold leading-tight">{s.title}</h3>
             <p className="mt-2 max-w-2xl text-chalk/85">{s.caption}</p>
             <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 md:aspect-[16/9]">
               <MediaFrame seed={`tour-${i}`} src={s.photo} video={s.video ?? null} alt={s.alt} className="absolute inset-0" sizes="(min-width: 768px) 88vw, 100vw" />
@@ -136,7 +136,7 @@ function PinnedTour({ stops, phone }: { stops: TourStop[]; phone: boolean }) {
               <Shot key={s.photo} s={s} i={i} n={n} p={p} />
             ))}
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(7,10,24,0.92),rgba(7,10,24,0.35)_42%,transparent_68%)]" />
-            <div aria-hidden className="absolute left-[clamp(1.25rem,3vw,2.5rem)] top-5 flex items-baseline gap-2 font-display font-extrabold text-white [font-stretch:75%]">
+            <div aria-hidden className="absolute left-[clamp(1.25rem,3vw,2.5rem)] top-5 flex items-baseline gap-2 font-display font-extrabold text-white">
               <motion.span key={active} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.45, ease }} className="text-[clamp(2.4rem,4vw,3.4rem)] leading-none">
                 {pad(active + 1)}
               </motion.span>
@@ -206,7 +206,7 @@ function Caption({ s, i, n, p, current, phone }: { s: TourStop; i: number; n: nu
         <span className="sr-only">Stop {i + 1}: </span>
         {s.name}
       </p>
-      <h3 className={cn("mt-2 font-display font-extrabold leading-[0.95] text-white [font-stretch:84%]", phone ? "text-[clamp(1.7rem,7.4vw,2.2rem)]" : "text-[clamp(1.9rem,3.4vw,3.2rem)]")}>{s.title}</h3>
+      <h3 className={cn("mt-2 font-display font-extrabold leading-[0.95] text-white", phone ? "text-[clamp(1.7rem,7.4vw,2.2rem)]" : "text-[clamp(1.9rem,3.4vw,3.2rem)]")}>{s.title}</h3>
       <p className={cn("mt-3 max-w-2xl text-white/85", phone ? "text-[0.95rem] leading-snug" : "short:text-[0.95rem]")}>{s.caption}</p>
     </motion.li>
   );

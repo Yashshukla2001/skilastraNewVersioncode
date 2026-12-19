@@ -23,7 +23,7 @@ export function TopicCards() {
         >
           <span aria-hidden className="pushpin absolute -top-2 left-1/2 z-10 -translate-x-1/2" />
           <article className="index-card h-full rounded-sm px-5 pb-6 pt-4">
-            <h3 className="font-display text-[1.3rem] font-bold leading-[1.15] [font-stretch:90%]">{t.title}</h3>
+            <h3 className="font-display text-[1.3rem] font-bold leading-[1.15]">{t.title}</h3>
             <p className="mt-5 text-[0.98rem] leading-[1.6rem] text-[#3a4155]">{t.body}</p>
           </article>
         </motion.li>

@@ -75,7 +75,7 @@ export default function InstitutionsPage() {
         <div className="shell">
           <div className="paper torn-top sheet-shadow rounded-b-xl md:rotate-[0.4deg]">
             <div className="paper-body pb-10 pt-12">
-              <h2 id="who-title" className="font-display text-[1.6rem] font-bold leading-[var(--rule)] [font-stretch:88%] md:leading-[calc(var(--rule)*2)]">
+              <h2 id="who-title" className="font-display text-[1.6rem] font-bold leading-[var(--rule)] md:leading-[calc(var(--rule)*2)]">
                 For institutions ready to put technology into practice
               </h2>
               <ul className="mt-2 grid gap-x-12 md:grid-cols-2">
@@ -93,7 +93,7 @@ export default function InstitutionsPage() {
       <section aria-labelledby="talks-band" className="shell pt-[var(--section-y)]">
         <Link href="/talks" className="chalkboard board-frame group relative block overflow-hidden rounded-xl px-8 py-12 md:px-14">
           <p className="chalk chalk-yellow text-[1.6rem]">new: talks by Yash Shukla</p>
-          <h2 id="talks-band" className="mt-2 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-none text-[#f3f1e8] [font-stretch:82%]">
+          <h2 id="talks-band" className="mt-2 max-w-3xl font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-none text-[#f3f1e8]">
             Give students a clearer view of the work ahead.
           </h2>
           <p className="mt-4 max-w-2xl text-[#e6e3d6]/85">Tech careers, options after 10th and 12th, Yash&apos;s journey, motivation talks and tech seminars, at your school or college.</p>

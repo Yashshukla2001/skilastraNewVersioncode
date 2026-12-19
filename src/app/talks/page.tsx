@@ -30,7 +30,7 @@ export default function TalksPage() {
       <section aria-labelledby="topics-title" className="chalkboard relative pb-[var(--section-y)] pt-8">
         <div className="shell">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="topics-title" className="font-display text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-none text-[#f3f1e8] [font-stretch:82%]">
+            <h2 id="topics-title" className="font-display text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-none text-[#f3f1e8]">
               Talks you can book
             </h2>
             <p className="chalk chalk-yellow text-[1.5rem]">pick one, or mix two together</p>

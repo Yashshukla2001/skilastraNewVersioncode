@@ -81,7 +81,7 @@ export function FirstMonth() {
         {/* a giant outlined day count behind the headline, counting with the playhead */}
         <motion.p
           aria-hidden
-          className="pointer-events-none absolute -top-[0.06em] right-[var(--gutter)] -z-10 select-none font-display text-[clamp(9rem,24vw,23rem)] font-extrabold leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_rgba(169,193,255,0.17)] [font-stretch:80%] max-md:hidden"
+          className="pointer-events-none absolute -top-[0.06em] right-[var(--gutter)] -z-10 select-none font-display text-[clamp(9rem,24vw,23rem)] font-extrabold leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_rgba(169,193,255,0.17)] max-md:hidden"
         >
           {day}
         </motion.p>
@@ -89,7 +89,7 @@ export function FirstMonth() {
           <span aria-hidden className="h-px w-10 shrink-0 bg-gradient-to-r from-[#a9c1ff] to-transparent" />
           {fm.kicker}
         </p>
-        <h2 id="month-title" className="mt-5 font-display text-[clamp(2.7rem,6.2vw,6.3rem)] font-extrabold leading-[0.95] [font-stretch:80%]">
+        <h2 id="month-title" className="mt-5 font-display text-[clamp(2.7rem,6.2vw,6.3rem)] font-extrabold leading-[0.95]">
           <span className="block">{fm.title[0]}</span>
           <span className="block overflow-hidden pb-[0.1em]">
             <motion.span
@@ -176,7 +176,7 @@ export function FirstMonth() {
             />
             <div className="relative rounded-[1.55rem] border border-white/10 bg-[#0a0e22] p-7 md:p-9">
               <p className="text-[0.95rem] font-semibold text-[#a9c1ff]">{fm.offer.kicker}</p>
-              <h3 className="mt-3 font-display text-[clamp(1.9rem,3.1vw,2.8rem)] font-extrabold leading-[1] [font-stretch:85%]">{fm.offer.title}</h3>
+              <h3 className="mt-3 font-display text-[clamp(1.9rem,3.1vw,2.8rem)] font-extrabold leading-[1]">{fm.offer.title}</h3>
               <p className="mt-4 text-[1.05rem] leading-relaxed text-chalk/85">{fm.offer.body}</p>
               <p className="mt-3 text-[0.95rem] text-ink-soft">{fm.offer.price}</p>
               <div className="mt-7 flex flex-wrap gap-3">

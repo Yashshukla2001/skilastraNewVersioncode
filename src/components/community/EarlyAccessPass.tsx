@@ -51,7 +51,7 @@ export function EarlyAccessPass() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-white/80">Member pass</p>
-              <p className="mt-1 font-display text-[1.7rem] font-extrabold leading-none [font-stretch:85%]">{community.name}</p>
+              <p className="mt-1 font-display text-[1.7rem] font-extrabold leading-none">{community.name}</p>
             </div>
             <Image src={site.media.logo ?? "/media/brand/skilastra-mark.png"} alt="" width={44} height={44} className="size-11 drop-shadow" />
           </div>

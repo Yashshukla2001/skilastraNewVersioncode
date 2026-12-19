@@ -137,7 +137,7 @@ export default function ParentsPage() {
             <dl className="paper-body grid gap-x-14 pb-10 pt-14 md:grid-cols-2">
               {first.map((f, i) => (
                 <div key={f.q} className="relative border-b border-dashed border-[#cfdaf2] py-6 last:border-0 md:[&:nth-last-child(2)]:border-0">
-                  <span aria-hidden className="absolute -left-12 top-6 hidden font-display text-[1.6rem] font-extrabold text-[#d9302c]/70 [font-stretch:75%] md:block">
+                  <span aria-hidden className="absolute -left-12 top-6 hidden font-display text-[1.6rem] font-extrabold text-[#d9302c]/70 md:block">
                     {i + 1}
                   </span>
                   <dt className="hand text-[1.65rem] leading-tight text-[#d9302c]">{f.q}</dt>
@@ -187,7 +187,7 @@ export default function ParentsPage() {
                   </span>
                 ))}
               </span>
-              <span className="mt-6 block font-display text-[1.9rem] font-bold leading-tight [font-stretch:88%]">Find out in a minute</span>
+              <span className="mt-6 block font-display text-[1.9rem] font-bold leading-tight">Find out in a minute</span>
               <span className="mt-2 block text-chalk/80">Answer five quick questions for your child and get a suggestion, with the reasons.</span>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold text-accent group-hover:underline">Find Your Cohort</span>
             </Link>
@@ -213,7 +213,7 @@ export default function ParentsPage() {
                     <Icon className="size-6" />
                   </span>
                   <div>
-                    <h3 className="font-display text-[1.35rem] font-bold leading-tight [font-stretch:90%]">{t.title}</h3>
+                    <h3 className="font-display text-[1.35rem] font-bold leading-tight">{t.title}</h3>
                     <p className="mt-2 leading-relaxed text-chalk/85">{t.body}</p>
                   </div>
                 </li>
@@ -313,7 +313,7 @@ export default function ParentsPage() {
 function CourseCard({ title, list, more }: { title: string; list: { slug: string; name: string; meta: string }[]; more?: { href: string; label: string } }) {
   return (
     <div className="index-card h-full rounded-sm px-6 pb-6 pt-3">
-      <h3 className="flex h-10 items-center font-display text-[1.25rem] font-bold leading-tight [font-stretch:88%]">{title}</h3>
+      <h3 className="flex h-10 items-center font-display text-[1.25rem] font-bold leading-tight">{title}</h3>
       <ul className="mt-[1.6rem]">
         {list.map((p) => (
           <li key={p.slug}>

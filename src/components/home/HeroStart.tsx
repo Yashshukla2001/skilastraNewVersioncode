@@ -49,7 +49,7 @@ export function HeroStart() {
             </span>
           </motion.p>
 
-          <motion.h1 {...show(0.1)} id="hero-title" className="mt-5 font-display text-[clamp(2.7rem,min(5.4vw,9vh),5.6rem)] font-extrabold leading-[0.95] [font-stretch:80%]">
+          <motion.h1 {...show(0.1)} id="hero-title" className="mt-5 font-display text-[clamp(2.7rem,min(5.4vw,9vh),5.6rem)] font-extrabold leading-[0.95]">
             India’s First Tech,
             <span className="mt-1 block bg-[linear-gradient(90deg,#8fb0ff,#b79bff_60%,#e59bff)] bg-clip-text text-transparent">AI &amp; Career Ecosystem</span>
           </motion.h1>

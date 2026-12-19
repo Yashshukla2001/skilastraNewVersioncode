@@ -34,7 +34,7 @@ export function PartnerBand() {
 
       <div className="shell relative grid items-center gap-12 py-[clamp(4.5rem,9vw,7.5rem)] lg:grid-cols-12">
         <div className="min-w-0 lg:order-2 lg:col-span-6">
-          <p className="font-display text-lg font-semibold text-[#9db7ff] [font-stretch:92%]">City partnerships</p>
+          <p className="font-display text-lg font-semibold text-[#9db7ff]">City partnerships</p>
           <h2 id="partner-band-title" className="t-display mt-2">
             Build your city&apos;s {site.name} centre.
           </h2>

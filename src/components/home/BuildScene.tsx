@@ -306,7 +306,7 @@ function Preview({ p, phone }: { p: MotionValue<number>; phone: boolean }) {
           <div className={cn("relative flex flex-col", phone ? "gap-1.5" : "gap-2")}>
             <Part p={p} draw={0.1} fill={CARD_AT}>
               <div className="flex items-center justify-between px-1 pb-1 pt-0.5">
-                <span className="font-display text-[1.05rem] font-bold [font-stretch:90%]">{B.app.title}</span>
+                <span className="font-display text-[1.05rem] font-bold">{B.app.title}</span>
                 <span className="rounded-full border border-white/20 px-2 py-0.5 text-xs text-ink-soft">{B.app.chip}</span>
               </div>
             </Part>
@@ -354,7 +354,7 @@ function RailItem({ p, i, name, line }: { p: MotionValue<number>; i: number; nam
         <motion.span style={{ scaleY: fill }} className="absolute inset-0 origin-top bg-[#ffe36e]" />
       </span>
       <div>
-        <p className="font-display text-[1.15rem] font-bold [font-stretch:90%]">
+        <p className="font-display text-[1.15rem] font-bold">
           <span aria-hidden className="mr-2 text-[#ffe36e]">
             {String(i + 1).padStart(2, "0")}
           </span>

@@ -45,12 +45,12 @@ export default function DsaSheetPage() {
         aside={
           <div className="index-card relative mx-auto max-w-sm -rotate-2 rounded-sm px-7 pb-7 pt-3 lg:mr-0">
             <span aria-hidden className="tape absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 rotate-2" />
-            <p className="flex h-10 items-center font-display text-lg font-bold [font-stretch:88%]">What&apos;s in the sheet</p>
+            <p className="flex h-10 items-center font-display text-lg font-bold">What&apos;s in the sheet</p>
             <dl className="mt-[1.6rem] grid grid-cols-2 gap-x-6">
               {facts.map(([n, l]) => (
                 <div key={l} className="py-[0.8rem]">
                   <dt className="sr-only">{l}</dt>
-                  <dd className="font-display text-[2.4rem] font-extrabold leading-none text-[#2340c7] [font-stretch:78%]">{n}</dd>
+                  <dd className="font-display text-[2.4rem] font-extrabold leading-none text-[#2340c7]">{n}</dd>
                   <dd className="mt-1 text-sm text-[#3d4560]">{l}</dd>
                 </div>
               ))}

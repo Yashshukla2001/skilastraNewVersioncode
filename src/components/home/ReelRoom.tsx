@@ -89,7 +89,7 @@ function Reels({ mode }: { mode: SceneMode }) {
               <span className="flex items-center gap-2 font-display text-sm font-bold text-[#ff8fb3]">
                 <Icon aria-hidden className="size-4" /> {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="mt-2 block font-display text-lg font-bold leading-tight [font-stretch:90%]">{s.title}</span>
+              <span className="mt-2 block font-display text-lg font-bold leading-tight">{s.title}</span>
               <span className="mt-1 block text-sm leading-snug text-muted">{s.body}</span>
             </li>
           );
@@ -156,7 +156,7 @@ function Reels({ mode }: { mode: SceneMode }) {
         <AnimatePresence mode="wait">
           <motion.div key={current.caption} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.3, ease }}>
             <span className="rounded-full bg-[#ff8fb3]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#ff8fb3]">{current.topic}</span>
-            <p className="mt-2 font-display text-xl font-bold leading-tight [font-stretch:90%]">{current.caption}</p>
+            <p className="mt-2 font-display text-xl font-bold leading-tight">{current.caption}</p>
             <p className="mt-1 text-xs text-muted">{current.builder ? `by ${current.builder}` : ""}</p>
             {current.full ? (
               <button type="button" onClick={() => setWatching(current)} className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-bold text-[#0e1430] hover:bg-[#ffe36e]">
@@ -182,7 +182,7 @@ function Reels({ mode }: { mode: SceneMode }) {
             <motion.p
               aria-hidden
               style={{ x: wordX }}
-              className="pointer-events-none absolute -bottom-[2%] left-0 whitespace-nowrap font-display text-[30vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,143,179,0.12)] [font-stretch:75%]"
+              className="pointer-events-none absolute -bottom-[2%] left-0 whitespace-nowrap font-display text-[30vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,143,179,0.12)]"
             >
               ON CAMERA · ON CAMERA ·
             </motion.p>
@@ -225,7 +225,7 @@ function Reels({ mode }: { mode: SceneMode }) {
         <motion.p
           aria-hidden
           style={{ x: wordX }}
-          className="pointer-events-none absolute -bottom-[3%] left-0 whitespace-nowrap font-display text-[16vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,143,179,0.1)] [font-stretch:75%]"
+          className="pointer-events-none absolute -bottom-[3%] left-0 whitespace-nowrap font-display text-[16vw] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,143,179,0.1)]"
         >
           ON CAMERA · ON CAMERA ·
         </motion.p>

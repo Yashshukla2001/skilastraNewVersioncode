@@ -144,7 +144,7 @@ function Board({ mode }: { mode: SceneMode }) {
     return (
       <section ref={ref} aria-labelledby="map-title" className="chalkboard relative pt-20">
         <div className="shell">
-          <h2 id="map-title" className="font-display text-[clamp(2.2rem,9vw,3rem)] font-extrabold leading-none text-[#f3f1e8] [font-stretch:82%]">
+          <h2 id="map-title" className="font-display text-[clamp(2.2rem,9vw,3rem)] font-extrabold leading-none text-[#f3f1e8]">
             Where can tech take you?
           </h2>
           <p className="chalk mt-2 text-[1.4rem] text-[#e6e3d6]/80">more places than most students are told</p>
@@ -179,7 +179,7 @@ function Board({ mode }: { mode: SceneMode }) {
         <div className={cn("shell", animate && "flex h-full flex-col justify-center py-[clamp(1rem,4vh,2.5rem)]")}>
           <h2
             id="map-title"
-            className="shrink-0 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-none text-[#f3f1e8] [font-stretch:82%] short:text-[clamp(2rem,3.8vw,3.3rem)]"
+            className="shrink-0 font-display text-[clamp(2.2rem,4.6vw,4rem)] font-extrabold leading-none text-[#f3f1e8] short:text-[clamp(2rem,3.8vw,3.3rem)]"
           >
             Where can tech take you?
           </h2>

@@ -194,7 +194,7 @@ export function CourseFinder({ programs }: { programs: FinderProgram[] }) {
                       <h2
                         ref={land}
                         tabIndex={-1}
-                        className="mt-1 font-display text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.02] outline-none [font-stretch:82%]"
+                        className="mt-1 font-display text-[clamp(2rem,4vw,3.1rem)] font-extrabold leading-[1.02] outline-none"
                       >
                         {forChild ? q.child : q.self}
                       </h2>
@@ -414,7 +414,7 @@ function Result({
         <h2
           ref={headingRef}
           tabIndex={-1}
-          className="mt-1 max-w-[16ch] font-display text-[clamp(2.4rem,5vw,4rem)] font-extrabold leading-[0.95] outline-none [font-stretch:80%]"
+          className="mt-1 max-w-[16ch] font-display text-[clamp(2.4rem,5vw,4rem)] font-extrabold leading-[0.95] outline-none"
         >
           {p.name}
         </h2>
@@ -448,7 +448,7 @@ function Result({
 
       {top.reasons.length ? (
         <>
-          <h3 className="mt-7 font-display text-xl font-bold [font-stretch:90%]">Why this one</h3>
+          <h3 className="mt-7 font-display text-xl font-bold">Why this one</h3>
           <ul className="mt-3 flex flex-col gap-2.5">
             {top.reasons.map((r) => (
               <li key={r} className="flex items-start gap-3 text-[#161b2e]">
@@ -487,7 +487,7 @@ function Result({
 
       {rest.length ? (
         <div className="mt-12">
-          <h3 className="font-display text-xl font-bold [font-stretch:90%]">Also worth a look</h3>
+          <h3 className="font-display text-xl font-bold">Also worth a look</h3>
           <div className="mt-5 grid gap-6 sm:grid-cols-2">
             {rest.map((m, i) => (
               <Link
@@ -495,7 +495,7 @@ function Result({
                 href={`/programs/${m.program.slug}`}
                 className={cn("index-card group block rounded-sm px-5 pb-5 pt-3 transition-transform hover:rotate-0", i === 0 ? "-rotate-1" : "rotate-1")}
               >
-                <p className="flex h-10 items-center font-display text-lg font-bold leading-tight [font-stretch:88%]">{m.program.name}</p>
+                <p className="flex h-10 items-center font-display text-lg font-bold leading-tight">{m.program.name}</p>
                 <p className="mt-2 text-sm leading-[1.6rem] text-[#3d4560]">{[m.program.duration, m.program.fee].filter(Boolean).join(" · ")}</p>
                 {m.reasons[0] ? <p className="text-sm leading-[1.6rem] text-[#3d4560]">{m.reasons[0]}</p> : null}
                 {!m.fits ? <p className="text-sm leading-[1.6rem] text-[#b45309]">Usually taken a bit later. Ask us if it fits.</p> : null}

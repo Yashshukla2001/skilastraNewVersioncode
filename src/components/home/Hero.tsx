@@ -135,7 +135,7 @@ function HeroScene({ mode }: { mode: SceneMode }) {
           LEARNING. PROJECTS. PEOPLE. OPPORTUNITIES.
         </span>
       </motion.p>
-      <h2 id="scene-title" className="mt-5 font-display text-[clamp(2.8rem,min(5.7vw,9.5vh),5.9rem)] font-extrabold leading-[0.94] [font-stretch:80%] [@media(max-height:820px)]:mt-3">
+      <h2 id="scene-title" className="mt-5 font-display text-[clamp(2.8rem,min(5.7vw,9.5vh),5.9rem)] font-extrabold leading-[0.94] [@media(max-height:820px)]:mt-3">
         <span className="sr-only">
           Your skills need somewhere to go. {site.name} is India’s first tech, AI and career ecosystem, starting in {site.location.city}.
         </span>

@@ -1,6 +1,5 @@
 import { BatchPopup } from "@/components/shell/BatchPopup";
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/anek-latin/wdth.css";
 import "@fontsource-variable/anek-devanagari/wdth.css";
 import "@fontsource/kalam/400.css";
 import "@fontsource/kalam/700.css";

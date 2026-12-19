@@ -39,7 +39,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
         <motion.div ref={ref} style={reduce ? undefined : { rotate, y, willChange: "transform" }} className="paper torn-top sheet-shadow origin-top-left rounded-b-lg">
           <div className="paper-body pb-16 pt-16">
             <div className="relative">
-              <h2 id="fees-title" className="font-display text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[var(--rule)] [font-stretch:80%] md:leading-[calc(var(--rule)*2)]">
+              <h2 id="fees-title" className="font-display text-[clamp(2.3rem,5vw,3.8rem)] font-extrabold leading-[var(--rule)] md:leading-[calc(var(--rule)*2)]">
                 Choose your cohort
               </h2>
               <p className="hand on-rule text-[1.35rem] text-[#2340c7]">{paymentPlans.short}</p>
@@ -71,7 +71,7 @@ export function FeeSheet({ programs, dsa }: { programs: Program[]; dsa?: { count
             <div className="mt-8 grid gap-x-16 gap-y-8 lg:grid-cols-2">
               {groups.map((g) => (
                 <div key={g.c}>
-                  <h3 className="flex h-16 items-end pb-2 font-display text-[1.45rem] font-bold [font-stretch:90%]">{categoryMeta[g.c].label}</h3>
+                  <h3 className="flex h-16 items-end pb-2 font-display text-[1.45rem] font-bold">{categoryMeta[g.c].label}</h3>
                   <ul>
                     {g.list.map((x) => (
                       <li key={x.slug} className="relative">

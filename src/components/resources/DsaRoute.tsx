@@ -147,7 +147,7 @@ function Route({ mode }: { mode: SceneMode }) {
                   Stop {String(i + 1).padStart(2, "0")}
                   {frac === 1 ? <span className="rounded-full bg-[#ffe36e] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[#0e1430]">done</span> : null}
                 </span>
-                <span className={cn("mt-2 block font-display font-bold leading-tight [font-stretch:88%] group-hover:text-white", phone ? "text-lg" : "text-xl")}>{t.title}</span>
+                <span className={cn("mt-2 block font-display font-bold leading-tight group-hover:text-white", phone ? "text-lg" : "text-xl")}>{t.title}</span>
                 <span className={cn("mt-1 block text-muted", phone ? "text-[0.82rem] leading-snug" : "text-sm")}>{t.goal}</span>
                 <span className="mt-3 block text-xs text-ink-soft">
                   {t.problems.length} problems · {must} must-do

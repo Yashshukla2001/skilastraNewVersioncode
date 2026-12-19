@@ -133,7 +133,7 @@ export function DsaSheet() {
               <span className="absolute font-display text-3xl font-extrabold">{Math.round(pct * 100)}%</span>
             </div>
             <div>
-              <p className="font-display text-2xl font-bold leading-tight [font-stretch:88%]" aria-live="polite">
+              <p className="font-display text-2xl font-bold leading-tight" aria-live="polite">
                 {solved} of {dsaSheetCount} solved
               </p>
               <p className="mt-1 text-sm text-muted">
@@ -249,7 +249,7 @@ export function DsaSheet() {
                     }
                     className="flex w-full items-center gap-4 p-4 text-left sm:p-5"
                   >
-                    <span aria-hidden className="w-12 shrink-0 font-display text-[2.2rem] font-extrabold leading-none text-white/45 [font-stretch:75%]">
+                    <span aria-hidden className="w-12 shrink-0 font-display text-[2.2rem] font-extrabold leading-none text-white/45">
                       {String(ti + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0 flex-1">

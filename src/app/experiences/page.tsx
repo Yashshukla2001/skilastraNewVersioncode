@@ -74,7 +74,7 @@ export default function ExperiencesPage() {
 
       <Marquee
         items={["Hackathons", "Startup builds", "Idea pitching", "Skilastra Tank", "Real projects", "Coding contests", "Workshops", "Demo days"]}
-        className="tape relative z-10 -mx-[3vw] -rotate-1 py-4 font-display text-[clamp(1.5rem,3.5vw,2.6rem)] font-extrabold text-[#2b2a26] [font-stretch:82%]"
+        className="tape relative z-10 -mx-[3vw] -rotate-1 py-4 font-display text-[clamp(1.5rem,3.5vw,2.6rem)] font-extrabold text-[#2b2a26]"
       />
 
       <section className="section" aria-labelledby="beyond-list-title">
@@ -96,7 +96,7 @@ export default function ExperiencesPage() {
               </li>
             ))}
             <li className="grid gap-5 border-b border-line py-8 md:grid-cols-12 md:items-center md:gap-8">
-              <div className="sticky-note grid aspect-[16/10] place-items-center p-4 text-center font-display text-3xl font-extrabold leading-none text-[#2b2a1f] [font-stretch:80%] md:col-span-3">
+              <div className="sticky-note grid aspect-[16/10] place-items-center p-4 text-center font-display text-3xl font-extrabold leading-none text-[#2b2a1f] md:col-span-3">
                 SKILASTRA TANK
               </div>
               <div className="md:col-span-5">

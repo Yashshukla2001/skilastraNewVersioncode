@@ -74,7 +74,7 @@ function Beyond({ mode }: { mode: SceneMode }) {
       ))}
       <li className="flex w-[min(22rem,78vw)] shrink-0 snap-start flex-col justify-center">
         <p className="hand text-[2rem] leading-tight text-[#ffe36e]">and the big one:</p>
-        <a href="#tank" className="mt-2 font-display text-[clamp(2.4rem,4vw,3.6rem)] font-extrabold leading-[0.95] [font-stretch:80%] hover:underline hover:decoration-[#ffe36e] hover:decoration-4 hover:underline-offset-8">
+        <a href="#tank" className="mt-2 font-display text-[clamp(2.4rem,4vw,3.6rem)] font-extrabold leading-[0.95] hover:underline hover:decoration-[#ffe36e] hover:decoration-4 hover:underline-offset-8">
           Skilastra Tank
         </a>
         <p className="mt-3 text-ink-soft">Our pitch event. Keep scrolling.</p>
@@ -213,7 +213,7 @@ function Poster({
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#070b1f] via-[#070b1f]/70 to-[#070b1f]/10" />
           <div className={cn("relative mt-auto", pad)}>
             <p className="hand text-2xl text-[#ffe36e]">{item.line}</p>
-            <h3 className={cn("mt-2 font-display font-extrabold leading-[0.92] [font-stretch:78%]", title)}>{item.title}</h3>
+            <h3 className={cn("mt-2 font-display font-extrabold leading-[0.92]", title)}>{item.title}</h3>
             <p className={cn("mt-3 text-ink-soft", phone && "text-[0.95rem] leading-snug")}>{item.body}</p>
             {lines}
           </div>
@@ -222,7 +222,7 @@ function Poster({
         <article className={cn(base, "paper sheet-shadow rounded-md")}>
           <div className="paper-body flex h-full flex-col pb-7 pt-8">
             <p className="hand text-2xl text-[#d9302c]">{item.line}</p>
-            <h3 className={cn("mt-1 font-display font-extrabold leading-[0.92] [font-stretch:78%]", title)}>{item.title}</h3>
+            <h3 className={cn("mt-1 font-display font-extrabold leading-[0.92]", title)}>{item.title}</h3>
             <figure className={cn("polaroid relative flex min-h-0 w-[72%] flex-1 rotate-3 flex-col !pb-8", phone ? "mt-4" : "mt-6")}>
               <span aria-hidden className="tape absolute -top-3 left-1/2 h-6 w-20 -translate-x-1/2 -rotate-2" />
               <div className={cn("relative flex-1 overflow-hidden bg-panel", phone ? "min-h-[2.75rem]" : "min-h-[4.5rem]")}>
@@ -237,7 +237,7 @@ function Poster({
         <article className={cn(base, "sticky-note text-[#2b2a1f]", phone ? "p-5" : "p-7")}>
           <span aria-hidden className="tape absolute -top-2 left-8 h-7 w-24 rotate-3" />
           <p className="hand mt-4 text-2xl text-[#2340c7]">{item.line}</p>
-          <h3 className={cn("mt-1 font-display font-extrabold leading-[0.92] [font-stretch:78%]", title)}>{item.title}</h3>
+          <h3 className={cn("mt-1 font-display font-extrabold leading-[0.92]", title)}>{item.title}</h3>
           <div className={cn("relative flex-1 -rotate-2 overflow-hidden rounded-md shadow-lg", phone ? "mt-4 min-h-[2.75rem]" : "mt-6 min-h-[4.5rem]")}>
             <MediaFrame seed={`poster-${item.slug}`} src={p.url} alt="" reveal={false} className="absolute inset-0" sizes="22rem" />
           </div>

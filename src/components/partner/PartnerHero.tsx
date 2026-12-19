@@ -81,7 +81,7 @@ export function PartnerHero() {
 
       <div className="shell relative grid items-center gap-14 pb-20 lg:grid-cols-12 lg:pb-28">
         <div className="min-w-0 lg:col-span-6">
-          <motion.p {...rise(0)} className="font-display text-lg font-semibold text-[#9db7ff] [font-stretch:92%]">
+          <motion.p {...rise(0)} className="font-display text-lg font-semibold text-[#9db7ff]">
             Partner with {site.name}
           </motion.p>
           <motion.h1 {...rise(0.06)} id="partner-title" className="t-mega mt-3 max-w-[12ch]">

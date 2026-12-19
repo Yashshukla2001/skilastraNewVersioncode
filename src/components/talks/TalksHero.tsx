@@ -44,7 +44,7 @@ export function TalksHero() {
           <motion.p {...write(0)} className="chalk chalk-yellow text-[clamp(1.5rem,2.4vw,2rem)]">
             today&apos;s talk, by {talks.by}
           </motion.p>
-          <h1 id="talks-title" className="mt-3 font-display text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.95] text-[#f3f1e8] [font-stretch:82%] [text-shadow:0_0_1px_rgba(255,255,255,.6)]">
+          <h1 id="talks-title" className="mt-3 font-display text-[clamp(2.6rem,6vw,5.4rem)] font-extrabold leading-[0.95] text-[#f3f1e8] [text-shadow:0_0_1px_rgba(255,255,255,.6)]">
             <motion.span {...write(0.25)} className="block">
               Bring students&apos;
             </motion.span>

@@ -72,7 +72,7 @@ export function ProgramBanner({
   large?: boolean;
   heading?: React.ReactNode;
 }) {
-  const nameCls = cn("font-display font-extrabold leading-[0.95] text-white [font-stretch:85%]", large ? "mt-2 text-[clamp(2rem,4vw,3.25rem)]" : "mt-1.5 text-[1.85rem]");
+  const nameCls = cn("font-display font-extrabold leading-[0.95] text-white", large ? "mt-2 text-[clamp(2rem,4vw,3.25rem)]" : "mt-1.5 text-[1.85rem]");
   return (
     <div className={cn("relative aspect-[16/10] overflow-hidden", className)}>
       <MediaFrame

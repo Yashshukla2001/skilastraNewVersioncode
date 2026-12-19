@@ -143,7 +143,7 @@ export default async function GuidePage({ params }: Props) {
 
       <section className="section !pt-0" aria-labelledby="more-guides">
         <div className="shell">
-          <h2 id="more-guides" className="font-display text-[1.6rem] font-bold [font-stretch:90%]">
+          <h2 id="more-guides" className="font-display text-[1.6rem] font-bold">
             More guides
           </h2>
           <ul className="mt-6 grid border-t border-white/10 md:grid-cols-2 md:gap-x-10">

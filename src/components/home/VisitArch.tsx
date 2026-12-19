@@ -44,7 +44,7 @@ export function VisitArch() {
             <h2 id="visit-title" className="t-display">
               Visit Skilastra in Dewas
             </h2>
-            <p className="mt-6 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight [font-stretch:90%]">
+            <p className="mt-6 font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold leading-tight">
               Our first centre: {site.location.city}, {site.location.region}
             </p>
             <p className="hand mt-4 -rotate-1 text-[1.6rem] text-[#ffe36e]">{a ? "tap Get Directions, or call and we'll guide you" : "call and we'll guide you"}</p>

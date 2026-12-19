@@ -55,7 +55,7 @@ function Story({ mode }: { mode: SceneMode }) {
       <ol className={phone ? "flex flex-col gap-4" : "flex flex-col gap-7"}>
         {STEPS.map((s, i) => (
           <li key={s.title} aria-current={i === active ? "step" : undefined} className={cn("transition-opacity duration-500", i === active ? "opacity-100" : "opacity-50")}>
-            <h3 className={cn("font-display font-bold leading-tight [font-stretch:90%]", phone ? "text-[1.2rem]" : "text-[1.45rem]")}>
+            <h3 className={cn("font-display font-bold leading-tight", phone ? "text-[1.2rem]" : "text-[1.45rem]")}>
               <span className="mr-3 text-[#ffe36e]">{String(i + 1).padStart(2, "0")}</span>
               {s.title}
             </h3>
@@ -85,7 +85,7 @@ function Story({ mode }: { mode: SceneMode }) {
               ))}
               <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1430]/80 via-transparent to-transparent" />
               <div aria-hidden className="absolute bottom-3 left-4 flex items-end gap-2">
-                <motion.span key={active} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="font-display text-[3.2rem] font-extrabold leading-[0.8] text-white [font-stretch:75%]">
+                <motion.span key={active} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="font-display text-[3.2rem] font-extrabold leading-[0.8] text-white">
                   {String(active + 1).padStart(2, "0")}
                 </motion.span>
                 <span className="mb-1 font-display text-base font-bold text-white/70">/ {String(N).padStart(2, "0")}</span>
@@ -114,11 +114,11 @@ function Story({ mode }: { mode: SceneMode }) {
               <li key={s.title}>
                 <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10">
                   <MediaFrame seed={`parent-step-${i}`} src={photos[s.photo].url} video={videos[s.video].base} alt="" className="absolute inset-0" />
-                  <span aria-hidden className="absolute left-4 top-3 font-display text-5xl font-extrabold text-white/90 [font-stretch:75%] [text-shadow:0_4px_24px_rgba(0,0,0,0.6)]">
+                  <span aria-hidden className="absolute left-4 top-3 font-display text-5xl font-extrabold text-white/90 [text-shadow:0_4px_24px_rgba(0,0,0,0.6)]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-5 font-display text-[1.6rem] font-bold leading-tight [font-stretch:90%]">
+                <h3 className="mt-5 font-display text-[1.6rem] font-bold leading-tight">
                   <span className="sr-only">Step {i + 1}: </span>
                   {s.title}
                 </h3>
@@ -142,7 +142,7 @@ function Story({ mode }: { mode: SceneMode }) {
             ))}
             <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0e1430]/80 via-transparent to-transparent" />
             <div aria-hidden className="absolute bottom-6 left-7 flex items-end gap-4">
-              <motion.span key={active} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="font-display text-[6rem] font-extrabold leading-[0.8] text-white [font-stretch:75%]">
+              <motion.span key={active} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }} className="font-display text-[6rem] font-extrabold leading-[0.8] text-white">
                 {String(active + 1).padStart(2, "0")}
               </motion.span>
               <span className="mb-2 font-display text-lg font-bold text-white/70">/ {String(N).padStart(2, "0")}</span>

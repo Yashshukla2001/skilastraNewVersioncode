@@ -13,7 +13,7 @@ export function AddressNote({ className }: { className?: string }) {
       <span aria-hidden className="tape absolute -top-3 left-1/2 h-7 w-28 -translate-x-1/2 -rotate-3" />
       <p className="hand text-2xl text-[#2340c7]">find us here</p>
       <address className="mt-2 not-italic">
-        <span className="block font-display text-[1.6rem] font-bold leading-tight [font-stretch:88%]">{a.line1.split(",").slice(0, 2).join(",")}</span>
+        <span className="block font-display text-[1.6rem] font-bold leading-tight">{a.line1.split(",").slice(0, 2).join(",")}</span>
         <span className="mt-1 block text-[#4a4632]">
           {a.line2}, {a.city} {a.postalCode}
         </span>

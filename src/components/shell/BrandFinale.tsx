@@ -41,7 +41,7 @@ export function BrandFinale() {
   const n = letters.length;
   const slice = (i: number) => ({ backgroundImage: "var(--brand-grad)", backgroundSize: `${n * 100}% 100%`, backgroundPosition: `${(i / (n - 1)) * 100}% 0` });
   // Sized so the whole word (about 6.4em wide) always fits inside the gutters, down to 320px.
-  const word = "flex justify-center whitespace-nowrap font-display text-[clamp(2.6rem,12.4vw,11rem)] font-extrabold leading-[0.82] tracking-[0.04em] [font-stretch:118%]";
+  const word = "flex justify-center whitespace-nowrap font-display text-[clamp(2.6rem,12.4vw,11rem)] font-extrabold leading-[0.82] tracking-[0.04em]";
 
   return (
     <section ref={ref} aria-label={`${site.name}, ${site.positioning}`} className={cn("grain relative isolate overflow-hidden bg-[#04060e]", visible && !reduce && "finale-live")}>

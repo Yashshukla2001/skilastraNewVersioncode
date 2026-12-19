@@ -44,7 +44,7 @@ export function Certificates({ name }: { name: string }) {
                 </span>
               </a>
               <figcaption className="mt-4">
-                <span className="block font-display text-lg font-bold text-chalk [font-stretch:90%]">{c.title}</span>
+                <span className="block font-display text-lg font-bold text-chalk">{c.title}</span>
                 <span className="mt-1 block text-[0.95rem] text-ink-soft">{c.body}</span>
               </figcaption>
             </figure>

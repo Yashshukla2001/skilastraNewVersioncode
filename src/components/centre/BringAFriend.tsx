@@ -103,7 +103,7 @@ export function BringAFriend() {
             </div>
             {/* Stub */}
             <div aria-hidden className="relative hidden flex-col items-center justify-center gap-1 border-l-2 border-dashed border-[#1f1d14]/25 bg-[#ffe36e] text-[#1f1d14] md:flex">
-              <span className="font-display text-[4.2rem] font-extrabold leading-none [font-stretch:78%]">+1</span>
+              <span className="font-display text-[4.2rem] font-extrabold leading-none">+1</span>
               <span className="hand text-[1.35rem] leading-none text-[#2340c7]">a friend</span>
             </div>
           </div>

@@ -58,7 +58,7 @@ export const BeemaBuilding = forwardRef<HTMLDivElement, BuildingProps>(function 
         <div className="absolute -bottom-[3cqw] right-[18%] h-[3cqw] w-[0.6cqw] bg-[#3a4066]" />
         <div className="relative flex items-center justify-center gap-[3%] rounded-md border-2 border-[#2c3358] bg-[#090c1d] px-[5%] py-[3.2%] shadow-[0_0_60px_rgba(123,61,255,0.35)]">
           <Image src={site.media.logo ?? "/media/brand/skilastra-mark.png"} alt="" width={64} height={64} className={cn("size-[7cqw]", neonOn ? "neon-on" : "opacity-20")} />
-          <p className={cn("neon-text whitespace-nowrap font-display text-[7.4cqw] font-extrabold leading-none tracking-[0.12em] [font-stretch:90%]", neonOn ? "neon-on" : "opacity-15")}>
+          <p className={cn("neon-text whitespace-nowrap font-display text-[7.4cqw] font-extrabold leading-none tracking-[0.12em]", neonOn ? "neon-on" : "opacity-15")}>
             {site.wordmark}
           </p>
         </div>
@@ -110,7 +110,7 @@ export const BeemaBuilding = forwardRef<HTMLDivElement, BuildingProps>(function 
         <div className="relative grid grid-cols-[1fr_auto_1fr] items-end gap-[3%] border-t-4 border-[#2b3154] bg-[#161a33] px-[5%] pt-[3%]">
           <div className="h-[10cqw] rounded-t-sm bg-[repeating-linear-gradient(to_bottom,#59607e_0_3px,#3d4363_3px_7px)]" />
           <div className="flex flex-col items-center">
-            <p className="mb-2 whitespace-nowrap rounded-sm bg-[#efe5c8] px-3 py-1 font-display text-[2.1cqw] font-bold text-[#2b2a26] [font-stretch:90%]">
+            <p className="mb-2 whitespace-nowrap rounded-sm bg-[#efe5c8] px-3 py-1 font-display text-[2.1cqw] font-bold text-[#2b2a26]">
               Offline · {site.location.city}
             </p>
             <div className="h-[12cqw] w-[10cqw] rounded-t-md bg-gradient-to-b from-[#ffd27a]/70 to-[#ff9f43]/40 shadow-[0_0_40px_rgba(255,190,110,0.45)]" />
@@ -139,7 +139,7 @@ export function RoadSign({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cn("flex flex-col items-center", className)}>
       <div className="rounded-md border-2 border-white bg-[#1b7a3e] px-3 py-1.5 text-center text-white shadow-lg">
-        <p className="font-display text-[clamp(0.8rem,1.4vw,1.1rem)] font-bold leading-none [font-stretch:90%]">{site.location.city}</p>
+        <p className="font-display text-[clamp(0.8rem,1.4vw,1.1rem)] font-bold leading-none">{site.location.city}</p>
         <p className="mt-0.5 text-[clamp(0.55rem,0.9vw,0.7rem)] leading-none">{site.location.region}</p>
       </div>
       <div className="h-[clamp(3rem,6vw,5rem)] w-1.5 bg-[#8a8fa3]" />

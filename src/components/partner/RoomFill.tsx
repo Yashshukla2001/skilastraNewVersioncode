@@ -96,7 +96,7 @@ function RoomScene({ mode }: { mode: SceneMode }) {
             <span aria-hidden className={cn("w-8 shrink-0 font-display text-sm font-bold tabular-nums leading-none transition-colors duration-500", done ? "text-[#7f9cff]" : "text-white/25")}>
               {pad(i + 1)}
             </span>
-            <span className={cn("flex-1 font-display text-lg font-bold leading-tight transition-colors duration-500 [font-stretch:90%]", done ? "text-chalk" : "text-white/40")}>{s.label}</span>
+            <span className={cn("flex-1 font-display text-lg font-bold leading-tight transition-colors duration-500", done ? "text-chalk" : "text-white/40")}>{s.label}</span>
             <span
               className={cn(
                 "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
@@ -176,7 +176,7 @@ function RoomScene({ mode }: { mode: SceneMode }) {
                 <span className="font-display text-sm font-bold tabular-nums text-[#7f9cff]">
                   {pad(active + 1)} / {pad(N)}
                 </span>
-                <span className="flex-1 font-display text-xl font-bold leading-tight [font-stretch:90%]">{s.label}</span>
+                <span className="flex-1 font-display text-xl font-bold leading-tight">{s.label}</span>
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider",
